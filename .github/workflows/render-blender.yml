@@ -149,18 +149,39 @@ jobs:
           # download.blender.org sometimes answers with a ~61 KB error
           # page instead of the ~350 MB tarball (run #3, 11 Des 2026:
           # jobs 10 and 12 died here with "File format not recognized").
-          # Retry up to 3 times and refuse to extract a file that is
-          # obviously not the tarball (real file is > 300 MB).
+          # Smoke run 48817849429 (11 Des 2026): job 13 got the 61 KB page
+          # 3 times in a row from download.blender.org. So: try 6 official
+          # mirrors (each job starts at a different one, to spread the 15
+          # parallel downloads), up to 3 rounds, and accept a file only if
+          # its SHA-256 matches the official checksum.
           cd $GITHUB_WORKSPACE
-          for i in 1 2 3; do
-            curl -L -o blender.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz
-            SIZE=$(stat -c%s blender.tar.xz)
-            echo "download attempt $i: $SIZE bytes"
-            if [ "$SIZE" -gt 100000000 ]; then break; fi
-            echo "download too small, retrying in 10 s..."
-            sleep 10
+          F=Blender4.5/blender-4.5.3-linux-x64.tar.xz
+          SHA=975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845
+          MIRRORS=(
+            https://download.blender.org/release
+            https://mirrors.ocf.berkeley.edu/blender/release
+            https://ftp.nluug.nl/pub/graphics/blender/release
+            https://mirror.clarkson.edu/blender/release
+            https://ftp.halifax.rwth-aachen.de/blender/release
+            https://mirrors.dotsrc.org/blender/blender-release
+          )
+          N=${#MIRRORS[@]}
+          OFFSET=$(( ${{ matrix.job }} % N ))
+          OK=0
+          for round in 1 2 3; do
+            for k in $(seq 0 $((N - 1))); do
+              URL="${MIRRORS[$(( (OFFSET + k) % N ))]}/$F"
+              rm -f blender.tar.xz
+              curl -L --fail --retry 2 --connect-timeout 20 --max-time 900 -o blender.tar.xz "$URL" || true
+              SIZE=$(stat -c%s blender.tar.xz 2>/dev/null || echo 0)
+              echo "round $round, $URL: $SIZE bytes"
+              if echo "$SHA  blender.tar.xz" | sha256sum -c --status; then OK=1; break 2; fi
+              echo "checksum mismatch or failed download, trying next mirror"
+              sleep 5
+            done
+            sleep 30
           done
-          test $(stat -c%s blender.tar.xz) -gt 100000000
+          test "$OK" = 1
           tar -xf blender.tar.xz
           ./blender-4.5.3-linux-x64/blender --version
 
