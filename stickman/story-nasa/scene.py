@@ -20,8 +20,8 @@ OPTS["char_sun_shadow"] = True
 OPTS["art_blob"] = 0.6
 use_art(round=2)
 
-LOOKS["lab"] = dict(LOOKS["story_room"], zen=(0.34, 0.36, 0.40), hor=(0.36, 0.38, 0.42), gnd=(0.22, 0.22, 0.24), world=0.85,
-                    haze=(0.6, 0.64, 0.7), sat=1.04, char=(1.0, 1.0, 1.0))
+LOOKS["lab"] = dict(LOOKS["story_room"], zen=(0.34, 0.36, 0.40), hor=(0.36, 0.38, 0.42), gnd=(0.22, 0.22, 0.24), world=0.5,
+                    haze=(0.6, 0.64, 0.7), sat=1.04, char=(0.92, 0.92, 0.92))
 LOOKS["lab_night"] = dict(LOOKS["lab"], zen=(0.05, 0.07, 0.18), hor=(0.06, 0.08, 0.2), world=0.35, char=(0.62, 0.7, 0.98), sat=0.95)
 LOOKS["space"] = dict(LOOKS["story_night"], zen=(0.001, 0.001, 0.006), hor=(0.003, 0.005, 0.016), gnd=(0.01, 0.01, 0.02), world=0.5,
                       sun=4.4, sun_col=(1.0, 0.97, 0.92), elev=28, azim=-40, haze=(0.0, 0.0, 0.0), haze_k=0.0, char=(1.0, 1.0, 1.0),
@@ -89,15 +89,15 @@ box((9.6, 0.24, 0.12), O + V(0, 2.5, 1.0), M("#5d7fa6", "paint"), bevel=0.0, nam
 box((0.24, 7.4, 0.12), O + V(-3.9, -1.2, 1.0), M("#5d7fa6", "paint"), bevel=0.0, name="dado_l")
 box((9.6, 0.26, 0.12), O + V(0, 2.5, 0.0), M("#8fa0b3", "paint"), bevel=0.0, name="skirting")
 for x in (-1.2, 1.6):
-    box((1.6, 0.5, 0.04), O + V(x, 0.7, 3.24), M("#ffffff", "glow", emit=2.0), bevel=0, name="ceiling_lamp")
+    show_at(box((1.6, 0.5, 0.04), O + V(x, 0.7, 3.24), M("#ffffff", "glow", emit=0.9), bevel=0, name="ceiling_lamp"), None, 36.4)
 
 # window (day / night glass), frame and blinds
 WX, WZ = -0.55, 1.55
-glass_day = plane((1.9, 1.35), O + V(WX, 2.39, WZ + 0.68), M("#bfe3ff", "glow", emit=1.4), rot=(90, 0, 0), name="glass_day")
+glass_day = plane((1.9, 1.35), O + V(WX, 2.39, WZ + 0.68), M("#a9d6ff", "glow", emit=0.75), rot=(90, 0, 0), name="glass_day")
 glass_night = plane((1.9, 1.35), O + V(WX, 2.385, WZ + 0.68), M("#16214a", "glow", emit=0.5), rot=(90, 0, 0), name="glass_night")
 for k in range(6):
-    ball(0.12, O + V(WX - 0.7 + k * 0.29, 2.37, WZ + 0.35 + (k * 37 % 5) * 0.18), M("#fffbe6", "glow", emit=2.5), name="star")
-cl = M("#ffffff", "glow", emit=1.8)
+    ball(0.025, O + V(WX - 0.7 + k * 0.29, 2.37, WZ + 0.35 + (k * 37 % 5) * 0.18), M("#fffbe6", "glow", emit=2.5), name="star")
+cl = M("#ffffff", "glow", emit=0.95)
 ball(0.2, O + V(WX + 0.35, 2.37, WZ + 1.0), cl, squash=(2.2, 0.2, 0.8), name="cloud")
 ball(0.16, O + V(WX - 0.4, 2.37, WZ + 0.82), cl, squash=(2.0, 0.2, 0.7), name="cloud")
 WF = M("#f2f4f6", "paint")
@@ -114,11 +114,11 @@ show_at(glass_day, None, 36.4); show_at(glass_night, 36.4, 44.0)
 # wall screen (portrait), three states
 SX, SZ = 1.85, 1.72
 box((1.12, 0.06, 1.6), O + V(SX, 2.37, SZ - 0.8), M("#1e232c", "paint"), bevel=0.02, name="screen_frame")
-plane((1.0, 1.46), O + V(SX, 2.335, SZ), M("#ffffff", "glow", emit=1.1), rot=(90, 0, 0), name="screen")
-plane((1.0, 0.16), O + V(SX, 2.33, SZ + 0.65), M(BLUE, "glow", emit=0.9), rot=(90, 0, 0), name="screen_bar")
-text3d("BED REST STUDY", O + V(SX, 2.325, SZ + 0.63), size=0.065, mat=M("#ffffff", "glow", emit=1.0), depth=0.002)
-TINK, TBLUE, TRED = M(INK, "glow", emit=0.15), M("#1f63d6", "glow", emit=0.4), M(RED, "glow", emit=0.4)
-s1 = [plane((0.72, 0.2), O + V(SX, 2.33, SZ + 0.33), M("#f6c51a", "glow", emit=0.9), rot=(90, -3, 0)),
+plane((1.0, 1.46), O + V(SX, 2.335, SZ), M("#ffffff", "glow", emit=0.55), rot=(90, 0, 0), name="screen")
+plane((1.0, 0.16), O + V(SX, 2.33, SZ + 0.65), M(BLUE, "glow", emit=0.45), rot=(90, 0, 0), name="screen_bar")
+text3d("BED REST STUDY", O + V(SX, 2.325, SZ + 0.63), size=0.065, mat=M("#ffffff", "glow", emit=0.7), depth=0.002)
+TINK, TBLUE, TRED = M(INK, "metal", rough=0.9, metal=0.0), M("#1f63d6", "metal", rough=0.9, metal=0.0), M(RED, "metal", rough=0.9, metal=0.0)
+s1 = [plane((0.72, 0.2), O + V(SX, 2.33, SZ + 0.33), M("#f6c51a", "glow", emit=0.5), rot=(90, -3, 0)),
       text3d("DICARI!", O + V(SX, 2.32, SZ + 0.29), size=0.15, mat=TINK, depth=0.002, rot=(90, -3, 0)),
       text3d("RELAWAN", O + V(SX, 2.325, SZ + 0.02), size=0.12, mat=TINK, depth=0.002),
       text3d("REBAHAN", O + V(SX, 2.325, SZ - 0.15), size=0.12, mat=TBLUE, depth=0.002),
@@ -127,7 +127,7 @@ s2 = [text3d("KEPALA", O + V(SX, 2.325, SZ + 0.3), size=0.11, mat=TINK, depth=0.
       text3d("LEBIH RENDAH", O + V(SX, 2.325, SZ + 0.14), size=0.09, mat=TINK, depth=0.002),
       text3d("6°", O + V(SX, 2.325, SZ - 0.2), size=0.3, mat=TRED, depth=0.002)]
 s3 = [text3d("OTOT", O + V(SX, 2.325, SZ + 0.3), size=0.13, mat=TINK, depth=0.002),
-      ball(0.17, O + V(SX, 2.32, SZ + 0.0), M("#e07b74", "glow", emit=0.5), squash=(1.6, 0.1, 0.8)),
+      ball(0.17, O + V(SX, 2.32, SZ + 0.0), M("#e07b74", "glow", emit=0.3), squash=(1.6, 0.1, 0.8)),
       text3d("mengecil", O + V(SX, 2.325, SZ - 0.33), size=0.1, mat=TRED, depth=0.002)]
 for g_, a_, b_ in ((s1, None, 15.0), (s2, 15.0, 30.0), (s3, 30.0, None)):
     for ob_ in g_: show_at(ob_, a_, b_)
@@ -151,11 +151,11 @@ for sx in (-0.2, 0.2):
         cyl(0.02, 0.45, O + V(-3.1 + sx, 0.2 + sy, 0), M("#9aa1ab", "metal"), name="chair_leg")
 
 # lights (key the energy down for the night shots)
-L1 = light("AREA", O + V(-0.6, 0.4, 3.15), energy=520, color=(1.0, 0.98, 0.95), radius=2.6, reach=14)
-L2 = light("AREA", O + V(1.8, 0.8, 3.15), energy=420, color=(1.0, 0.98, 0.95), radius=2.4, reach=14)
-L3 = light("AREA", O + V(WX, 2.0, WZ + 0.7), energy=160, color=(0.85, 0.93, 1.0), radius=1.6, reach=8, rot=(-90, 0, 0))
+L1 = light("AREA", O + V(-0.6, 0.4, 3.15), energy=170, color=(1.0, 0.98, 0.95), radius=2.6, reach=14)
+L2 = light("AREA", O + V(1.8, 0.8, 3.15), energy=140, color=(1.0, 0.98, 0.95), radius=2.4, reach=14)
+L3 = light("AREA", O + V(WX, 2.0, WZ + 0.7), energy=50, color=(0.85, 0.93, 1.0), radius=1.6, reach=8, rot=(-90, 0, 0))
 LN = light("POINT", O + V(-1.95, 1.0, 1.4), energy=0, color=(0.5, 1.0, 0.7), radius=0.2, reach=4)
-for L, day, night in ((L1, 520, 40), (L2, 420, 30), (L3, 160, 50), (LN, 0, 40)):
+for L, day, night in ((L1, 170, 14), (L2, 140, 10), (L3, 50, 18), (LN, 0, 25)):
     for f_, v_ in ((1, day), (fr(36.35), day), (fr(36.4), night), (fr(43.95), night), (fr(44.0), day)):
         L.data.energy = v_; L.data.keyframe_insert("energy", frame=f_)
 
@@ -166,12 +166,12 @@ key_move(bed, 19.0, 20.2, rot=(0, -6, 0))          # head end drops 6 degrees
 # falling money (0-5.3 s)
 rr = rnd(5)
 BILL, BILL2 = M("#3f9a4c", "paint"), M("#cfe8c8", "paint")
-for i in range(26):
-    x0, y0 = rr.uniform(-2.4, 2.2), rr.uniform(-0.6, 1.6)
-    b = group([box((0.17, 0.08, 0.004), O + V(x0, y0, 0), BILL, bevel=0.0, name="bill"),
+for i in range(30):
+    x0, y0 = rr.uniform(-1.9, 0.9), rr.uniform(-0.3, 1.3)
+    b = group([box((0.2, 0.095, 0.004), O + V(x0, y0, 0), BILL, bevel=0.0, name="bill"),
                box((0.05, 0.05, 0.006), O + V(x0, y0, 0), BILL2, bevel=0.0, name="bill_mark")], "bill", at=O + V(x0, y0, 0))
     ph = rr.uniform(0, 1)
-    z_at = lambda t: 3.1 - ((t / 4.2 + ph) % 1.0) * 3.05
+    z_at = lambda t: 2.8 - ((t / 4.2 + ph) % 1.0) * 2.0
     for t_ in (0.0, 1.0, 2.0, 3.0, 4.0, 5.2):
         b.location = O + V(x0 + 0.15 * math.sin(t_ * 2 + i), y0, z_at(t_)); b.keyframe_insert("location", frame=fr(t_))
         b.rotation_euler = (math.radians(30 * math.sin(t_ * 3 + i)), math.radians(40 * math.cos(t_ * 2.4 + i)), math.radians(i * 40 + t_ * 70))
@@ -202,12 +202,7 @@ for i in range(22):           # continents: green caps pushed through the ocean 
     a, e = rr.uniform(-1.2, 0.9), rr.uniform(0.15, 1.2)
     d = V(math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)).normalized()
     r_ = rr.uniform(10, 22)
-    ball(r_, EARTH_C + d * (ER - r_ + rr.uniform(0.6, 1.4)), M("#4f9e4a" if i % 3 else "#c9b27a", "paint"), seg=32, name="land")
-for i in range(16):
-    a, e = rr.uniform(-1.2, 0.9), rr.uniform(0.1, 1.2)
-    d = V(math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)).normalized()
-    r_ = rr.uniform(6, 13)
-    ball(r_, EARTH_C + d * (ER - r_ + 2.2), M("#ffffff", "paint"), seg=24, squash=(1.6, 1.6, 1), name="cloud")
+    ball(r_, EARTH_C + d * (ER - r_ + rr.uniform(0.25, 0.6)), M("#4f9e4a", "paint"), seg=40, name="land")
 ball(ER + 2.5, EARTH_C, M("#8cc4ff", "glow", emit=0.35, alpha=0.18), seg=96, name="atmosphere")
 
 stn = MeshBuilder("station")
@@ -255,7 +250,7 @@ astro_m = char("astronot", O + V(-1.3, 0.2, 0), face=1, expr="happy")
 astro_m.walk(69.1, 70.4, O + V(-0.2, 0.0, 0)).expr(69.9, "grin").gesture(69.95, 71.0, "wave")
 
 # ================================================================= the six still shots (hard cuts, no creep)
-Cam(0.0, 2.0, BED_C + V(-0.55, 0, TOP + 0.25), yaw=6, dist=1.9, pitch=14, lens=20, screen=(0.5, 0.58), look="lab",
+Cam(0.0, 2.0, BED_C + V(-0.3, 0, TOP + 0.3), yaw=6, dist=2.5, pitch=12, lens=21, screen=(0.5, 0.6), look="lab",
     into="cut", creep=None, name="hook")
 Cam(2.0, 15.0, ilm, size="medium", height="eye", yaw=6, dist=2.4, screen=(0.66, 0.45), look="lab", into="cut", creep=None, name="scientist")
 Cam(15.0, 30.0, LAB + V(0.55, 0.9, 1.0), yaw=8, dist=4.6, pitch=12, lens=16, look="lab", into="cut", creep=None, name="tilt")
