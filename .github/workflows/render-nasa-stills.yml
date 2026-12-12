@@ -1,0 +1,93 @@
+name: NASA bed rest stills (Blender look test)
+
+# Renders six full-size stills of stickman/story-nasa (lab, lab night, space, Mars)
+# with EEVEE on llvmpipe, one job, and uploads them as the artifact "nasa-stills".
+# No voice and no script words: story-nasa/timing.json only holds the duration.
+# Trigger: manually from the Actions tab (workflow_dispatch).
+
+on:
+  workflow_dispatch:
+    inputs:
+      times:
+        description: 'Still times in seconds, comma separated'
+        type: string
+        default: '1.0,7.5,20.5,38.5,52.0,70.0'
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: stickman
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install system libraries (Mesa GL for EEVEE on llvmpipe)
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            unzip libgl1 libegl1 libglx-mesa0 libgl1-mesa-dri \
+            mesa-vulkan-drivers libxi6 libxrender1 libxfixes3 \
+            libxkbcommon0 libsm6 libxxf86vm1
+
+      - name: Create 8 GB swap
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /swapfile || true
+          if [ -e /swapfile ]; then SWAPFILE=/swapfile2; else SWAPFILE=/swapfile; fi
+          sudo fallocate -l 8G "$SWAPFILE" || sudo dd if=/dev/zero of="$SWAPFILE" bs=1M count=8192
+          sudo chmod 600 "$SWAPFILE"; sudo mkswap "$SWAPFILE"; sudo swapon "$SWAPFILE"; free -h
+
+      - name: Install Blender 4.5.3 (6 mirrors, SHA-256 checked)
+        run: |
+          cd $GITHUB_WORKSPACE
+          F=Blender4.5/blender-4.5.3-linux-x64.tar.xz
+          SHA=975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845
+          MIRRORS=(
+            https://download.blender.org/release
+            https://mirrors.ocf.berkeley.edu/blender/release
+            https://ftp.nluug.nl/pub/graphics/blender/release
+            https://mirror.clarkson.edu/blender/release
+            https://ftp.halifax.rwth-aachen.de/blender/release
+            https://mirrors.dotsrc.org/blender/blender-release
+          )
+          OK=0
+          for round in 1 2 3; do
+            for URL in "${MIRRORS[@]}"; do
+              rm -f blender.tar.xz
+              curl -L --fail --retry 2 --connect-timeout 20 --max-time 900 -o blender.tar.xz "$URL/$F" || true
+              echo "round $round, $URL: $(stat -c%s blender.tar.xz 2>/dev/null || echo 0) bytes"
+              if echo "$SHA  blender.tar.xz" | sha256sum -c --status; then OK=1; break 2; fi
+              sleep 5
+            done
+            sleep 30
+          done
+          test "$OK" = 1
+          tar -xf blender.tar.xz
+          ./blender-4.5.3-linux-x64/blender --version
+
+      - name: Unzip art pack and cast
+        run: |
+          unzip -q -o kit/art_v3b.zip -d kit/
+          unzip -q -o story-nasa/cast.zip -d story-nasa/
+          test -f story-nasa/cast/meta.json
+          ls story-nasa/cast
+
+      - name: Render stills
+        env:
+          STUDIO_HDRI: "0"
+        run: |
+          $GITHUB_WORKSPACE/blender-4.5.3-linux-x64/blender -b --factory-startup \
+            --python kit/render.py -- story-nasa --v3b --stills "${{ inputs.times }}" 2>&1 | grep -vE "^Fra:|Rendering|Sample" | tail -60
+          ls -l story-nasa/stills
+          test "$(ls story-nasa/stills/*.jpg | wc -l)" -ge 1
+
+      - name: Upload stills
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nasa-stills
+          path: stickman/story-nasa/stills/
+          retention-days: 7

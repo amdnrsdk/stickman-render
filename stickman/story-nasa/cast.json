@@ -1,0 +1,45 @@
+{
+ "chars": {
+  "relawan": {
+   "outfit": "#7fb0dc",
+   "hat": "none",
+   "hair": "short",
+   "hair_color": "#2a211b",
+   "facial": "none",
+   "glasses": false,
+   "extras": [
+    "stripes",
+    "buttons"
+   ],
+   "height": 1.0
+  },
+  "ilmuwan": {
+   "outfit": "#5b7fa6",
+   "hat": "none",
+   "hair": "bun",
+   "hair_color": "#3a2a20",
+   "facial": "none",
+   "glasses": true,
+   "extras": [
+    "lab_coat",
+    "badge"
+   ],
+   "height": 1.0
+  },
+  "astronot": {
+   "outfit": "#eceef0",
+   "trim": "#d8452f",
+   "hat": "none",
+   "hair": "short",
+   "hair_color": "#2a211b",
+   "facial": "none",
+   "glasses": false,
+   "extras": [
+    "belt",
+    "badge",
+    "collar"
+   ],
+   "height": 1.0
+  }
+ }
+}

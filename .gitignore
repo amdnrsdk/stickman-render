@@ -3,3 +3,9 @@
 **/kit/env.json
 __pycache__/
 smoke_result/
+stickman/kit_local/
+stickman/story-nasa/cast/
+stickman/story-nasa/preview/
+stickman/story-nasa/edit.json
+*.blend
+*.blend1

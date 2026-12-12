@@ -1,0 +1,14 @@
+{
+ "voice_end": 76.74,
+ "video_end": 76.74,
+ "note": "stills test: no voice, no script words",
+ "lines": [
+  {
+   "i": 0,
+   "text": "",
+   "start": 0.0,
+   "end": 76.74,
+   "words": []
+  }
+ ]
+}
