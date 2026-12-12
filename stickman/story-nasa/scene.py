@@ -4,7 +4,7 @@
 #   MARS  = red ground, dome, rocket
 # Times are hard-coded seconds from the three.js version (no words in timing.json for this test).
 from studio import *
-from studio import _attr_mat
+from studio import _attr_mat, _cutout
 
 LAB, SPACE, MARS = V(0, 0, 0), V(1000, 0, 0), V(0, 1000, 0)
 use_painted(True)
@@ -129,7 +129,12 @@ s2 = [text3d("KEPALA", O + V(SX, 2.325, SZ + 0.3), size=0.11, mat=TINK, depth=0.
 s3 = [text3d("OTOT", O + V(SX, 2.325, SZ + 0.3), size=0.13, mat=TINK, depth=0.002),
       ball(0.17, O + V(SX, 2.32, SZ + 0.0), M("#e07b74", "glow", emit=0.3), squash=(1.6, 0.1, 0.8)),
       text3d("mengecil", O + V(SX, 2.325, SZ - 0.33), size=0.1, mat=TRED, depth=0.002)]
-for g_, a_, b_ in ((s1, None, 15.0), (s2, 15.0, 30.0), (s3, 30.0, None)):
+for ob_ in s1: ob_.hide_render = True
+# 0-15 s: the screen shows drawn pages (bold type drawn in PIL, like the three.js canvas), swapped on the words
+for img_, a_, b_ in (("gaji", None, 5.35), ("loker", 5.35, 7.9), ("loker_nasa", 7.9, 15.0)):
+    pg = _cutout(os.path.join(STORY, "screens", f"screen_{img_}.png"), (1.0, 1.43), (0.5, 0.715), f"page_{img_}")
+    pg.location = O + V(SX, 2.31, SZ); show_at(pg, a_, b_)
+for g_, a_, b_ in ((s2, 15.0, 30.0), (s3, 30.0, None)):
     for ob_ in g_: show_at(ob_, a_, b_)
 
 # vitals monitor on a pole at the head of the bed, cabinet, plant, chair
@@ -181,9 +186,9 @@ for i in range(30):
 # people
 rel = char("relawan", BED_C + V(-0.12, 0, TOP + 0.2), face=1, expr="grin", shadow=False)
 lie(rel, BED_C, TOP, t_tilt=(19.0, 20.2), deg=6.0)
-rel.expr(0.0, "grin").gesture(0.0, 3.6, "raise").expr(5.0, "happy").expr(19.7, "worried").expr(36.4, "dizzy")
+rel.expr(0.0, "happy").expr(0.6, "grin").gesture(3.8, 5.2, "raise").expr(4.2, "laugh").expr(5.3, "happy").expr(19.7, "worried").expr(36.4, "dizzy")
 ilm = char("ilmuwan", O + V(2.75, 1.35, 0), face=-1, expr="smug")
-ilm.expr(0.0, "neutral").expr(6.6, "smug").gesture(6.7, 8.6, "point").expr(15.0, "neutral")
+ilm.expr(0.0, "happy").gesture(5.3, 6.8, "point").expr(5.35, "determined").expr(7.0, "happy").gesture(9.1, 10.4, "raise").expr(9.1, "smug").expr(15.0, "neutral")
 
 # ================================================================= SPACE
 O = SPACE
@@ -250,9 +255,16 @@ astro_m = char("astronot", O + V(-1.3, 0.2, 0), face=1, expr="happy")
 astro_m.walk(69.1, 70.4, O + V(-0.2, 0.0, 0)).expr(69.9, "grin").gesture(69.95, 71.0, "wave")
 
 # ================================================================= the six still shots (hard cuts, no creep)
-Cam(0.0, 2.0, BED_C + V(-0.3, 0, TOP + 0.3), yaw=6, dist=2.5, pitch=12, lens=21, screen=(0.5, 0.6), look="lab",
-    into="cut", creep=None, name="hook")
-Cam(2.0, 15.0, ilm, size="medium", height="eye", yaw=6, dist=2.4, screen=(0.66, 0.45), look="lab", into="cut", creep=None, name="scientist")
+HEAD = BED_C + V(-0.7, 0, TOP + 0.27)          # the lying volunteer's face
+SCR = O_LAB_SCREEN = LAB + V(SX, 2.31, SZ)
+# 0-10.3 s: the opening, shot for shot like the three.js cut (hard cuts, the camera always moving)
+Cam(0.0, 1.7, HEAD, yaw=8, dist=1.75, pitch=14, lens=21, screen=(0.5, 0.6), look="lab", into="cut", creep=None, name="hook").push(0.3, dur=1.6)
+Cam(1.7, 3.7, LAB + V(0.2, 0.9, 1.1), yaw=24, dist=4.7, pitch=13, lens=16, look="lab", into="cut", creep=None, name="rain").arc(-10, dur=1.9)
+Cam(3.7, 5.35, BED_C + V(-0.35, 0, TOP + 0.35), yaw=-28, dist=2.0, pitch=-3, lens=18, screen=(0.5, 0.55), look="lab", into="cut", creep=None, name="cheer").push(0.25, dur=1.6)
+Cam(5.35, 6.6, ilm, size="mcu", height="eye", yaw=-22, look="lab", into="cut", creep=None, name="serious").push(0.2, dur=1.2)
+Cam(6.6, 9.0, SCR, yaw=0, dist=2.15, pitch=0, lens=20, screen=(0.5, 0.5), look="lab", into="cut", creep=None, name="poster").push(0.3, dur=2.3)
+Cam(9.0, 10.3, ilm, size="mcu", height="eye", yaw=16, look="lab", into="cut", creep=None, name="rule").push(0.2, dur=1.3)
+Cam(10.3, 15.0, ilm, size="medium", height="eye", yaw=6, dist=2.4, screen=(0.66, 0.45), look="lab", into="cut", creep=None, name="scientist")
 Cam(15.0, 30.0, LAB + V(0.55, 0.9, 1.0), yaw=8, dist=4.6, pitch=12, lens=16, look="lab", into="cut", creep=None, name="tilt")
 Cam(30.0, 49.0, BED_C + V(-0.5, 0, TOP + 0.25), yaw=-8, dist=1.7, pitch=10, lens=20, look="lab_night", into="cut", creep=None, name="night")
 Cam(49.0, 69.0, SPACE + V(0.3, 0.2, 1.5), yaw=-10, dist=4.6, pitch=6, lens=17, look="space", into="cut", creep=None, name="space")
