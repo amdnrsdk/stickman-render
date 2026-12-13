@@ -95,7 +95,7 @@ for (rx, ry, rs) in ((-11.5, -1.5, 0.9), (-10.6, -2.6, 0.5), (11.8, 2.0, 0.8), (
 
 # the sign: QUEENSLAND, AUSTRALIA / 2009
 SIGN = V(-2.6, -2.2, SZ)
-cyl(0.07, 2.6, SIGN, M("#7a5233", "wood"), name="sign_post")
+cyl(0.07, 2.6, SIGN + V(0, 0.12, 0), M("#7a5233", "wood"), name="sign_post")
 box((1.9, 0.08, 0.42), SIGN + V(0.25, 0, 2.05), M("#c9935a", "wood"), bevel=0.02, name="sign_a")
 box((1.7, 0.08, 0.42), SIGN + V(-0.2, 0, 1.5), M("#b8834e", "wood"), bevel=0.02, name="sign_b")
 box((0.9, 0.08, 0.36), SIGN + V(0.1, 0, 1.0), M("#f5c331", "paint"), bevel=0.02, name="sign_c")
@@ -152,9 +152,9 @@ for (fx, fy, fs) in ((-46, 70, 9), (60, 95, 12), (110, 40, 8), (-110, 30, 7)):
 clouds((0, 20, 0), n=16, radius=120, height=(22, 40), seed=5)
 
 # floating words on the island
-hook_txt = text3d("Rp 1,6 MILIAR", V(0.5, 1.0, 4.4), size=1.15, mat=M("#ffd24a", "glow", emit=2.2), depth=0.12)
+hook_txt = text3d("Rp 1,6 MILIAR", V(0.5, -2.6, 3.35), size=0.62, mat=M("#ffd24a", "glow", emit=2.2), depth=0.12)
 pop_in(hook_txt, 0.55, dur=0.4); show_at(hook_txt, None, 4.3)
-six = text3d("6 BULAN", V(0.5, 0.5, 3.9), size=1.0, mat=M("#ffffff", "glow", emit=2.0), depth=0.1)
+six = text3d("6 BULAN", V(0.5, -2.6, 3.0), size=0.6, mat=M("#ffffff", "glow", emit=2.0), depth=0.1)
 six.scale = (1, 1, 1); pop_in(six, 9.75, dur=0.35); show_at(six, 9.5, 11.3)
 win = text3d("PEMENANG!", V(-6.0, -8.6, 3.0), size=0.6, mat=M("#ffd24a", "glow", emit=2.2), depth=0.06)
 pop_in(win, 39.7, dur=0.35); show_at(win, 39.4, 42.2)
@@ -181,16 +181,16 @@ rr = rnd(9)
 for k in range(46):
     a = rr.uniform(0, 6.28); d = rr.uniform(2.4, 11)
     cx_, cy_ = math.cos(a) * d, 2.5 + math.sin(a) * d
-    if cy_ < -1.6 and abs(cx_) < 3.5: continue           # keep the camera side clear
+    if cy_ < 0.5 and abs(cx_) < 5.0: continue            # keep the camera side clear
     col = rr.choice(CC)
     for j in range(rr.randint(3, 6)):
-        coral.ball((cx_ + rr.uniform(-0.4, 0.4), cy_ + rr.uniform(-0.4, 0.4), rr.uniform(0.1, 0.8)), rr.uniform(0.15, 0.38), col, squash=(1, 1, rr.uniform(0.8, 1.6)))
+        coral.ball((cx_ + rr.uniform(-0.4, 0.4), cy_ + rr.uniform(-0.4, 0.4), rr.uniform(0.1, 0.8)), rr.uniform(0.15, 0.38), col, sub=3, squash=(1, 1, rr.uniform(0.8, 1.6)))
     for j in range(rr.randint(0, 3)):
         coral.cyl((cx_ + rr.uniform(-0.5, 0.5), cy_ + rr.uniform(-0.5, 0.5), 0.0), 0.06, rr.uniform(0.6, 1.4), col)
 for k in range(30):                                                       # seaweed
     a = rr.uniform(0, 6.28); d = rr.uniform(3, 12)
     cx_, cy_ = math.cos(a) * d, 3 + math.sin(a) * d
-    if cy_ < -1.6 and abs(cx_) < 3.5: continue
+    if cy_ < 0.5 and abs(cx_) < 5.0: continue
     for j in range(3):
         coral.cyl((cx_ + j * 0.12, cy_, 0.0), 0.035, rr.uniform(1.2, 2.6), "#3aa86a")
 coral.done(_attr_mat(rough=0.5, bump=0.05, noise=0.1, emit=0.08), at=(0, 0, 0)).location = UV_
@@ -219,11 +219,11 @@ school("fish_a", UV_ + V(-6, 3.0, 2.6), 9, "#ffd24a", 1, (12, 0, 0), 0.0, 91.9)
 school("fish_b", UV_ + V(6, 5.0, 3.4), 7, "#4ab8ff", 2, (-12, 0, 0), 0.0, 91.9)
 school("fish_c", UV_ + V(-4, 1.5, 1.1), 6, "#ff7a3a", 3, (8, 1, 0), 40.0, 60.0)
 # the jellyfish: tiny (a few centimetres), glowing pink, drifts towards him and stings his hand
-jparts = [ball(0.045, UV_ + V(0, 0, 0), M("#ffc4f0", "glow", emit=2.4, alpha=0.7), squash=(1, 1, 0.75), name="jelly_bell")]
+jparts = [ball(0.045, UV_ + V(0, 0, 0), M("#ff9ee6", "glow", emit=0.9, alpha=0.55), squash=(1, 1, 0.75), name="jelly_bell")]
 for k in range(6):
     a = k / 6 * 6.28
-    jparts.append(cyl(0.003, 0.32, UV_ + V(math.cos(a) * 0.025, math.sin(a) * 0.025, -0.33), M("#ffd8f6", "glow", emit=1.6, alpha=0.6), seg=6, name="jelly_tentacle"))
-jparts.append(light("POINT", UV_ + V(0, 0, 0.02), energy=6, color=(1.0, 0.55, 0.9), radius=0.05, reach=1.5))
+    jparts.append(cyl(0.0012, 0.32, UV_ + V(math.cos(a) * 0.025, math.sin(a) * 0.025, -0.33), M("#ff9ee6", "glow", emit=0.6, alpha=0.4), seg=6, name="jelly_tentacle"))
+jparts.append(light("POINT", UV_ + V(0, 0, 0.02), energy=1.5, color=(1.0, 0.55, 0.9), radius=0.05, reach=1.0))
 jelly = group(jparts, "jelly", at=UV_)
 J0, J1 = UV_ + V(2.6, 3.0, 2.9), UV_ + V(0.62, -0.32, 2.42)
 jelly.location = J0; jelly.keyframe_insert("location", frame=1)
@@ -256,7 +256,7 @@ for k in range(4):
 for dx, dz, w, h in ((0, 0, 2.36, 0.08), (0, 1.48, 2.36, 0.08), (-1.14, 0, 0.08, 1.56), (1.14, 0, 0.08, 1.56), (0, 0, 0.05, 1.5)):
     box((w, 0.08, h), OF + V(-1.6 + dx, 3.86, 1.03 + dz), M("#f6f6f6", "paint"), bevel=0.01, name="o_frame")
 box((2.3, 0.05, 1.35), OF + V(2.3, 3.87, 0.95), M("#fbfbfb", "paint"), bevel=0.02, name="whiteboard")
-box((2.4, 0.08, 0.06), OF + V(2.3, 3.84, 0.92), M("#9aa1ab", "metal"), bevel=0.01, name="wb_tray")
+box((2.4, 0.08, 0.04), OF + V(2.3, 3.84, 0.86), M("#9aa1ab", "metal"), bevel=0.01, name="wb_tray")
 for img_, a_, b_ in (("board_a", 60.7, 66.4), ("board_b", 66.4, 69.7), ("board_c", 69.7, None)):
     pg = _cutout(os.path.join(STORY, "screens", img_ + ".png"), (2.1, 1.4), (1.05, 0.7), "page_" + img_)
     pg.location = OF + V(2.3, 3.835, 1.62); show_at(pg, a_, b_)
@@ -271,7 +271,7 @@ box((1.0, 0.05, 0.66), BD + V(0.25, 0.15, 0.95), M("#1e232c", "paint"), bevel=0.
 img_plane(os.path.join(STORY, "screens", "ad.jpg"), 0.94, 0.5875, BD + V(0.25, 0.12, 1.28), "ad_screen", strength=1.1)
 box((0.1, 0.1, 0.2), BD + V(0.25, 0.2, 0.8), M("#1e232c", "paint"), bevel=0.01, name="stand")
 cyl(0.05, 0.1, BD + V(-0.55, -0.1, 0.8), M("#ffffff", "paint"), name="mug")
-RD = OF + V(1.0, 2.5, 0)
+RD = OF + V(-0.1, 2.5, 0)
 box((1.6, 0.8, 0.06), RD + V(0, 0, 0.74), M("#b98a5a", "wood"), bevel=0.02, name="desk_top")
 for sx in (-0.72, 0.72):
     box((0.06, 0.7, 0.74), RD + V(sx, 0, 0), M("#6b4a30", "wood"), bevel=0.01, name="desk_leg")
@@ -329,8 +329,8 @@ def plate_text(txt, at, size, col, t_on, t_off, pop=None):
 
 
 plate_text("34.000+", WV + V(0, 6.5, 6.0), 1.0, "#ffffff", 33.7, 39.4, pop=35.3)
-plate_text("IKLAN GRATIS", WV + V(1.5, 6.5, 5.2), 0.75, "#ffd24a", 77.6, 82.7, pop=80.1)
-plate_text("34.000", WV + V(0, 6.5, 6.0), 1.2, "#ffd24a", 88.3, None, pop=89.9)
+plate_text("IKLAN GRATIS", WV + V(4.0, 6.5, 5.2), 0.6, "#ffd24a", 77.6, 82.7, pop=80.1)
+plate_text("34.000", WV + V(0, 6.5, 6.0), 1.5, "#ffd24a", 88.3, None, pop=89.9)
 
 # ================================================================= the cast: drawn cards from plan.json
 CS = PLAN["scale"]; CWm, CHm = 1.35 * CS, 2.25 * CS
@@ -407,35 +407,35 @@ for c in CAST.values():
 # ================================================================= shots (seconds). yaw 0 = camera south of the aim looking north
 OFp = lambda x, y, z: (OX + x, y, z)
 UP = lambda x, y, z: (UX + x, y, z - 40.0)
-Cam(0.0, 4.3, (0.5, 0.5, 2.6), yaw=0, dist=24, pitch=12, lens=18, look="island", into="cut", creep=None, name="hook").push(1.2, dur=4.3, shape="ease")
+Cam(0.0, 4.3, (0.5, -2.2, 2.4), yaw=0, dist=20, pitch=10, lens=18, look="island", into="cut", creep=None, name="hook").push(1.6, dur=4.3, shape="ease")
 Cam(4.3, 5.9, (1.6, -7.6, 0.45), yaw=18, dist=3.2, pitch=5, lens=17, look="island", into="cut", creep=None, name="swim").track(0.3, dur=1.6)
 Cam(5.9, 7.3, UP(0.0, 0.0, 2.0), yaw=-12, dist=2.8, pitch=-6, lens=16, look="under", into="cut", creep=None, name="snorkel").arc(16, dur=1.4)
 Cam(7.3, 8.4, (-3.0, -2.85, 1.3), yaw=-6, dist=4.2, pitch=4, lens=16, look="island", into="cut", creep=None, name="walk").track(1.4, dur=1.1, shape="linear")
 Cam(8.4, 9.5, (3.6, -1.2, 1.3), yaw=-38, dist=2.8, pitch=10, lens=16, look="island", into="cut", creep=None, name="blog").push(0.2, dur=1.1)
-Cam(9.5, 11.3, (0.5, -0.5, 2.4), yaw=12, dist=10.5, pitch=8, lens=17, look="gold", into="cut", creep=None, name="six").arc(-10, dur=1.8)
+Cam(9.5, 11.3, (0.5, -2.2, 2.1), yaw=12, dist=6.8, pitch=6, lens=17, look="gold", into="cut", creep=None, name="six").arc(-10, dur=1.8)
 Cam(11.3, 13.0, OFp(-1.6, 2.3, 1.25), yaw=10, dist=2.5, pitch=2, lens=16, look="office", into="cut", creep=None, name="ad").push(0.2, dur=1.7)
 Cam(13.0, 16.3, (-2.0, -2.3, 1.6), yaw=-22, dist=4.2, pitch=4, lens=16, look="island", into="cut", creep=None, name="sign").arc(22, dur=3.3)
 Cam(16.3, 19.8, OFp(-1.85, 2.72, 1.2), yaw=14, dist=1.7, pitch=2, lens=17, look="office", into="cut", creep=None, name="monitor").push(0.22, dur=3.0)
-Cam(19.8, 24.2, OFp(-0.2, 1.6, 1.25), yaw=2, dist=4.3, pitch=3, lens=15, look="office", into="cut", creep=None, name="mock").push(0.15, dur=2.2).arc(-8, dur=1.8)
+Cam(19.8, 24.2, OFp(0.12, 1.6, 1.25), yaw=2, dist=4.0, pitch=3, lens=15, look="office", into="cut", creep=None, name="mock").push(0.15, dur=2.2).arc(-8, dur=1.8)
 Cam(24.2, 26.0, OFp(-1.15, 2.05, 1.68), yaw=-10, dist=1.9, pitch=0, lens=17, look="office", into="cut", creep=None, name="curious").push(0.2, dur=1.6)
 Cam(26.0, 30.6, OFp(-1.15, 2.05, 1.35), yaw=16, dist=2.5, pitch=2, lens=16, look="office", into="cut", creep=None, name="record").arc(-22, dur=4.4)
-Cam(30.6, 33.7, OFp(-0.3, 1.4, 1.3), yaw=0, dist=2.6, pitch=3, lens=15, look="office", into="cut", creep=None, name="everyone").pull(1.5, dur=2.6)
+Cam(30.6, 33.7, OFp(-0.3, 1.4, 1.3), yaw=0, dist=3.4, pitch=3, lens=15, look="office", into="cut", creep=None, name="everyone").pull(1.3, dur=2.6)
 Cam(33.7, 39.4, (WX, 8.0, 6.0), yaw=0, dist=6.0, pitch=-2, lens=16, look="hall", into="cut", creep=None, name="wall").pull(2.5, dur=5.6, shape="ease")
 Cam(39.4, 42.2, (-6.0, -9.3, 1.7), yaw=24, dist=4.8, pitch=6, lens=16, look="island", into="cut", creep=None, name="winner").arc(-16, dur=2.8)
 Cam(42.2, 43.7, (7.0, -8.2, 2.3), yaw=-14, dist=6.2, pitch=6, lens=16, look="island", into="cut", creep=None, name="villa").push(0.2, dur=1.5)
 Cam(43.7, 45.2, UP(-0.6, 1.0, 2.1), yaw=30, dist=3.0, pitch=-8, lens=16, look="under", into="cut", creep=None, name="dive").arc(-25, dur=1.5)
 Cam(45.2, 47.9, (0.9, -1.9, 1.3), yaw=0, dist=5.2, pitch=4, lens=15, look="island", into="cut", creep=None, name="press").push(0.15, dur=1.6).arc(8, dur=1.2)
-Cam(47.9, 52.2, UP(0.5, 0.4, 2.1), yaw=-22, dist=3.6, pitch=-4, lens=16, look="under", into="cut", creep=None, name="risk").arc(26, dur=4.3)
+Cam(47.9, 52.2, UP(0.5, 0.4, 2.1), yaw=-14, dist=3.3, pitch=-4, lens=16, look="under", into="cut", creep=None, name="risk").arc(26, dur=4.3)
 Cam(52.2, 55.8, UP(0.25, -0.15, 2.4), yaw=-4, dist=2.2, pitch=-2, lens=17, look="under", into="cut", creep=None, name="sting").push(0.35, dur=1.2).roll_to(-6, dur=1.4)
 Cam(55.8, 58.6, UP(0.62, -0.32, 2.3), yaw=0, dist=0.42, pitch=0, lens=18, look="under", into="cut", creep=None, name="tiny").push(0.25, dur=2.8)
 Cam(58.6, 60.7, (0.5, -2.0, 1.45), yaw=10, dist=3.2, pitch=2, lens=16, look="island", into="cut", creep=None, name="safe").push(0.2, dur=2.0)
-Cam(60.7, 63.7, OFp(-0.25, 2.4, 1.4), yaw=-4, dist=5.0, pitch=2, lens=15, look="office", into="cut", creep=None, name="smart").push(0.2, dur=3.0)
-Cam(63.7, 67.1, OFp(1.75, 3.8, 1.6), yaw=-8, dist=3.4, pitch=0, lens=17, look="office", into="cut", creep=None, name="notkeeper").push(0.15, dur=3.4)
+Cam(60.7, 63.7, OFp(0.2, 2.5, 1.4), yaw=-4, dist=6.2, pitch=2, lens=15, look="office", into="cut", creep=None, name="smart").push(0.1, dur=3.0)
+Cam(63.7, 67.1, OFp(1.55, 3.6, 1.5), yaw=-8, dist=3.8, pitch=0, lens=17, look="office", into="cut", creep=None, name="notkeeper").push(0.15, dur=3.4)
 Cam(67.1, 69.7, (WX - 3.0, 7.9, 6.0), yaw=0, dist=9.0, pitch=0, lens=16, look="hall", into="cut", creep=None, name="news").track(5.0, dur=2.6)
-Cam(69.7, 73.0, OFp(2.1, 3.7, 1.35), yaw=-10, dist=2.3, pitch=4, lens=16, look="office", into="cut", creep=None, name="cost").push(0.2, dur=3.3)
+Cam(69.7, 73.0, OFp(1.6, 3.4, 1.45), yaw=-6, dist=3.4, pitch=3, lens=16, look="office", into="cut", creep=None, name="cost").push(0.1, dur=3.3)
 Cam(73.0, 77.6, OFp(2.6, 3.6, 1.45), yaw=-10, dist=2.8, pitch=2, lens=15, look="office", into="cut", creep=None, name="value").tilt(34, dur=2.4, at=73.5, shape="ease").pull(0.2, dur=2.0)
-Cam(77.6, 82.7, (WX + 4.0, 8.0, 5.0), yaw=-20, dist=10.0, pitch=0, lens=16, look="hall", into="cut", creep=None, name="ads").arc(30, dur=5.1)
+Cam(77.6, 82.7, (WX + 4.0, 8.0, 5.0), yaw=-20, dist=8.0, pitch=0, lens=16, look="hall", into="cut", creep=None, name="ads").arc(30, dur=5.1)
 Cam(82.7, 85.2, OFp(0.6, 1.3, 1.5), yaw=-10, dist=2.0, pitch=-2, lens=17, look="office", into="cut", creep=None, name="tuhkan").push(0.2, dur=2.5)
 Cam(85.2, 86.6, OFp(-0.55, 1.9, 1.55), yaw=12, dist=1.7, pitch=0, lens=17, look="office", into="cut", creep=None, name="bukan").push(0.15, dur=1.4)
 Cam(86.6, 88.3, (4.9, -2.3, 1.4), yaw=-10, dist=3.8, pitch=4, lens=16, look="gold", into="cut", creep=None, name="one").push(0.15, dur=1.7)
-Cam(88.3, 91.9, (WX, 8.0, 6.0), yaw=0, dist=4.0, pitch=-2, lens=16, look="hall", into="cut", creep=None, name="free").pull(7.0, dur=3.6, shape="ease")
+Cam(88.3, 91.9, (WX, 8.0, 6.0), yaw=0, dist=4.0, pitch=-2, lens=16, look="hall", into="cut", creep=None, name="free").pull(3.0, dur=3.6, shape="ease")
