@@ -32,5 +32,14 @@ for s in studio._SHOTS:
             a = world_to_camera_view(sc, cam, p); b = world_to_camera_view(sc, cam, p + Vector((0, 0, 1.45)))
             row.append(f"{r.name[5:]}: feet({a.x:.2f},{1-a.y:.2f}) head({b.x:.2f},{1-b.y:.2f}) d{a.z:.1f}")
         out.append(f"  f{f}: " + ("; ".join(row) if row else "-"))
+    bad = []
+    for q in (0.0, 0.5, 0.99):
+        sc.frame_set(int(round(s.t0 * 30 + q * (s.t1 - s.t0) * 30)) + 1); bpy.context.view_layer.update(); cp = cam.matrix_world.translation
+        for o in bpy.data.objects:
+            if o.type != "MESH" or o.hide_render or max(o.dimensions) < 0.3 or o.name.startswith(("dot", "glass", "chiller_glass", "door_")): continue
+            ws = [o.matrix_world @ Vector(c) for c in o.bound_box]
+            lo = Vector((min(v.x for v in ws), min(v.y for v in ws), min(v.z for v in ws))); hi = Vector((max(v.x for v in ws), max(v.y for v in ws), max(v.z for v in ws)))
+            if all(lo[i] - 0.05 <= cp[i] <= hi[i] + 0.05 for i in range(3)) and o.name not in ("store_floor", "office_floor", "alley", "road", "goods", "milk", "tiles"): bad.append(f"{q}:{o.name}")
+    if bad: print("  !! camera inside:", sorted(set(bad))[:6])
     print(f"{name:12s} {s.t0:5.2f}-{s.t1:5.2f} cam{tuple(round(v,1) for v in cam.location)}\n" + "\n".join(out))
 sys.stdout.flush(); os._exit(0)
