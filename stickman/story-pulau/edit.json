@@ -1,0 +1,546 @@
+{
+ "fps": 30,
+ "frames": 2757,
+ "edits": [
+  {
+   "edit": 130,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 4.3
+  },
+  {
+   "edit": 178,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 5.9
+  },
+  {
+   "edit": 220,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 7.3
+  },
+  {
+   "edit": 253,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 8.4
+  },
+  {
+   "edit": 286,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 9.5
+  },
+  {
+   "edit": 340,
+   "frm": 5,
+   "to": 6,
+   "frames": 0,
+   "kind": "cut",
+   "t": 11.3
+  },
+  {
+   "edit": 391,
+   "frm": 6,
+   "to": 7,
+   "frames": 0,
+   "kind": "cut",
+   "t": 13.0
+  },
+  {
+   "edit": 490,
+   "frm": 7,
+   "to": 8,
+   "frames": 0,
+   "kind": "cut",
+   "t": 16.3
+  },
+  {
+   "edit": 595,
+   "frm": 8,
+   "to": 9,
+   "frames": 0,
+   "kind": "cut",
+   "t": 19.8
+  },
+  {
+   "edit": 727,
+   "frm": 9,
+   "to": 10,
+   "frames": 0,
+   "kind": "cut",
+   "t": 24.2
+  },
+  {
+   "edit": 781,
+   "frm": 10,
+   "to": 11,
+   "frames": 0,
+   "kind": "cut",
+   "t": 26.0
+  },
+  {
+   "edit": 919,
+   "frm": 11,
+   "to": 12,
+   "frames": 0,
+   "kind": "cut",
+   "t": 30.6
+  },
+  {
+   "edit": 1012,
+   "frm": 12,
+   "to": 13,
+   "frames": 0,
+   "kind": "cut",
+   "t": 33.7
+  },
+  {
+   "edit": 1183,
+   "frm": 13,
+   "to": 14,
+   "frames": 0,
+   "kind": "cut",
+   "t": 39.4
+  },
+  {
+   "edit": 1267,
+   "frm": 14,
+   "to": 15,
+   "frames": 0,
+   "kind": "cut",
+   "t": 42.2
+  },
+  {
+   "edit": 1312,
+   "frm": 15,
+   "to": 16,
+   "frames": 0,
+   "kind": "cut",
+   "t": 43.7
+  },
+  {
+   "edit": 1357,
+   "frm": 16,
+   "to": 17,
+   "frames": 0,
+   "kind": "cut",
+   "t": 45.2
+  },
+  {
+   "edit": 1438,
+   "frm": 17,
+   "to": 18,
+   "frames": 0,
+   "kind": "cut",
+   "t": 47.9
+  },
+  {
+   "edit": 1567,
+   "frm": 18,
+   "to": 19,
+   "frames": 0,
+   "kind": "cut",
+   "t": 52.2
+  },
+  {
+   "edit": 1675,
+   "frm": 19,
+   "to": 20,
+   "frames": 0,
+   "kind": "cut",
+   "t": 55.8
+  },
+  {
+   "edit": 1759,
+   "frm": 20,
+   "to": 21,
+   "frames": 0,
+   "kind": "cut",
+   "t": 58.6
+  },
+  {
+   "edit": 1822,
+   "frm": 21,
+   "to": 22,
+   "frames": 0,
+   "kind": "cut",
+   "t": 60.7
+  },
+  {
+   "edit": 1912,
+   "frm": 22,
+   "to": 23,
+   "frames": 0,
+   "kind": "cut",
+   "t": 63.7
+  },
+  {
+   "edit": 2014,
+   "frm": 23,
+   "to": 24,
+   "frames": 0,
+   "kind": "cut",
+   "t": 67.1
+  },
+  {
+   "edit": 2092,
+   "frm": 24,
+   "to": 25,
+   "frames": 0,
+   "kind": "cut",
+   "t": 69.7
+  },
+  {
+   "edit": 2191,
+   "frm": 25,
+   "to": 26,
+   "frames": 0,
+   "kind": "cut",
+   "t": 73.0
+  },
+  {
+   "edit": 2329,
+   "frm": 26,
+   "to": 27,
+   "frames": 0,
+   "kind": "cut",
+   "t": 77.6
+  },
+  {
+   "edit": 2482,
+   "frm": 27,
+   "to": 28,
+   "frames": 0,
+   "kind": "cut",
+   "t": 82.7
+  },
+  {
+   "edit": 2557,
+   "frm": 28,
+   "to": 29,
+   "frames": 0,
+   "kind": "cut",
+   "t": 85.2
+  },
+  {
+   "edit": 2599,
+   "frm": 29,
+   "to": 30,
+   "frames": 0,
+   "kind": "cut",
+   "t": 86.6
+  },
+  {
+   "edit": 2650,
+   "frm": 30,
+   "to": 31,
+   "frames": 0,
+   "kind": "cut",
+   "t": 88.3
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.3,
+   "start": 1,
+   "look": "island",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 4.3,
+   "t1": 5.9,
+   "start": 130,
+   "look": "island",
+   "kind": "Cam",
+   "name": "swim"
+  },
+  {
+   "i": 2,
+   "t0": 5.9,
+   "t1": 7.3,
+   "start": 178,
+   "look": "under",
+   "kind": "Cam",
+   "name": "snorkel"
+  },
+  {
+   "i": 3,
+   "t0": 7.3,
+   "t1": 8.4,
+   "start": 220,
+   "look": "island",
+   "kind": "Cam",
+   "name": "walk"
+  },
+  {
+   "i": 4,
+   "t0": 8.4,
+   "t1": 9.5,
+   "start": 253,
+   "look": "island",
+   "kind": "Cam",
+   "name": "blog"
+  },
+  {
+   "i": 5,
+   "t0": 9.5,
+   "t1": 11.3,
+   "start": 286,
+   "look": "gold",
+   "kind": "Cam",
+   "name": "six"
+  },
+  {
+   "i": 6,
+   "t0": 11.3,
+   "t1": 13.0,
+   "start": 340,
+   "look": "office",
+   "kind": "Cam",
+   "name": "ad"
+  },
+  {
+   "i": 7,
+   "t0": 13.0,
+   "t1": 16.3,
+   "start": 391,
+   "look": "island",
+   "kind": "Cam",
+   "name": "sign"
+  },
+  {
+   "i": 8,
+   "t0": 16.3,
+   "t1": 19.8,
+   "start": 490,
+   "look": "office",
+   "kind": "Cam",
+   "name": "monitor"
+  },
+  {
+   "i": 9,
+   "t0": 19.8,
+   "t1": 24.2,
+   "start": 595,
+   "look": "office",
+   "kind": "Cam",
+   "name": "mock"
+  },
+  {
+   "i": 10,
+   "t0": 24.2,
+   "t1": 26.0,
+   "start": 727,
+   "look": "office",
+   "kind": "Cam",
+   "name": "curious"
+  },
+  {
+   "i": 11,
+   "t0": 26.0,
+   "t1": 30.6,
+   "start": 781,
+   "look": "office",
+   "kind": "Cam",
+   "name": "record"
+  },
+  {
+   "i": 12,
+   "t0": 30.6,
+   "t1": 33.7,
+   "start": 919,
+   "look": "office",
+   "kind": "Cam",
+   "name": "everyone"
+  },
+  {
+   "i": 13,
+   "t0": 33.7,
+   "t1": 39.4,
+   "start": 1012,
+   "look": "hall",
+   "kind": "Cam",
+   "name": "wall"
+  },
+  {
+   "i": 14,
+   "t0": 39.4,
+   "t1": 42.2,
+   "start": 1183,
+   "look": "island",
+   "kind": "Cam",
+   "name": "winner"
+  },
+  {
+   "i": 15,
+   "t0": 42.2,
+   "t1": 43.7,
+   "start": 1267,
+   "look": "island",
+   "kind": "Cam",
+   "name": "villa"
+  },
+  {
+   "i": 16,
+   "t0": 43.7,
+   "t1": 45.2,
+   "start": 1312,
+   "look": "under",
+   "kind": "Cam",
+   "name": "dive"
+  },
+  {
+   "i": 17,
+   "t0": 45.2,
+   "t1": 47.9,
+   "start": 1357,
+   "look": "island",
+   "kind": "Cam",
+   "name": "press"
+  },
+  {
+   "i": 18,
+   "t0": 47.9,
+   "t1": 52.2,
+   "start": 1438,
+   "look": "under",
+   "kind": "Cam",
+   "name": "risk"
+  },
+  {
+   "i": 19,
+   "t0": 52.2,
+   "t1": 55.8,
+   "start": 1567,
+   "look": "under",
+   "kind": "Cam",
+   "name": "sting"
+  },
+  {
+   "i": 20,
+   "t0": 55.8,
+   "t1": 58.6,
+   "start": 1675,
+   "look": "under",
+   "kind": "Cam",
+   "name": "tiny"
+  },
+  {
+   "i": 21,
+   "t0": 58.6,
+   "t1": 60.7,
+   "start": 1759,
+   "look": "island",
+   "kind": "Cam",
+   "name": "safe"
+  },
+  {
+   "i": 22,
+   "t0": 60.7,
+   "t1": 63.7,
+   "start": 1822,
+   "look": "office",
+   "kind": "Cam",
+   "name": "smart"
+  },
+  {
+   "i": 23,
+   "t0": 63.7,
+   "t1": 67.1,
+   "start": 1912,
+   "look": "office",
+   "kind": "Cam",
+   "name": "notkeeper"
+  },
+  {
+   "i": 24,
+   "t0": 67.1,
+   "t1": 69.7,
+   "start": 2014,
+   "look": "hall",
+   "kind": "Cam",
+   "name": "news"
+  },
+  {
+   "i": 25,
+   "t0": 69.7,
+   "t1": 73.0,
+   "start": 2092,
+   "look": "office",
+   "kind": "Cam",
+   "name": "cost"
+  },
+  {
+   "i": 26,
+   "t0": 73.0,
+   "t1": 77.6,
+   "start": 2191,
+   "look": "office",
+   "kind": "Cam",
+   "name": "value"
+  },
+  {
+   "i": 27,
+   "t0": 77.6,
+   "t1": 82.7,
+   "start": 2329,
+   "look": "hall",
+   "kind": "Cam",
+   "name": "ads"
+  },
+  {
+   "i": 28,
+   "t0": 82.7,
+   "t1": 85.2,
+   "start": 2482,
+   "look": "office",
+   "kind": "Cam",
+   "name": "tuhkan"
+  },
+  {
+   "i": 29,
+   "t0": 85.2,
+   "t1": 86.6,
+   "start": 2557,
+   "look": "office",
+   "kind": "Cam",
+   "name": "bukan"
+  },
+  {
+   "i": 30,
+   "t0": 86.6,
+   "t1": 88.3,
+   "start": 2599,
+   "look": "gold",
+   "kind": "Cam",
+   "name": "one"
+  },
+  {
+   "i": 31,
+   "t0": 88.3,
+   "t1": 91.9,
+   "start": 2650,
+   "look": "hall",
+   "kind": "Cam",
+   "name": "free"
+  }
+ ]
+}
