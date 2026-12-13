@@ -1,0 +1,461 @@
+{
+ "fps": 30,
+ "frames": 2223,
+ "edits": [
+  {
+   "edit": 53,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 1.733
+  },
+  {
+   "edit": 121,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 4.0
+  },
+  {
+   "edit": 187,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 6.2
+  },
+  {
+   "edit": 286,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 9.5
+  },
+  {
+   "edit": 352,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 11.7
+  },
+  {
+   "edit": 418,
+   "frm": 5,
+   "to": 6,
+   "frames": 0,
+   "kind": "cut",
+   "t": 13.9
+  },
+  {
+   "edit": 449,
+   "frm": 6,
+   "to": 7,
+   "frames": 0,
+   "kind": "cut",
+   "t": 14.933
+  },
+  {
+   "edit": 520,
+   "frm": 7,
+   "to": 8,
+   "frames": 0,
+   "kind": "cut",
+   "t": 17.3
+  },
+  {
+   "edit": 586,
+   "frm": 8,
+   "to": 9,
+   "frames": 0,
+   "kind": "cut",
+   "t": 19.5
+  },
+  {
+   "edit": 673,
+   "frm": 9,
+   "to": 10,
+   "frames": 0,
+   "kind": "cut",
+   "t": 22.4
+  },
+  {
+   "edit": 781,
+   "frm": 10,
+   "to": 11,
+   "frames": 0,
+   "kind": "cut",
+   "t": 26.0
+  },
+  {
+   "edit": 883,
+   "frm": 11,
+   "to": 12,
+   "frames": 0,
+   "kind": "cut",
+   "t": 29.4
+  },
+  {
+   "edit": 976,
+   "frm": 12,
+   "to": 13,
+   "frames": 0,
+   "kind": "cut",
+   "t": 32.5
+  },
+  {
+   "edit": 1135,
+   "frm": 13,
+   "to": 14,
+   "frames": 0,
+   "kind": "cut",
+   "t": 37.8
+  },
+  {
+   "edit": 1189,
+   "frm": 14,
+   "to": 15,
+   "frames": 0,
+   "kind": "cut",
+   "t": 39.6
+  },
+  {
+   "edit": 1309,
+   "frm": 15,
+   "to": 16,
+   "frames": 0,
+   "kind": "cut",
+   "t": 43.6
+  },
+  {
+   "edit": 1369,
+   "frm": 16,
+   "to": 17,
+   "frames": 0,
+   "kind": "cut",
+   "t": 45.6
+  },
+  {
+   "edit": 1537,
+   "frm": 17,
+   "to": 18,
+   "frames": 0,
+   "kind": "cut",
+   "t": 51.2
+  },
+  {
+   "edit": 1615,
+   "frm": 18,
+   "to": 19,
+   "frames": 0,
+   "kind": "cut",
+   "t": 53.8
+  },
+  {
+   "edit": 1738,
+   "frm": 19,
+   "to": 20,
+   "frames": 0,
+   "kind": "cut",
+   "t": 57.9
+  },
+  {
+   "edit": 1855,
+   "frm": 20,
+   "to": 21,
+   "frames": 0,
+   "kind": "cut",
+   "t": 61.8
+  },
+  {
+   "edit": 1918,
+   "frm": 21,
+   "to": 22,
+   "frames": 0,
+   "kind": "cut",
+   "t": 63.9
+  },
+  {
+   "edit": 1954,
+   "frm": 22,
+   "to": 23,
+   "frames": 0,
+   "kind": "cut",
+   "t": 65.1
+  },
+  {
+   "edit": 2008,
+   "frm": 23,
+   "to": 24,
+   "frames": 0,
+   "kind": "cut",
+   "t": 66.9
+  },
+  {
+   "edit": 2086,
+   "frm": 24,
+   "to": 25,
+   "frames": 0,
+   "kind": "cut",
+   "t": 69.5
+  },
+  {
+   "edit": 2155,
+   "frm": 25,
+   "to": 26,
+   "frames": 0,
+   "kind": "cut",
+   "t": 71.8
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 1.75,
+   "start": 1,
+   "look": "office",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 1.75,
+   "t1": 4.0,
+   "start": 53,
+   "look": "office",
+   "kind": "Cam",
+   "name": "basket"
+  },
+  {
+   "i": 2,
+   "t0": 4.0,
+   "t1": 6.2,
+   "start": 121,
+   "look": "street",
+   "kind": "Cam",
+   "name": "street"
+  },
+  {
+   "i": 3,
+   "t0": 6.2,
+   "t1": 9.5,
+   "start": 187,
+   "look": "store",
+   "kind": "Cam",
+   "name": "entrance"
+  },
+  {
+   "i": 4,
+   "t0": 9.5,
+   "t1": 11.7,
+   "start": 286,
+   "look": "store",
+   "kind": "Cam",
+   "name": "aisle"
+  },
+  {
+   "i": 5,
+   "t0": 11.7,
+   "t1": 13.9,
+   "start": 352,
+   "look": "store",
+   "kind": "Cam",
+   "name": "chips"
+  },
+  {
+   "i": 6,
+   "t0": 13.9,
+   "t1": 14.95,
+   "start": 418,
+   "look": "store",
+   "kind": "Cam",
+   "name": "choc"
+  },
+  {
+   "i": 7,
+   "t0": 14.95,
+   "t1": 17.3,
+   "start": 449,
+   "look": "store",
+   "kind": "Cam",
+   "name": "diskon"
+  },
+  {
+   "i": 8,
+   "t0": 17.3,
+   "t1": 19.5,
+   "start": 520,
+   "look": "store",
+   "kind": "Cam",
+   "name": "till"
+  },
+  {
+   "i": 9,
+   "t0": 19.5,
+   "t1": 22.4,
+   "start": 586,
+   "look": "store",
+   "kind": "Cam",
+   "name": "receipt"
+  },
+  {
+   "i": 10,
+   "t0": 22.4,
+   "t1": 26.0,
+   "start": 673,
+   "look": "office",
+   "kind": "Cam",
+   "name": "mock"
+  },
+  {
+   "i": 11,
+   "t0": 26.0,
+   "t1": 29.4,
+   "start": 781,
+   "look": "office",
+   "kind": "Cam",
+   "name": "trap"
+  },
+  {
+   "i": 12,
+   "t0": 29.4,
+   "t1": 32.5,
+   "start": 883,
+   "look": "office",
+   "kind": "Cam",
+   "name": "half"
+  },
+  {
+   "i": 13,
+   "t0": 32.5,
+   "t1": 37.8,
+   "start": 976,
+   "look": "street",
+   "kind": "Cam",
+   "name": "truck"
+  },
+  {
+   "i": 14,
+   "t0": 37.8,
+   "t1": 39.6,
+   "start": 1135,
+   "look": "cold",
+   "kind": "Cam",
+   "name": "cold"
+  },
+  {
+   "i": 15,
+   "t0": 39.6,
+   "t1": 43.6,
+   "start": 1189,
+   "look": "store",
+   "kind": "Cam",
+   "name": "map_short"
+  },
+  {
+   "i": 16,
+   "t0": 43.6,
+   "t1": 45.6,
+   "start": 1309,
+   "look": "office",
+   "kind": "Cam",
+   "name": "but"
+  },
+  {
+   "i": 17,
+   "t0": 45.6,
+   "t1": 51.2,
+   "start": 1369,
+   "look": "store",
+   "kind": "Cam",
+   "name": "map_long"
+  },
+  {
+   "i": 18,
+   "t0": 51.2,
+   "t1": 53.8,
+   "start": 1537,
+   "look": "office",
+   "kind": "Cam",
+   "name": "graph"
+  },
+  {
+   "i": 19,
+   "t0": 53.8,
+   "t1": 57.9,
+   "start": 1615,
+   "look": "store",
+   "kind": "Cam",
+   "name": "far"
+  },
+  {
+   "i": 20,
+   "t0": 57.9,
+   "t1": 61.8,
+   "start": 1738,
+   "look": "store",
+   "kind": "Cam",
+   "name": "tempt"
+  },
+  {
+   "i": 21,
+   "t0": 61.8,
+   "t1": 63.9,
+   "start": 1855,
+   "look": "office",
+   "kind": "Cam",
+   "name": "list"
+  },
+  {
+   "i": 22,
+   "t0": 63.9,
+   "t1": 65.1,
+   "start": 1918,
+   "look": "store",
+   "kind": "Cam",
+   "name": "grab"
+  },
+  {
+   "i": 23,
+   "t0": 65.1,
+   "t1": 66.9,
+   "start": 1954,
+   "look": "store",
+   "kind": "Cam",
+   "name": "pay"
+  },
+  {
+   "i": 24,
+   "t0": 66.9,
+   "t1": 69.5,
+   "start": 2008,
+   "look": "office",
+   "kind": "Cam",
+   "name": "boast"
+  },
+  {
+   "i": 25,
+   "t0": 69.5,
+   "t1": 71.8,
+   "start": 2086,
+   "look": "office",
+   "kind": "Cam",
+   "name": "back"
+  },
+  {
+   "i": 26,
+   "t0": 71.8,
+   "t1": 74.1,
+   "start": 2155,
+   "look": "office",
+   "kind": "Cam",
+   "name": "two_baskets"
+  }
+ ]
+}
