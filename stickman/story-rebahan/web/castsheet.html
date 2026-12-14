@@ -1,0 +1,20 @@
+<!doctype html><html><body style="margin:0;background:#9ab">
+<div id="w" style="display:flex;flex-wrap:wrap;width:1800px"></div>
+<script type="module">
+import * as T from './toon.js';
+const L = [
+ ['budi', {expr:'grin', L:'cheek', R:'cheek'}],
+ ['budi', {expr:'dazed', headScale:1.18, legScale:0.45, sweat:true}],
+ ['nurse', {expr:'smile', L:'lift', R:'hang', propL:'tray'}],
+ ['nurse', {expr:'stern', L:'point', R:'hip', propR:'bedpan'}],
+ ['sci', {expr:'neutral', L:'hang', R:'lift', propR:'clipboard'}],
+ ['sci', {expr:'grin', L:'reach', R:'hang', propL:'pills'}],
+ ['astro', {expr:'happyO', L:'up', R:'wave', bubble:true}],
+ ['astro', {expr:'dazed', headScale:1.18, legScale:0.5, L:'up', R:'up', bubble:true}],
+ ['budi', {expr:'shock', L:'cheek', R:'cheek', blush:true}],
+ ['astro', {expr:'grin', L:'hang', R:'lift', propR:'flag', bubble:true}],
+];
+for (const [k,o] of L) { const c=document.createElement('canvas'); c.width=360; c.height=600; c.style.background='#cde'; c.style.margin='4px';
+  const g=c.getContext('2d'); g.scale(0.6,0.6); T.castFront(new T.Pen(g), k, {seed:3, ...o}); document.getElementById('w').appendChild(c); }
+window.done=1;
+</script></body></html>

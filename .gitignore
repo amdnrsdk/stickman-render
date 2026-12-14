@@ -3,3 +3,8 @@
 **/kit/env.json
 __pycache__/
 smoke_result/
+**/node_modules/
+**/story*/stills/
+**/story*/out/
+stickman/story-rebahan/voice.wav
+stickman/story-rebahan/work/asr_words*.json

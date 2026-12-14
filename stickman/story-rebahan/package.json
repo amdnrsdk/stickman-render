@@ -1,0 +1,22 @@
+{
+  "name": "youtube-endl-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion wrapper around this project's already-rendered frames/audio — does not recompute the 3D scene, just plays back frames/f####.jpg + mix_raw.wav so the project can be opened from a Remotion-based render tool.",
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Video out/video.mp4"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "playwright": "1.65.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.1",
+    "@types/react-dom": "18.3.1",
+    "typescript": "5.5.4"
+  }
+}
