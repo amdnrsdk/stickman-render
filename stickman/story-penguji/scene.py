@@ -321,7 +321,7 @@ plane((20, 12), HA + V(0, 3.2, 4.0), M("#dff2ff", "glow", emit=1.6), rot=(90, 0,
 SIL = M("#14161e", "paint")
 sils = []
 for k in range(12):
-    x = -3.3 + k * 0.6
+    x = -2.31 + k * 0.42
     parts = [ball(0.16, HA + V(x, 2.0, 1.42), SIL, squash=(0.9, 0.9, 1.0), name="sil_head"),
              ball(0.17, HA + V(x, 2.0, 0.98), SIL, squash=(0.85, 0.7, 1.35), name="sil_body")]
     for sx in (-0.07, 0.07):
