@@ -108,21 +108,21 @@ def stink(at, t_on, t_off, n=7, r=0.16, seed=3, grow=1.0):
 
 # ================================================================= LAB (origin)
 LB = V(0, 0, 0)
-room(LB + V(0, -1.0, 0), 10.0, 6.0, 3.2, "#dfece9", "#eef1f2", "#dfe4e6", name="lab")
+room(LB + V(0, -4.0, 0), 10.0, 9.0, 3.2, "#dfece9", "#eef1f2", "#dfe4e6", name="lab")
 # back wall (y = 5): shelves of deodorant (no brands), the LAB sign, door, score board, calendar, jar bench
 for k in range(3):
-    box((2.4, 0.35, 0.05), LB + V(-3.3, 4.8, 1.1 + k * 0.45), M("#cfd6da", "metal"), bevel=0.01, name="shelf")
+    box((2.4, 0.35, 0.05), LB + V(-2.6, 4.8, 1.25 + k * 0.45), M("#cfd6da", "metal"), bevel=0.01, name="shelf")
     for j in range(9):
         c = ("#3a7fd0", "#e0565a", "#3fae7a", "#f2b43a", "#8a6ad0")[(j + k) % 5]
-        cyl(0.045, 0.2, LB + V(-4.3 + j * 0.25, 4.82, 1.13 + k * 0.45), M("#f4f6fa", "paint"), name="deo_body")
-        cyl(0.048, 0.07, LB + V(-4.3 + j * 0.25, 4.82, 1.33 + k * 0.45), M(c, "paint"), name="deo_cap")
+        cyl(0.045, 0.2, LB + V(-3.6 + j * 0.25, 4.82, 1.28 + k * 0.45), M("#f4f6fa", "paint"), name="deo_body")
+        cyl(0.048, 0.07, LB + V(-3.6 + j * 0.25, 4.82, 1.48 + k * 0.45), M(c, "paint"), name="deo_cap")
 box((3.2, 0.06, 0.5), LB + V(-0.2, 4.86, 2.45), M("#2f6fd0", "paint"), bevel=0.02, name="sign_lab")
 wall_text("LAB DEODORAN", LB + V(-0.2, 4.82, 2.7), 0.26, "#ffffff")
 # door (left part of the back wall) with the name plate
-box((1.0, 0.08, 2.1), LB + V(-4.2, 4.86, 0), M("#8a5a34", "wood"), bevel=0.02, name="lab_door")
-ball(0.05, LB + V(-3.85, 4.8, 1.0), M("#d9b44a", "metal"), name="knob")
-box((0.9, 0.04, 0.22), LB + V(-4.2, 4.8, 1.55), M("#f7f3e6", "paint"), bevel=0.01, name="nameplate")
-wall_text("PENGUJI BAU", LB + V(-4.2, 4.77, 1.66), 0.1, INK)
+box((1.0, 0.08, 2.1), LB + V(-4.3, 4.86, 0), M("#8a5a34", "wood"), bevel=0.02, name="lab_door")
+ball(0.05, LB + V(-3.95, 4.8, 1.0), M("#d9b44a", "metal"), name="knob")
+box((0.9, 0.04, 0.22), LB + V(-4.3, 4.8, 1.55), M("#f7f3e6", "paint"), bevel=0.01, name="nameplate")
+wall_text("PENGUJI BAU", LB + V(-4.3, 4.77, 1.66), 0.1, INK)
 # score board (right part of the back wall)
 SB = LB + V(1.9, 4.86, 1.25)
 box((1.9, 0.06, 1.2), SB, M("#20303a", "paint"), bevel=0.03, name="scoreboard")
@@ -130,12 +130,12 @@ wall_text("NILAI BAU", SB + V(0, -0.05, 1.02), 0.14, "#ffffff")
 wall_text("A", SB + V(-0.48, -0.05, 0.78), 0.16, "#7fc4ff")
 wall_text("B", SB + V(0.48, -0.05, 0.78), 0.16, "#ffb070")
 wall_text("2", SB + V(-0.48, -0.05, 0.42), 0.36, "#7fe08a", t_on=31.5, t_off=35.9, pop=31.5, emit=1.6)
-wall_text("8", SB + V(0.48, -0.05, 0.42), 0.36, "#ff6a5a", t_on=34.7, pop=34.7, emit=1.6)
-wall_text("8", SB + V(-0.48, -0.05, 0.42), 0.36, "#ff6a5a", t_on=35.9, pop=35.9, emit=1.6)
-stamp = plate_text("GAGAL", SB + V(0, -0.14, 0.55), 0.26, "#ffffff", 37.6, None, pop=37.6, back="#d23b3b")
+wall_text("8", SB + V(0.48, -0.05, 0.42), 0.36, "#ff6a5a", t_on=34.7, t_off=40.7, pop=34.7, emit=1.6)
+wall_text("8", SB + V(-0.48, -0.05, 0.42), 0.36, "#ff6a5a", t_on=35.9, t_off=40.7, pop=35.9, emit=1.6)
+stamp = plate_text("GAGAL", SB + V(0, -0.14, 0.55), 0.26, "#ffffff", 37.6, 40.7, pop=37.6, back="#d23b3b")
 stamp.rotation_euler = (0, math.radians(-8), 0)
 # calendar (between the sign and the board)
-CA = LB + V(-1.0, 4.86, 0.95)
+CA = LB + V(-0.2, 4.86, 0.95)
 box((0.8, 0.04, 0.9), CA, M("#ffffff", "paint"), bevel=0.01, name="calendar")
 box((0.8, 0.045, 0.2), CA + V(0, -0.004, 0.72), M("#d23b3b", "paint"), bevel=0.005, name="cal_top")
 wall_text("HARI INI", CA + V(0, -0.04, 0.48), 0.1, INK, t_off=52.6)
@@ -144,7 +144,7 @@ wall_text("MINGGU DEPAN", CA + V(0, -0.04, 0.48), 0.075, INK, t_on=53.6, pop=53.
 for t_ in (52.1, 52.6, 53.6):
     plate_text("5", CA + V(0, -0.1, 0.18), 0.2, "#7fe08a", t_, 54.8 if t_ == 53.6 else t_ + 0.45, pop=t_)
 # jar bench along the back wall (training)
-JB = LB + V(-2.7, 3.75, 0)
+JB = LB + V(-2.0, 3.75, 0)
 box((2.4, 0.6, 0.06), JB + V(0, 0, 0.86), M("#e9eef0", "paint"), bevel=0.02, name="bench_top")
 box((2.3, 0.55, 0.86), JB + V(0, 0.02, 0), M("#b9c8cc", "paint"), bevel=0.02, name="bench_body")
 for j in range(6):
@@ -158,13 +158,13 @@ box((0.6, 0.4, 0.1), LB + V(4.1, 4.4, 0.9), M("#f4f6fa", "metal"), bevel=0.02, n
 # the test spot: a round mark on the floor, a tall stool behind Riko, a trash bin
 cyl(0.55, 0.012, LB + V(0.3, 1.6, 0.0), M("#7fc4ff", "paint"), seg=48, name="spot")
 cyl(0.45, 0.014, LB + V(0.3, 1.6, 0.0), M("#eef1f2", "paint"), seg=48, name="spot_in")
-cyl(0.16, 0.42, LB + V(-1.6, 3.2, 0), M("#c9ccd8", "metal"), r2=0.19, name="trash")
+cyl(0.16, 0.42, LB + V(3.2, 3.6, 0), M("#c9ccd8", "metal"), r2=0.19, name="trash")
 # sticker letters next to Riko's armpits (on during the test)
 for lab_, x_, c_, t0_ in (("A", -0.2, "#3a7fd0", 16.0), ("B", 0.8, "#9aa0b0", 19.0)):
     g = plate_text(lab_, LB + V(x_, 1.42, 1.55), 0.1, "#ffffff", t0_, 20.7, pop=t0_, back=c_)
     plate_text(lab_, LB + V(x_, 1.42, 1.55), 0.1, "#ffffff", 25.7, 38.6, back=c_)
 # the hook title
-plate_text("NYIUM KETIAK?", LB + V(0.25, 1.2, 2.05), 0.13, "#ffd24a", 0.0, 3.2, pop=0.12)
+plate_text("NYIUM KETIAK?", LB + V(0.15, 2.6, 2.0), 0.15, "#ffd24a", 0.0, 3.2, pop=0.12)
 # dibayar: coins rain around him
 rr = rnd(9)
 for k in range(16):
@@ -173,7 +173,7 @@ for k in range(16):
     t0_ = 5.2 + k * 0.07
     key_move(cn, t0_, t0_ + 0.8, to=LB + V(x0, y0, 0.03), rot=(0, rr.uniform(200, 500), 0), kind="in")
     show_at(cn, 5.1, 6.95)
-plate_text("DIBAYAR!", LB + V(-1.2, 0.9, 2.05), 0.16, "#ffd24a", 5.4, 6.95, pop=5.4)
+plate_text("DIBAYAR!", LB + V(-0.7, 1.4, 1.95), 0.15, "#ffd24a", 5.4, 6.95, pop=5.4)
 # one armpit gets deodorant (sparkles at A), sejengkal marker, smell clouds
 sparkle(LB + V(-0.02, 1.5, 1.28), 17.6, n=7)
 sparkle(LB + V(-0.02, 1.5, 1.28), 30.3, n=5, seed=4)
@@ -181,8 +181,8 @@ for k in range(5):
     dot_ = box((0.03, 0.01, 0.008), LB + V(-0.33 + k * 0.05, 1.3, 1.33), M("#ffd24a", "glow", emit=2.0), bevel=0, name="dash")
     show_at(dot_, 28.8, 30.0)
 plate_text("SEJENGKAL", LB + V(-0.22, 1.28, 1.5), 0.05, "#ffd24a", 28.8, 30.0, pop=28.8)
-stink(LB + V(0.66, 1.5, 1.28), 34.1, 38.6, n=9, seed=5)
-stink(LB + V(-0.06, 1.5, 1.28), 35.9, 38.6, n=7, seed=6)
+stink(LB + V(0.47, 1.58, 1.22), 34.1, 38.6, n=8, r=0.1, seed=5, grow=0.6)
+stink(LB + V(0.13, 1.58, 1.22), 35.9, 38.6, n=6, r=0.1, seed=6, grow=0.6)
 # the machine that rolls in
 MC = LB + V(1.6, 2.2, 0)
 mparts = [box((0.7, 0.6, 1.0), MC + V(0, 0, 0.12), M("#8fa3b5", "metal"), bevel=0.05, name="machine"),
@@ -194,7 +194,6 @@ for sx in (-0.28, 0.28):
         mparts.append(cyl(0.08, 0.06, MC + V(sx, sy, 0.08), M("#2b2f3a", "paint"), axis="X", name="wheel"))
 mq = text3d("???", MC + V(0, -0.34, 0.9), size=0.14, mat=M("#7fe08a", "glow", emit=2.0), depth=0.004)
 me_ = text3d("ERROR", MC + V(0, -0.34, 0.9), size=0.1, mat=M("#ff5a4a", "glow", emit=2.2), depth=0.004)
-mparts += [mq, me_]
 mach = group(mparts, "machine_grp", at=MC)
 mach.location = MC + V(3.2, 0, 0); mach.keyframe_insert("location", frame=1)
 key_move(mach, 54.9, 56.0, to=MC, kind="out")
@@ -218,7 +217,7 @@ light("AREA", LB + V(0.3, -1.5, 2.2), energy=90, color=(1.0, 0.97, 0.92), radius
 
 # ================================================================= HOT ROOM (x = -2000)
 HX = V(-2000, 0, 0)
-room(HX + V(0, -1.0, 0), 7.0, 4.0, 2.8, "#b5713a", "#9a5e30", "#8c552b", "#8a5530", tile=0.5, name="hot")
+room(HX + V(0, -4.0, 0), 7.0, 7.0, 2.8, "#b5713a", "#9a5e30", "#8c552b", "#8a5530", tile=0.5, name="hot")
 for k in range(9):
     box((7.0, 0.02, 0.04), HX + V(0, 2.88, 0.3 + k * 0.3), M("#7a4520", "wood"), bevel=0, name="plank_line")
 box((5.2, 0.5, 0.45), HX + V(0, 1.6, 0), M("#c98a4e", "wood"), bevel=0.02, name="bench_seat")
@@ -282,7 +281,7 @@ for i in range(12):
     for j in range(8):
         ht.box((-3.0 + i * 0.5 + 0.25, -1.5 + j * 0.5 + 0.25, 0.01), (0.49, 0.49, 0.02), "#e8e4dc" if (i + j) % 2 else "#d8d2c6")
 ht.done(_attr_mat(rough=0.5, bump=0.04, noise=0.05), at=HM)
-HW = M("#bfe0e6", "tiles", color2="#e8f4f6", scale=0.6)
+HW = M("#cfe6ea", "paint", var=0.03)
 # back wall at y = 2.5 with a window opening x 0.9..2.0, z 1.0..2.1 (the tester peeks in there at the end)
 box((3.9, 0.2, 2.8), HM + V(-1.05, 2.5, 0), HW, bevel=0, name="h_back_l")
 box((1.0, 0.2, 2.8), HM + V(2.5, 2.5, 0), HW, bevel=0, name="h_back_r")
@@ -318,7 +317,7 @@ light("AREA", HM + V(0.5, -1.5, 1.8), energy=60, color=(1.0, 0.95, 0.88), radius
 # ================================================================= HALL (x = -4000): 12 silhouettes, 10 go dark
 HA = V(-4000, 0, 0)
 plane((30, 12), HA + V(0, 2.0, 0), M("#20242e", "metal", rough=0.4), name="hall_floor")
-plane((14, 6), HA + V(0, 3.2, 3.0), M("#dff2ff", "glow", emit=1.6), rot=(90, 0, 0), name="hall_glow")
+plane((20, 12), HA + V(0, 3.2, 4.0), M("#dff2ff", "glow", emit=1.6), rot=(90, 0, 0), name="hall_glow")
 SIL = M("#14161e", "paint")
 sils = []
 for k in range(12):
@@ -412,9 +411,9 @@ Mp = lambda x, y, z: (4000 + x, y, z)
 Ap = lambda x, y, z: (-4000 + x, y, z)
 Cam(0.0, 1.6, (0.12, 1.5, 1.35), yaw=8, dist=1.9, pitch=2, lens=17, look="lab", into="cut", creep=None, name="hook").push(0.25, dur=1.6, shape="ease")
 Cam(1.6, 3.2, (0.2, 1.5, 1.3), yaw=-14, dist=2.6, pitch=3, lens=16, look="lab", into="cut", creep=None, name="asing").arc(14, dur=1.6)
-Cam(3.2, 4.9, (0.1, 1.4, 1.2), yaw=0, dist=5.6, pitch=4, lens=15, look="lab", into="cut", creep=None, name="satu").track(0.4, dur=1.7, shape="linear")
+Cam(3.2, 4.9, (0.1, 1.4, 1.2), yaw=0, dist=5.0, pitch=4, lens=15, look="lab", into="cut", creep=None, name="satu").track(0.4, dur=1.7, shape="linear")
 Cam(4.9, 6.95, (-0.45, 1.1, 1.35), yaw=6, dist=3.4, pitch=4, lens=16, look="lab", into="cut", creep=None, name="dibayar").push(0.2, dur=2.0)
-Cam(6.95, 8.6, (-3.4, 4.0, 1.4), yaw=12, dist=2.6, pitch=2, lens=16, look="lab", into="cut", creep=None, name="nama").push(0.2, dur=1.6)
+Cam(6.95, 8.6, (-4.0, 3.6, 1.4), yaw=10, dist=2.6, pitch=2, lens=16, look="lab", into="cut", creep=None, name="nama").push(0.2, dur=1.6)
 Cam(8.6, 11.0, (-0.8, 3.0, 1.5), yaw=-10, dist=6.4, pitch=6, lens=15, look="lab", into="cut", creep=None, name="lab").arc(16, dur=2.4)
 Cam(11.0, 12.3, (-0.5, 2.0, 1.35), yaw=8, dist=3.3, pitch=2, lens=16, look="lab", into="cut", creep=None, name="cara").push(0.2, dur=1.3)
 Cam(12.3, 15.8, Mp(-0.9, 1.6, 1.35), yaw=14, dist=2.8, pitch=2, lens=16, look="home", into="cut", creep=None, name="dilarang").arc(-14, dur=3.5)
@@ -426,16 +425,16 @@ Cam(25.7, 27.8, (-1.0, 1.5, 1.3), yaw=0, dist=4.0, pitch=3, lens=15, look="lab",
 Cam(27.8, 30.0, (0.0, 1.5, 1.33), yaw=4, dist=1.7, pitch=1, lens=17, look="lab", into="cut", creep=None, name="maju").push(0.3, dur=2.2, shape="ease")
 Cam(30.0, 31.2, (0.03, 1.5, 1.35), yaw=-6, dist=1.25, pitch=0, lens=18, look="lab", into="cut", creep=None, name="hirup").push(0.15, dur=1.2)
 Cam(31.2, 32.4, (0.8, 3.2, 1.55), yaw=-10, dist=4.4, pitch=2, lens=16, look="lab", into="cut", creep=None, name="nilai").push(0.15, dur=1.2)
-Cam(32.4, 34.0, (0.3, 1.4, 1.2), yaw=0, dist=3.4, pitch=3, lens=16, look="lab", into="cut", creep=None, name="pindah").arc(-10, dur=1.6)
+Cam(32.4, 34.0, (0.3, 1.4, 1.25), yaw=0, dist=2.7, pitch=3, lens=16, look="lab", into="cut", creep=None, name="pindah").arc(-10, dur=1.6)
 Cam(34.0, 35.2, (0.58, 1.5, 1.35), yaw=8, dist=1.35, pitch=0, lens=18, look="lab", into="cut", creep=None, name="lagi").push(0.15, dur=1.2)
 Cam(35.2, 37.5, (0.9, 3.2, 1.55), yaw=-8, dist=4.4, pitch=2, lens=16, look="lab", into="cut", creep=None, name="sama").push(0.15, dur=2.3)
 Cam(37.5, 38.6, (1.9, 4.6, 1.8), yaw=-4, dist=1.9, pitch=0, lens=17, look="lab", into="cut", creep=None, name="gagal").push(0.2, dur=1.1)
 Cam(38.6, 40.7, Op(-0.75, 2.0, 1.3), yaw=8, dist=3.0, pitch=2, lens=16, look="office", into="cut", creep=None, name="gampang").push(0.2, dur=2.1)
 Cam(40.7, 41.8, (-1.1, 1.0, 1.45), yaw=-4, dist=1.5, pitch=0, lens=17, look="lab", into="cut", creep=None, name="eits").push(0.2, dur=1.1)
-Cam(41.8, 45.2, Ap(0, 2.0, 1.3), yaw=0, dist=6.0, pitch=2, lens=15, look="hall", into="cut", creep=None, name="duabelas").pull(0.25, dur=3.4)
-Cam(45.2, 47.9, Ap(0, 2.0, 1.25), yaw=0, dist=6.5, pitch=2, lens=15, look="hall", into="cut", creep=None, name="dua").push(0.35, dur=2.7, shape="ease")
-Cam(47.9, 51.7, (-2.4, 3.1, 1.3), yaw=-12, dist=3.4, pitch=3, lens=16, look="lab", into="cut", creep=None, name="latih").arc(18, dur=3.8)
-Cam(51.7, 54.8, (-1.7, 3.4, 1.4), yaw=6, dist=3.2, pitch=2, lens=16, look="lab", into="cut", creep=None, name="kalender").push(0.15, dur=3.1)
+Cam(41.8, 45.2, Ap(0, 2.0, 1.1), yaw=0, dist=5.2, pitch=0, lens=15, look="hall", into="cut", creep=None, name="duabelas").pull(0.25, dur=3.4)
+Cam(45.2, 47.9, Ap(0, 2.0, 1.1), yaw=0, dist=5.6, pitch=0, lens=15, look="hall", into="cut", creep=None, name="dua").push(0.35, dur=2.7, shape="ease")
+Cam(47.9, 51.7, (-1.45, 3.1, 1.3), yaw=-12, dist=3.4, pitch=3, lens=16, look="lab", into="cut", creep=None, name="latih").arc(18, dur=3.8)
+Cam(51.7, 54.8, (-0.9, 3.4, 1.4), yaw=6, dist=3.2, pitch=2, lens=16, look="lab", into="cut", creep=None, name="kalender").push(0.15, dur=3.1)
 Cam(54.8, 56.8, (1.3, 2.0, 1.25), yaw=-6, dist=4.2, pitch=3, lens=15, look="lab", into="cut", creep=None, name="mesin").push(0.15, dur=2.0)
 Cam(56.8, 60.3, (1.4, 2.0, 1.25), yaw=10, dist=3.0, pitch=2, lens=16, look="lab", into="cut", creep=None, name="error").arc(-16, dur=3.5)
 Cam(60.3, 61.9, (0.0, 2.0, 1.4), yaw=0, dist=1.7, pitch=0, lens=17, look="lab", into="cut", creep=None, name="hidung").push(0.3, dur=1.6, shape="ease")
