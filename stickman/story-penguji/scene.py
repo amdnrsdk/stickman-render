@@ -439,4 +439,4 @@ Cam(54.8, 56.8, (1.3, 2.0, 1.25), yaw=-6, dist=4.2, pitch=3, lens=15, look="lab"
 Cam(56.8, 60.3, (1.4, 2.0, 1.25), yaw=10, dist=3.0, pitch=2, lens=16, look="lab", into="cut", creep=None, name="error").arc(-16, dur=3.5)
 Cam(60.3, 61.9, (0.0, 2.0, 1.4), yaw=0, dist=1.7, pitch=0, lens=17, look="lab", into="cut", creep=None, name="hidung").push(0.3, dur=1.6, shape="ease")
 Cam(61.9, 64.4, Mp(-0.2, 1.5, 1.35), yaw=-8, dist=2.0, pitch=1, lens=17, look="home", into="cut", creep=None, name="wangi").push(0.15, dur=2.5)
-Cam(64.4, 67.24, Mp(0.45, 1.9, 1.45), yaw=-4, dist=2.6, pitch=1, lens=17, look="home", into="cut", creep=None, name="duluan").pull(0.6, dur=1.6, shape="ease")
+Cam(64.4, 67.24, Mp(0.45, 1.9, 1.45), yaw=-4, dist=2.6, pitch=1, lens=17, look="home", into="cut", creep=None, name="duluan").pull(0.7, dur=2.84, shape="ease")
