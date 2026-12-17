@@ -1,0 +1,153 @@
+name: Kapten Kopenick (Blender, art pack)
+
+# endL Sejarah Aneh #1: Kapten Köpenick. Renders stickman/story-kopenick (art pack cast of story-sample-art)
+# with EEVEE on llvmpipe in parallel jobs. The cast is drawn on each runner (kit/chars.py + chars_art2.py).
+#   mode stills:  one job per time in `times` (seconds), full size, artifact kopenick-stills-<t>
+#   mode frames:  frames first..last in jobs of `per` frames, artifact kopenick-frames-<a>-<b>
+#   mode handles: the dissolve handle frames (frames_h/) inside first..last, jobs of `per` frames, artifact kopenick-handles-<a>-<b>
+# Voice, captions and the endL mark are added on the laptop (kit/finish.py for dissolves + grade, then finish.sh).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'stills or frames'
+        type: choice
+        options: [stills, frames, handles]
+        default: stills
+      times:
+        description: 'stills: times in seconds, comma separated'
+        type: string
+        default: '2.1,5.9,9.9,14.4,18.3,22.6,25.5,26.6,28.0,30.2,32.7,35.3,37.0,37.8,39.8,43.9,48.2,51.7,54.0,54.7,55.5,58.3,61.9,64.7,67.5,69.9,73.0,75.6,77.0,78.0,79.6,82.3'
+      first:
+        type: string
+        default: '1'
+      last:
+        type: string
+        default: '2510'
+      per:
+        description: 'frames per job'
+        type: string
+        default: '15'
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          mode = "${{ inputs.mode }}"
+          if mode == "stills":
+              jobs = [t.strip() for t in "${{ inputs.times }}".split(",") if t.strip()]
+          else:
+              a, b, n = int("${{ inputs.first }}"), int("${{ inputs.last }}"), int("${{ inputs.per }}")
+              jobs = [f"{s}-{min(b, s + n - 1)}" for s in range(a, b + 1, n)]
+          assert len(jobs) <= 256, len(jobs)
+          print("matrix=" + json.dumps(jobs))
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: stickman
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install system libraries (Mesa GL for EEVEE on llvmpipe)
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            unzip libgl1 libegl1 libglx-mesa0 libgl1-mesa-dri \
+            mesa-vulkan-drivers libxi6 libxrender1 libxfixes3 \
+            libxkbcommon0 libsm6 libxxf86vm1
+
+      - name: Create 8 GB swap
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /swapfile || true
+          if [ -e /swapfile ]; then SWAPFILE=/swapfile2; else SWAPFILE=/swapfile; fi
+          sudo fallocate -l 8G "$SWAPFILE" || sudo dd if=/dev/zero of="$SWAPFILE" bs=1M count=8192
+          sudo chmod 600 "$SWAPFILE"; sudo mkswap "$SWAPFILE"; sudo swapon "$SWAPFILE"; free -h
+
+      - name: Install Blender 4.5.3 (6 mirrors, SHA-256 checked)
+        run: |
+          cd $GITHUB_WORKSPACE
+          F=Blender4.5/blender-4.5.3-linux-x64.tar.xz
+          SHA=975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845
+          MIRRORS=(
+            https://download.blender.org/release
+            https://mirrors.ocf.berkeley.edu/blender/release
+            https://ftp.nluug.nl/pub/graphics/blender/release
+            https://mirror.clarkson.edu/blender/release
+            https://ftp.halifax.rwth-aachen.de/blender/release
+            https://mirrors.dotsrc.org/blender/blender-release
+          )
+          OK=0
+          for round in 1 2 3; do
+            for URL in "${MIRRORS[@]}"; do
+              rm -f blender.tar.xz
+              curl -L --fail --retry 2 --connect-timeout 20 --max-time 900 -o blender.tar.xz "$URL/$F" || true
+              echo "round $round, $URL: $(stat -c%s blender.tar.xz 2>/dev/null || echo 0) bytes"
+              if echo "$SHA  blender.tar.xz" | sha256sum -c --status; then OK=1; break 2; fi
+              sleep 5
+            done
+            sleep 30
+          done
+          test "$OK" = 1
+          tar -xf blender.tar.xz
+          ./blender-4.5.3-linux-x64/blender --version
+
+      - name: Set up Python (for the cast drawings)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Unzip art pack and draw the cast
+        run: |
+          unzip -q -o kit/art_v3b.zip -d kit/
+          python -m pip install -q pillow numpy
+          python kit/chars.py story-kopenick > /dev/null
+          python kit/chars_art2.py story-kopenick
+          test -f story-kopenick/cast/meta_v3c.json
+
+      - name: Render
+        env:
+          STUDIO_HDRI: "0"
+        run: |
+          B=$GITHUB_WORKSPACE/blender-4.5.3-linux-x64/blender
+          if [ "${{ inputs.mode }}" = "stills" ]; then
+            $B -b --factory-startup --python kit/render.py -- story-kopenick --v3b --stills "${{ matrix.job }}" 2>&1 | grep -vE "^Fra:|Rendering|Sample" | tail -60
+            mkdir -p out && cp story-kopenick/stills/*.jpg out/
+          elif [ "${{ inputs.mode }}" = "handles" ]; then
+            $B -b --factory-startup --python kit/render.py -- story-kopenick --v3b --handles --frames "${{ matrix.job }}" 2>&1 | grep -vE "^Fra:|Rendering|Sample" | tail -40
+            mkdir -p out && (cp story-kopenick/frames_h/*.jpg out/ 2>/dev/null || true)
+            touch out/.keep
+          else
+            $B -b --factory-startup --python kit/render.py -- story-kopenick --v3b --frames "${{ matrix.job }}" 2>&1 | grep -vE "^Fra:|Rendering|Sample" | tail -40
+            mkdir -p out && cp story-kopenick/frames/*.jpg out/
+            A=${{ matrix.job }}; A=${A%-*}; Z=${{ matrix.job }}; Z=${Z#*-}
+            test "$(ls out/*.jpg | wc -l)" = "$(( Z - A + 1 ))"
+          fi
+          test -z "$(find out -name '*.jpg' -size 0)"
+          ls out | head
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: kopenick-${{ inputs.mode }}-${{ matrix.job }}
+          include-hidden-files: true
+          path: stickman/out/
+          retention-days: 7
