@@ -68,7 +68,8 @@ jobs:
 
       - name: Install system libraries (Mesa GL for EEVEE on llvmpipe)
         run: |
-          sudo apt-get update -qq
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources   # a third-party repo that sometimes 403s and fails the whole job
+          sudo apt-get update -qq || true
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
             unzip libgl1 libegl1 libglx-mesa0 libgl1-mesa-dri \
             mesa-vulkan-drivers libxi6 libxrender1 libxfixes3 \
