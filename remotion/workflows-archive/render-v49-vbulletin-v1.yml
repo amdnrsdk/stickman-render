@@ -1,0 +1,129 @@
+# Render DiBalikLayarVbulletin composition (Di Balik Layar EP 15, vBulletin).
+# 2077 frames (69,23 detik) di 30 fps, 1080x1920. VO ElevenLabs Alvar
+# (flow qOmKAibLXPEbZf6cByBf, pace 156,2 wpm DI ATAS target, diterima
+# apa adanya atas keputusan bill; mix.wav md5 2476a19f8f74b5e7b6f9fdb1758e268a).
+# Komponen: src/videos/v49-vbulletin/Video49Vbulletin.tsx, md5 b74a3b44653458d80ad58e1f2539fff6.
+# Captions captions49.ts (129 kata, timing forced alignment) md5 5152b5ba4b6bcbc943e70ddab58af331.
+# 20 job paralel @ 104 frame (frame 0-2076, job terakhir 101 frame),
+# hasil berupa 20 chunk MP4 video49-v1-chunk-N yang diunggah ke release BARU video49-render-v1.
+name: Render Video49Vbulletin v1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-v49-vbulletin-v1.yml"
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+
+          - job: 0
+            start: 0
+            end: 103
+          - job: 1
+            start: 104
+            end: 207
+          - job: 2
+            start: 208
+            end: 311
+          - job: 3
+            start: 312
+            end: 415
+          - job: 4
+            start: 416
+            end: 519
+          - job: 5
+            start: 520
+            end: 623
+          - job: 6
+            start: 624
+            end: 727
+          - job: 7
+            start: 728
+            end: 831
+          - job: 8
+            start: 832
+            end: 935
+          - job: 9
+            start: 936
+            end: 1039
+          - job: 10
+            start: 1040
+            end: 1143
+          - job: 11
+            start: 1144
+            end: 1247
+          - job: 12
+            start: 1248
+            end: 1351
+          - job: 13
+            start: 1352
+            end: 1455
+          - job: 14
+            start: 1456
+            end: 1559
+          - job: 15
+            start: 1560
+            end: 1663
+          - job: 16
+            start: 1664
+            end: 1767
+          - job: 17
+            start: 1768
+            end: 1871
+          - job: 18
+            start: 1872
+            end: 1975
+          - job: 19
+            start: 1976
+            end: 2076
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render chunk
+        run: npx remotion render DiBalikLayarVbulletin video49-v1-chunk-${{ matrix.job }}.mp4 --frames=${{ matrix.start }}-${{ matrix.end }}
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: video49-v1-chunk-${{ matrix.job }}
+          path: video49-v1-chunk-${{ matrix.job }}.mp4
+
+  publish:
+    name: Publish chunks to release
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video49-v1-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l chunks/
+          test $(ls chunks/video49-v1-chunk-*.mp4 | wc -l) = "20"
+          gh release create video49-render-v1 --title "video49-render-v1" || true
+          gh release upload video49-render-v1 chunks/video49-v1-chunk-*.mp4 --clobber

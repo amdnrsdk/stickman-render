@@ -1,0 +1,125 @@
+# Render DiBalikLayarVibeCodingDoc composition (Di Balik Layar EP 10 baru, dokumenter vibe coding, pengganti EP 10 lama 3 repo)
+# 7947 frames (264,90 detik) di 30 fps, 1080x1920.
+# v1: gaya kombinasi EP 07 (kartu post X Karpathy + corong prompt, mockup aplikasi keuangan, kartu bukti Lovable + Escape, checklist 4 pemeriksaan L13 + count-up 0-4, pecah 2A/2B, 3A/3B, 4A/4B, 5A/5B/5C, 6A/6B, 7A/7B/7C, 8A/8B, 9A/9B/9C, 10A/10B, 11A/11B/11C, 12A/12B, 13A/13B/13C, 14A/14B, 15A/15B/15C); tanpa pil LANGKAH/PENUTUP.
+# 20 job paralel: job 0-18 @ 397 frame (frame 0-7542), job 19 @ 404 frame (frame 7543-7946),
+# hasil berupa 20 chunk MP4 video45-v1-chunk-N yang diunggah ke release BARU video45-render-v1.
+name: Render Video45VibeCodingDoc v1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-v45-vibe-coding-doc-v1.yml"
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: 0
+            start: 0
+            end: 396
+          - job: 1
+            start: 397
+            end: 793
+          - job: 2
+            start: 794
+            end: 1190
+          - job: 3
+            start: 1191
+            end: 1587
+          - job: 4
+            start: 1588
+            end: 1984
+          - job: 5
+            start: 1985
+            end: 2381
+          - job: 6
+            start: 2382
+            end: 2778
+          - job: 7
+            start: 2779
+            end: 3175
+          - job: 8
+            start: 3176
+            end: 3572
+          - job: 9
+            start: 3573
+            end: 3969
+          - job: 10
+            start: 3970
+            end: 4366
+          - job: 11
+            start: 4367
+            end: 4763
+          - job: 12
+            start: 4764
+            end: 5160
+          - job: 13
+            start: 5161
+            end: 5557
+          - job: 14
+            start: 5558
+            end: 5954
+          - job: 15
+            start: 5955
+            end: 6351
+          - job: 16
+            start: 6352
+            end: 6748
+          - job: 17
+            start: 6749
+            end: 7145
+          - job: 18
+            start: 7146
+            end: 7542
+          - job: 19
+            start: 7543
+            end: 7946
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render chunk
+        run: npx remotion render DiBalikLayarVibeCodingDoc video45-v1-chunk-${{ matrix.job }}.mp4 --frames=${{ matrix.start }}-${{ matrix.end }}
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: video45-v1-chunk-${{ matrix.job }}
+          path: video45-v1-chunk-${{ matrix.job }}.mp4
+
+  publish:
+    name: Publish chunks to release
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video45-v1-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l chunks/
+          test $(ls chunks/video45-v1-chunk-*.mp4 | wc -l) = "20"
+          gh release create video45-render-v1 --title "video45-render-v1" || true
+          gh release upload video45-render-v1 chunks/video45-v1-chunk-*.mp4 --clobber

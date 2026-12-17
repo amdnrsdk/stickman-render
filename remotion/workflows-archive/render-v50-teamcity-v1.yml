@@ -1,0 +1,129 @@
+# Render DiBalikLayarTeamCity composition (Di Balik Layar EP 16, TeamCity).
+# 1923 frames (64,10 detik) di 30 fps, 1080x1920. VO bill, file audio
+# (audio/vo-full.wav md5 a174f4d2b5b86ae3699a4fd9c6f4962d, mono 24 kHz,
+# 60,29 dtk; mix.wav md5 c15d438e87d6ce9d07a5a578a78bae50, -15,0 LUFS).
+# Komponen: src/videos/v50-teamcity/Video50TeamCity.tsx, md5 06ae0bf3f891b517ae065075c1681577.
+# Captions captions50.ts (123 kata, timing forced alignment) md5 6741eeeaba349a0e36737b92d22a9e58.
+# 20 job paralel @ 96 frame (frame 0-1922, job terakhir 99 frame),
+# hasil berupa 20 chunk MP4 video50-v1-chunk-N yang diunggah ke release BARU video50-render-v1.
+name: Render Video50TeamCity v1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-v50-teamcity-v1.yml"
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+
+          - job: 0
+            start: 0
+            end: 95
+          - job: 1
+            start: 96
+            end: 191
+          - job: 2
+            start: 192
+            end: 287
+          - job: 3
+            start: 288
+            end: 383
+          - job: 4
+            start: 384
+            end: 479
+          - job: 5
+            start: 480
+            end: 575
+          - job: 6
+            start: 576
+            end: 671
+          - job: 7
+            start: 672
+            end: 767
+          - job: 8
+            start: 768
+            end: 863
+          - job: 9
+            start: 864
+            end: 959
+          - job: 10
+            start: 960
+            end: 1055
+          - job: 11
+            start: 1056
+            end: 1151
+          - job: 12
+            start: 1152
+            end: 1247
+          - job: 13
+            start: 1248
+            end: 1343
+          - job: 14
+            start: 1344
+            end: 1439
+          - job: 15
+            start: 1440
+            end: 1535
+          - job: 16
+            start: 1536
+            end: 1631
+          - job: 17
+            start: 1632
+            end: 1727
+          - job: 18
+            start: 1728
+            end: 1823
+          - job: 19
+            start: 1824
+            end: 1922
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render chunk
+        run: npx remotion render DiBalikLayarTeamCity video50-v1-chunk-${{ matrix.job }}.mp4 --frames=${{ matrix.start }}-${{ matrix.end }}
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: video50-v1-chunk-${{ matrix.job }}
+          path: video50-v1-chunk-${{ matrix.job }}.mp4
+
+  publish:
+    name: Publish chunks to release
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video50-v1-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l chunks/
+          test $(ls chunks/video50-v1-chunk-*.mp4 | wc -l) = "20"
+          gh release create video50-render-v1 --title "video50-render-v1" || true
+          gh release upload video50-render-v1 chunks/video50-v1-chunk-*.mp4 --clobber

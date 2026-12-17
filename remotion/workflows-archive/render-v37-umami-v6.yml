@@ -1,0 +1,125 @@
+# Render DiBalikLayarUmami v6 PARSIAL composition (Di Balik Layar EP 06, umami CVE-2026-138445)
+# 2178 frames (72,58 detik) di 30 fps, 1080x1920.
+# 19 job paralel: job 0-17 @ 120 frame (frame 0-2159), job 18 @ 18 frame (frame 2160-2177),
+# hasil berupa 19 chunk MP4 yang diunggah ke release video37-render.
+# Dibuat untuk v6 PARSIAL karena workflow v5 (render-v37-umami-v5.yml) hanya me-render 2045 frame;
+# v6 L1 baru dieja (4,33 dtk, 4,40 dtk lebih panjang) dan L2-L6 bergeser +4,42 dtk,
+# total 2178 frame, jadi frame 2045-2177 (tail penutup) tidak ter-render oleh workflow v5.
+# v6 PARSIAL: L1 BARU dieja + L2 LAMA (take v5); ejaan L2 "es ku el" ditunda karena kuota ElevenLabs habis.
+name: Render Video37Umami v6
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-v37-umami-v6.yml"
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: 0
+            start: 0
+            end: 119
+          - job: 1
+            start: 120
+            end: 239
+          - job: 2
+            start: 240
+            end: 359
+          - job: 3
+            start: 360
+            end: 479
+          - job: 4
+            start: 480
+            end: 599
+          - job: 5
+            start: 600
+            end: 719
+          - job: 6
+            start: 720
+            end: 839
+          - job: 7
+            start: 840
+            end: 959
+          - job: 8
+            start: 960
+            end: 1079
+          - job: 9
+            start: 1080
+            end: 1199
+          - job: 10
+            start: 1200
+            end: 1319
+          - job: 11
+            start: 1320
+            end: 1439
+          - job: 12
+            start: 1440
+            end: 1559
+          - job: 13
+            start: 1560
+            end: 1679
+          - job: 14
+            start: 1680
+            end: 1799
+          - job: 15
+            start: 1800
+            end: 1919
+          - job: 16
+            start: 1920
+            end: 2039
+          - job: 17
+            start: 2040
+            end: 2159
+          - job: 18
+            start: 2160
+            end: 2177
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render chunk
+        run: npx remotion render DiBalikLayarUmami video37-v6-chunk-${{ matrix.job }}.mp4 --frames=${{ matrix.start }}-${{ matrix.end }}
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: video37-v6-chunk-${{ matrix.job }}
+          path: video37-v6-chunk-${{ matrix.job }}.mp4
+
+  publish:
+    name: Publish chunks to release
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video37-v6-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l chunks/
+          test $(ls chunks/video37-v6-chunk-*.mp4 | wc -l) = "19"
+          gh release create video37-render --title "video37-render" || true
+          gh release upload video37-render chunks/video37-v6-chunk-*.mp4 --clobber

@@ -1,0 +1,129 @@
+# Render DiBalikLayarForma composition (Di Balik Layar EP 13, Forma).
+# 1808 frames (60,27 detik) di 30 fps, 1080x1920. VO file audio bill
+# (Generated_Audio 3 Des 2026, 58,29 dtk, pace 135,7 wpm, bukan Alvar/Edge TTS).
+# Komponen: src/videos/v48-forma/Video48Forma.tsx, md5 52aa664c24a876c7cda776a692b8be65.
+# Captions captions48.ts (131 kata, timing WhisperX) + mix.wav md5 fc46481f3b48f0628e1b81dc29e56345.
+# Aset screenshot repo asli: public/v48-forma/ (12 PNG, staticFile) HARUS sudah di branch
+# sebelum workflow ini di-push, atau render gagal (aset tidak ditemukan).
+# 20 job paralel @ 94 frame (frame 0-1807, job terakhir 22 frame),
+# hasil berupa 20 chunk MP4 video48-v1-chunk-N yang diunggah ke release BARU video48-render-v1.
+name: Render Video48Forma v1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-v48-forma-v1.yml"
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: 0
+            start: 0
+            end: 93
+          - job: 1
+            start: 94
+            end: 187
+          - job: 2
+            start: 188
+            end: 281
+          - job: 3
+            start: 282
+            end: 375
+          - job: 4
+            start: 376
+            end: 469
+          - job: 5
+            start: 470
+            end: 563
+          - job: 6
+            start: 564
+            end: 657
+          - job: 7
+            start: 658
+            end: 751
+          - job: 8
+            start: 752
+            end: 845
+          - job: 9
+            start: 846
+            end: 939
+          - job: 10
+            start: 940
+            end: 1033
+          - job: 11
+            start: 1034
+            end: 1127
+          - job: 12
+            start: 1128
+            end: 1221
+          - job: 13
+            start: 1222
+            end: 1315
+          - job: 14
+            start: 1316
+            end: 1409
+          - job: 15
+            start: 1410
+            end: 1503
+          - job: 16
+            start: 1504
+            end: 1597
+          - job: 17
+            start: 1598
+            end: 1691
+          - job: 18
+            start: 1692
+            end: 1785
+          - job: 19
+            start: 1786
+            end: 1807
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render chunk
+        run: npx remotion render DiBalikLayarForma video48-v1-chunk-${{ matrix.job }}.mp4 --frames=${{ matrix.start }}-${{ matrix.end }}
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: video48-v1-chunk-${{ matrix.job }}
+          path: video48-v1-chunk-${{ matrix.job }}.mp4
+
+  publish:
+    name: Publish chunks to release
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video48-v1-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l chunks/
+          test $(ls chunks/video48-v1-chunk-*.mp4 | wc -l) = "20"
+          gh release create video48-render-v1 --title "video48-render-v1" || true
+          gh release upload video48-render-v1 chunks/video48-v1-chunk-*.mp4 --clobber

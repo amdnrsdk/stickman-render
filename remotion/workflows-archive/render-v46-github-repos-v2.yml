@@ -1,0 +1,128 @@
+# Render DiBalikLayarGithubRepos composition (Di Balik Layar EP 11 BARU, 5 repo GitHub,
+# pengganti EP 11 lama v44 checklist; EP 10 baru v45 tetap ada, jangan tertukar).
+# 8640 frames (288,00 detik) di 30 fps, 1080x1920. VO v2 ElevenLabs Alvar
+# (akun baru, flow 6w1PUk8olxRPtTwFdk3E); v1 Edge TTS 8879 frame diganti.
+# Komponen: src/videos/v46-github-repos/Video46GithubRepos.tsx, md5 5bc6368754bdced09198736e8d1d105a.
+# Captions captions46.ts v2 (timing Alvar) + mix.wav v2 md5 09957fd7c0a02e5a8f9b6299c0d22cea.
+# 20 job paralel @ 432 frame (frame 0-8639),
+# hasil berupa 20 chunk MP4 video46-v2-chunk-N yang diunggah ke release BARU video46-render-v2.
+name: Render Video46GithubRepos v2
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-v46-github-repos-v2.yml"
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: 0
+            start: 0
+            end: 431
+          - job: 1
+            start: 432
+            end: 863
+          - job: 2
+            start: 864
+            end: 1295
+          - job: 3
+            start: 1296
+            end: 1727
+          - job: 4
+            start: 1728
+            end: 2159
+          - job: 5
+            start: 2160
+            end: 2591
+          - job: 6
+            start: 2592
+            end: 3023
+          - job: 7
+            start: 3024
+            end: 3455
+          - job: 8
+            start: 3456
+            end: 3887
+          - job: 9
+            start: 3888
+            end: 4319
+          - job: 10
+            start: 4320
+            end: 4751
+          - job: 11
+            start: 4752
+            end: 5183
+          - job: 12
+            start: 5184
+            end: 5615
+          - job: 13
+            start: 5616
+            end: 6047
+          - job: 14
+            start: 6048
+            end: 6479
+          - job: 15
+            start: 6480
+            end: 6911
+          - job: 16
+            start: 6912
+            end: 7343
+          - job: 17
+            start: 7344
+            end: 7775
+          - job: 18
+            start: 7776
+            end: 8207
+          - job: 19
+            start: 8208
+            end: 8639
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render chunk
+        run: npx remotion render DiBalikLayarGithubRepos video46-v2-chunk-${{ matrix.job }}.mp4 --frames=${{ matrix.start }}-${{ matrix.end }}
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: video46-v2-chunk-${{ matrix.job }}
+          path: video46-v2-chunk-${{ matrix.job }}.mp4
+
+  publish:
+    name: Publish chunks to release
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video46-v2-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l chunks/
+          test $(ls chunks/video46-v2-chunk-*.mp4 | wc -l) = "20"
+          gh release create video46-render-v2 --title "video46-render-v2" || true
+          gh release upload video46-render-v2 chunks/video46-v2-chunk-*.mp4 --clobber

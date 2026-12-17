@@ -1,0 +1,125 @@
+# Render DiBalikLayarRejetto composition (Di Balik Layar EP 08, Rejetto HFS CVE-2026-61500)
+# 2332 frames (77,73 detik) di 30 fps, 1080x1920.
+# v2: komponen animasi teks baru (glitch, scramble, liquid fill, outline-to-fill); durasi, mix, caption TIDAK berubah.
+# 20 job paralel: job 0-18 @ 120 frame (frame 0-2279), job 19 @ 52 frame (frame 2280-2331),
+# hasil berupa 20 chunk MP4 video39-v2-chunk-N yang diunggah ke release video39-render YANG SAMA (sudah ada dari v1).
+name: Render Video39Rejetto v2
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-v39-rejetto-v2.yml"
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: 0
+            start: 0
+            end: 119
+          - job: 1
+            start: 120
+            end: 239
+          - job: 2
+            start: 240
+            end: 359
+          - job: 3
+            start: 360
+            end: 479
+          - job: 4
+            start: 480
+            end: 599
+          - job: 5
+            start: 600
+            end: 719
+          - job: 6
+            start: 720
+            end: 839
+          - job: 7
+            start: 840
+            end: 959
+          - job: 8
+            start: 960
+            end: 1079
+          - job: 9
+            start: 1080
+            end: 1199
+          - job: 10
+            start: 1200
+            end: 1319
+          - job: 11
+            start: 1320
+            end: 1439
+          - job: 12
+            start: 1440
+            end: 1559
+          - job: 13
+            start: 1560
+            end: 1679
+          - job: 14
+            start: 1680
+            end: 1799
+          - job: 15
+            start: 1800
+            end: 1919
+          - job: 16
+            start: 1920
+            end: 2039
+          - job: 17
+            start: 2040
+            end: 2159
+          - job: 18
+            start: 2160
+            end: 2279
+          - job: 19
+            start: 2280
+            end: 2331
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render chunk
+        run: npx remotion render DiBalikLayarRejetto video39-v2-chunk-${{ matrix.job }}.mp4 --frames=${{ matrix.start }}-${{ matrix.end }}
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: video39-v2-chunk-${{ matrix.job }}
+          path: video39-v2-chunk-${{ matrix.job }}.mp4
+
+  publish:
+    name: Publish chunks to release
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video39-v2-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l chunks/
+          test $(ls chunks/video39-v2-chunk-*.mp4 | wc -l) = "20"
+          gh release create video39-render --title "video39-render" || true
+          gh release upload video39-render chunks/video39-v2-chunk-*.mp4 --clobber

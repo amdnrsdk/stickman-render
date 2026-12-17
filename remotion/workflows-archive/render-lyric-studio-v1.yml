@@ -1,0 +1,130 @@
+# Render DiBalikLayarLyricStudio composition (Di Balik Layar, VS Code Lyric Studio).
+# 1693 frames (56,43 detik) di 30 fps, 1080x1920. VO file audio bill
+# (22,52 dtk) + demo penuh 31,50 dtk + kartu akhir 2,40 dtk.
+# Komponen: src/videos/v-lyric-studio/VideoLyricStudio.tsx, md5 9d63e050bef959892fe17be15896b305.
+# Captions captionsLyric.ts (52 kata, timing WhisperX + forced alignment, md5 8e27b490cd0ee48bc32e06e4795d2654).
+# Aset demo: public/lyric-studio/screen-demo.mp4 (md5 6034c27b5d1d713a9d29335ee093ec49,
+# 1080x1920, 120fps, 31,5 dtk) HARUS sudah di branch sebelum workflow ini
+# di-push, atau render gagal (aset tidak ditemukan).
+# 20 job paralel @ 85 frame (frame 0-1692, job terakhir 78 frame),
+# hasil berupa 20 chunk MP4 video-lyric-v1-chunk-N yang diunggah ke release BARU video-lyric-render-v1.
+name: Render VideoLyricStudio v1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-lyric-studio-v1.yml"
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: 0
+            start: 0
+            end: 84
+          - job: 1
+            start: 85
+            end: 169
+          - job: 2
+            start: 170
+            end: 254
+          - job: 3
+            start: 255
+            end: 339
+          - job: 4
+            start: 340
+            end: 424
+          - job: 5
+            start: 425
+            end: 509
+          - job: 6
+            start: 510
+            end: 594
+          - job: 7
+            start: 595
+            end: 679
+          - job: 8
+            start: 680
+            end: 764
+          - job: 9
+            start: 765
+            end: 849
+          - job: 10
+            start: 850
+            end: 934
+          - job: 11
+            start: 935
+            end: 1019
+          - job: 12
+            start: 1020
+            end: 1104
+          - job: 13
+            start: 1105
+            end: 1189
+          - job: 14
+            start: 1190
+            end: 1274
+          - job: 15
+            start: 1275
+            end: 1359
+          - job: 16
+            start: 1360
+            end: 1444
+          - job: 17
+            start: 1445
+            end: 1529
+          - job: 18
+            start: 1530
+            end: 1614
+          - job: 19
+            start: 1615
+            end: 1692
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render chunk
+        run: npx remotion render DiBalikLayarLyricStudio video-lyric-v1-chunk-${{ matrix.job }}.mp4 --frames=${{ matrix.start }}-${{ matrix.end }}
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-lyric-v1-chunk-${{ matrix.job }}
+          path: video-lyric-v1-chunk-${{ matrix.job }}.mp4
+
+  publish:
+    name: Publish chunks to release
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video-lyric-v1-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l chunks/
+          test $(ls chunks/video-lyric-v1-chunk-*.mp4 | wc -l) = "20"
+          gh release create video-lyric-render-v1 --title "video-lyric-render-v1" || true
+          gh release upload video-lyric-render-v1 chunks/video-lyric-v1-chunk-*.mp4 --clobber

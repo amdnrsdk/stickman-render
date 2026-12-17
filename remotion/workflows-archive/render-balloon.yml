@@ -1,0 +1,317 @@
+name: Render Balloon Post (Blender)
+
+# Stickman #2: Balloon Post of Paris. Renders all 1975 frames in 20
+# parallel jobs (98-99 frames each, EEVEE on ubuntu-latest). Chunk size
+# is deliberately smaller than Stubby's 131: Stubby's heaviest chunk ran
+# ~137 s/frame and hit the 300-minute job limit. At 99 frames the worst
+# chunk is ~3.8 h, inside the limit. Each job uploads frames + dissolve
+# handles as an artifact; the finish job merges them, verifies 1975
+# frames + 152 handles, runs finish.py + check.py, and publishes
+# final.mp4 to release "balloon-post-paris" if check passes.
+#
+# Repo layout assumed (folder stickman/ in this repo):
+#   stickman/kit/render.py, studio.py, finish.py, check.py (from Stubby)
+#   stickman/kit/art_v3b.zip            (unzipped -> kit/art_v3b/)
+#   stickman/fonts/Nunito.ttf           (from Stubby)
+#   stickman/story-balloon/scene.py, cast.json, cast_art2.json,
+#     voice.wav, timing.json, edit.json, photo_gambetta_painting.jpg,
+#     cast.zip                          (unzipped -> story-balloon/cast/)
+#
+# Lessons baked in from Stubby (11 Des 2026):
+# - runner image ships an active /swapfile: swapoff + remove before
+#   creating our own, else "Text file busy".
+# - download.blender.org sometimes serves a ~61 KB error page instead
+#   of the 377 MB tarball: rotate main site + 4 official mirrors, up to
+#   10 attempts, refuse anything under 300 MB.
+# - publish job needs checkout + GH_TOKEN + contents: write.
+# - artifact names unique per chunk.
+#
+# Trigger: push of this file to main, or workflow_dispatch. Upload the
+# story-balloon files FIRST and this workflow file LAST, so the run
+# starts with everything in place.
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/render-balloon.yml
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: 0
+            start: 1
+            end: 99
+          - job: 1
+            start: 100
+            end: 198
+          - job: 2
+            start: 199
+            end: 297
+          - job: 3
+            start: 298
+            end: 396
+          - job: 4
+            start: 397
+            end: 495
+          - job: 5
+            start: 496
+            end: 594
+          - job: 6
+            start: 595
+            end: 693
+          - job: 7
+            start: 694
+            end: 792
+          - job: 8
+            start: 793
+            end: 891
+          - job: 9
+            start: 892
+            end: 990
+          - job: 10
+            start: 991
+            end: 1089
+          - job: 11
+            start: 1090
+            end: 1188
+          - job: 12
+            start: 1189
+            end: 1287
+          - job: 13
+            start: 1288
+            end: 1386
+          - job: 14
+            start: 1387
+            end: 1485
+          - job: 15
+            start: 1486
+            end: 1583
+          - job: 16
+            start: 1584
+            end: 1681
+          - job: 17
+            start: 1682
+            end: 1779
+          - job: 18
+            start: 1780
+            end: 1877
+          - job: 19
+            start: 1878
+            end: 1975
+
+    defaults:
+      run:
+        working-directory: stickman
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show runner resources
+        run: |
+          df -h
+          free -h
+          nproc
+
+      - name: Install system libraries (Mesa GL for EEVEE on llvmpipe)
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            unzip libgl1 libegl1 libglx-mesa0 libgl1-mesa-dri \
+            mesa-vulkan-drivers libxi6 libxrender1 libxfixes3 \
+            libxkbcommon0 libsm6 libxxf86vm1
+
+      - name: Create 8 GB swap (EEVEE on llvmpipe is memory-hungry)
+        run: |
+          # The runner image already ships an active /swapfile; turn swap
+          # off and remove it first (Stubby run #2 lesson), fall back to
+          # /swapfile2 if it cannot be removed.
+          sudo swapoff -a || true
+          sudo rm -f /swapfile || true
+          if [ -e /swapfile ]; then SWAPFILE=/swapfile2; else SWAPFILE=/swapfile; fi
+          sudo fallocate -l 8G "$SWAPFILE" || sudo dd if=/dev/zero of="$SWAPFILE" bs=1M count=8192
+          sudo chmod 600 "$SWAPFILE"
+          sudo mkswap "$SWAPFILE"
+          sudo swapon "$SWAPFILE"
+          free -h
+
+      - name: Install Blender 4.5.3 (portable, matches the local build)
+        run: |
+          # download.blender.org sometimes answers with a ~61 KB error
+          # page instead of the 377 MB tarball (Stubby lessons). Rotate
+          # through the main site and 4 official mirrors (all verified
+          # serving the identical 377397328-byte file), up to 10
+          # attempts, refuse anything under 300 MB.
+          cd $GITHUB_WORKSPACE
+          URLS="https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz https://mirror.clarkson.edu/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz https://mirrors.dotsrc.org/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz"
+          OK=0
+          for URL in $URLS $URLS; do
+            echo "trying $URL"
+            curl -L --max-time 600 -o blender.tar.xz "$URL" || true
+            SIZE=$(stat -c%s blender.tar.xz 2>/dev/null || echo 0)
+            echo "downloaded $SIZE bytes"
+            if [ "$SIZE" -gt 300000000 ]; then OK=1; break; fi
+            echo "too small (error page?), retrying in 15 s..."
+            sleep 15
+          done
+          test "$OK" = "1"
+          tar -xf blender.tar.xz
+          ./blender-4.5.3-linux-x64/blender --version
+
+      - name: Unzip art pack and cast
+        run: |
+          unzip -q -o kit/art_v3b.zip -d kit/
+          unzip -q -o story-balloon/cast.zip -d story-balloon/
+          test -f kit/art_v3b/cobble_ground.png
+          test -f story-balloon/cast/meta.json
+          ls kit/art_v3b | wc -l
+          ls story-balloon/cast | wc -l
+
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+        env:
+          # Procedural painted sky (same look as the approved stills).
+          STUDIO_HDRI: "0"
+        run: |
+          echo "rendering frames ${{ matrix.start }}-${{ matrix.end }}"
+          $GITHUB_WORKSPACE/blender-4.5.3-linux-x64/blender -b --factory-startup \
+            --python kit/render.py -- story-balloon --v3b --frames ${{ matrix.start }}-${{ matrix.end }}
+
+      - name: Render dissolve handles ${{ matrix.start }}-${{ matrix.end }}
+        env:
+          STUDIO_HDRI: "0"
+        run: |
+          echo "rendering handles in ${{ matrix.start }}-${{ matrix.end }}"
+          $GITHUB_WORKSPACE/blender-4.5.3-linux-x64/blender -b --factory-startup \
+            --python kit/render.py -- story-balloon --v3b --handles --frames ${{ matrix.start }}-${{ matrix.end }}
+
+      - name: Verify chunk (frame count, no zero-byte files)
+        run: |
+          EXPECTED=$(( ${{ matrix.end }} - ${{ matrix.start }} + 1 ))
+          GOT=$(ls story-balloon/frames/*.jpg 2>/dev/null | wc -l)
+          echo "frames: got $GOT, expected $EXPECTED"
+          test "$GOT" = "$EXPECTED"
+          echo "handles: $(ls story-balloon/frames_h/*.jpg 2>/dev/null | wc -l)"
+          test -s story-balloon/edit.json
+          find story-balloon/frames story-balloon/frames_h -name '*.jpg' -size 0 | tee empty.txt
+          test ! -s empty.txt
+          df -h
+
+      - name: Stage chunk for upload
+        run: |
+          mkdir -p chunk
+          cp -r story-balloon/frames chunk/frames
+          cp -r story-balloon/frames_h chunk/frames_h
+          cp story-balloon/edit.json chunk/edit.json
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: balloon-frames-${{ matrix.job }}
+          path: stickman/chunk/
+          retention-days: 7
+
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg and Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg
+          python3 -m pip install --break-system-packages --quiet pillow numpy
+          ffmpeg -version | head -1
+
+      - name: Download all chunk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: balloon-frames-*
+          path: merged
+          merge-multiple: true
+
+      - name: Verify all frames present (1975 frames + 152 handles, no gaps)
+        run: |
+          test $(ls merged/frames/*.jpg | wc -l) = "1975"
+          test $(ls merged/frames_h/*.jpg | wc -l) = "152"
+          python3 -c "
+          import os
+          have = {int(f[:-4]) for f in os.listdir('merged/frames') if f.endswith('.jpg')}
+          missing = [f for f in range(1, 1976) if f not in have]
+          assert not missing, f'missing frames: {missing[:20]}'
+          empty = [f for f in os.listdir('merged/frames') if os.path.getsize(os.path.join('merged/frames', f)) == 0]
+          assert not empty, f'empty frames: {empty[:20]}'
+          print('all 1975 frames present, none empty')
+          "
+          test -s merged/edit.json
+
+      - name: Assemble story for finish.py
+        run: |
+          mkdir -p stickman/story-balloon/frames stickman/story-balloon/frames_h
+          cp merged/frames/*.jpg stickman/story-balloon/frames/
+          cp merged/frames_h/*.jpg stickman/story-balloon/frames_h/
+          cp merged/edit.json stickman/story-balloon/edit.json
+          ls stickman/story-balloon/frames | wc -l
+
+      - name: Write runner env.json (ffmpeg + caption font)
+        run: |
+          cat > stickman/kit/env.json <<EOF
+          {
+           "python": "python3",
+           "blender": "blender",
+           "ffmpeg": "/usr/bin/ffmpeg",
+           "font": "$GITHUB_WORKSPACE/stickman/fonts/Nunito.ttf"
+          }
+          EOF
+          cat stickman/kit/env.json
+          test -f stickman/fonts/Nunito.ttf
+
+      - name: Finish (dissolves, grade, captions, voice) -> final.mp4
+        run: python3 stickman/kit/finish.py stickman/story-balloon
+
+      - name: Verify final.mp4
+        run: |
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=width,height,r_frame_rate,duration \
+            -of default=noprint_wrappers=1 stickman/story-balloon/final.mp4
+          ls -l stickman/story-balloon/final.mp4
+
+      - name: Check (format, loudness, cuts, black frames, captions)
+        id: check
+        continue-on-error: true
+        run: python3 stickman/kit/check.py stickman/story-balloon
+
+      - name: Upload final + check report (always, even if check fails)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: balloon-final
+          path: |
+            stickman/story-balloon/final.mp4
+            stickman/story-balloon/captions.json
+            stickman/story-balloon/check/
+          retention-days: 7
+
+      - name: Publish final.mp4 to release balloon-post-paris
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l stickman/story-balloon/final.mp4
+          cat stickman/story-balloon/check/report.md
+          gh release create balloon-post-paris --title "Balloon Post of Paris render" --notes "History Rush stickman #2, Balloon Post of Paris. Blender EEVEE, 1975 frames, 65.8 s, 1080x1920." || true
+          gh release upload balloon-post-paris stickman/story-balloon/final.mp4 --clobber

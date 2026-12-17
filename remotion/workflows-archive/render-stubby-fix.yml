@@ -1,0 +1,266 @@
+name: Render Stubby fix (chunk 4)
+
+# Recovery for run #4 (48700485062, 11 Des 2026): 14 of 15 render jobs
+# succeeded, but job 4 (frames 525-655) hit the 300-minute job timeout
+# (that scene renders at >137 s/frame vs ~92 s/frame elsewhere) and was
+# cancelled, so the finish job was skipped and no final.mp4 was published.
+#
+# This workflow re-renders ONLY frames 525-655, split into 3 parallel jobs
+# (44/44/43 frames, ~2 h each at chunk-4 pace), then the finish job merges
+# those with the 14 finished chunk artifacts downloaded from run #4
+# (cross-run download via run-id), verifies 1957 frames + 208 handles,
+# runs finish.py + check.py, and publishes final.mp4 to release
+# "stubby-sergeant-stubby" if check passes.
+#
+# Handles are safe to split: kit/render.py filters the fixed handle list
+# from edit.json by the --frames range, so the union of the three parts
+# equals the handle set the unsplit chunk 4 would have produced.
+#
+# Trigger: push of this file to main (same pattern as render-blender.yml),
+# or manually via workflow_dispatch.
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/render-stubby-fix.yml
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: 4a
+            start: 525
+            end: 568
+          - job: 4b
+            start: 569
+            end: 612
+          - job: 4c
+            start: 613
+            end: 655
+
+    defaults:
+      run:
+        working-directory: stickman
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show runner resources
+        run: |
+          df -h
+          free -h
+          nproc
+
+      - name: Install system libraries (Mesa GL for EEVEE on llvmpipe)
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            unzip libgl1 libegl1 libglx-mesa0 libgl1-mesa-dri \
+            mesa-vulkan-drivers libxi6 libxrender1 libxfixes3 \
+            libxkbcommon0 libsm6 libxxf86vm1
+
+      - name: Create 8 GB swap (EEVEE on llvmpipe is memory-hungry)
+        run: |
+          # The runner image already ships an active /swapfile; turn swap
+          # off and remove it first (run #2 lesson), fall back to
+          # /swapfile2 if it cannot be removed.
+          sudo swapoff -a || true
+          sudo rm -f /swapfile || true
+          if [ -e /swapfile ]; then SWAPFILE=/swapfile2; else SWAPFILE=/swapfile; fi
+          sudo fallocate -l 8G "$SWAPFILE" || sudo dd if=/dev/zero of="$SWAPFILE" bs=1M count=8192
+          sudo chmod 600 "$SWAPFILE"
+          sudo mkswap "$SWAPFILE"
+          sudo swapon "$SWAPFILE"
+          free -h
+
+      - name: Install Blender 4.5.3 (portable, matches the local build)
+        run: |
+          # download.blender.org sometimes answers with a ~61 KB error
+          # page instead of the 377 MB tarball. Run #3 lost 2 jobs to it;
+          # fix run #1 job 4b got the error page on all 3 retries. So:
+          # rotate through the main site and 4 official mirrors (all
+          # verified serving the identical 377397328-byte file), up to
+          # 10 attempts, and refuse anything that is not clearly the
+          # tarball (> 300 MB).
+          cd $GITHUB_WORKSPACE
+          URLS="https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz https://mirror.clarkson.edu/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz https://mirrors.dotsrc.org/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz"
+          OK=0
+          for URL in $URLS $URLS; do
+            echo "trying $URL"
+            curl -L --max-time 600 -o blender.tar.xz "$URL" || true
+            SIZE=$(stat -c%s blender.tar.xz 2>/dev/null || echo 0)
+            echo "downloaded $SIZE bytes"
+            if [ "$SIZE" -gt 300000000 ]; then OK=1; break; fi
+            echo "too small (error page?), retrying in 15 s..."
+            sleep 15
+          done
+          test "$OK" = "1"
+          tar -xf blender.tar.xz
+          ./blender-4.5.3-linux-x64/blender --version
+
+      - name: Unzip art pack and cast
+        run: |
+          unzip -q -o kit/art_v3b.zip -d kit/
+          unzip -q -o story/cast.zip -d story/
+          test -f kit/art_v3b/cobble_ground.png
+          test -f story/cast/meta.json
+          ls kit/art_v3b | wc -l
+          ls story/cast | wc -l
+
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+        env:
+          # Procedural painted sky (same look as the approved stills).
+          STUDIO_HDRI: "0"
+        run: |
+          echo "rendering frames ${{ matrix.start }}-${{ matrix.end }}"
+          $GITHUB_WORKSPACE/blender-4.5.3-linux-x64/blender -b --factory-startup \
+            --python kit/render.py -- story --v3b --frames ${{ matrix.start }}-${{ matrix.end }}
+
+      - name: Render dissolve handles ${{ matrix.start }}-${{ matrix.end }}
+        env:
+          STUDIO_HDRI: "0"
+        run: |
+          echo "rendering handles in ${{ matrix.start }}-${{ matrix.end }}"
+          $GITHUB_WORKSPACE/blender-4.5.3-linux-x64/blender -b --factory-startup \
+            --python kit/render.py -- story --v3b --handles --frames ${{ matrix.start }}-${{ matrix.end }}
+
+      - name: Verify chunk (frame count, no zero-byte files)
+        run: |
+          EXPECTED=$(( ${{ matrix.end }} - ${{ matrix.start }} + 1 ))
+          GOT=$(ls story/frames/*.jpg 2>/dev/null | wc -l)
+          echo "frames: got $GOT, expected $EXPECTED"
+          test "$GOT" = "$EXPECTED"
+          echo "handles: $(ls story/frames_h/*.jpg 2>/dev/null | wc -l)"
+          test -s story/edit.json
+          find story/frames story/frames_h -name '*.jpg' -size 0 | tee empty.txt
+          test ! -s empty.txt
+          df -h
+
+      - name: Stage chunk for upload
+        run: |
+          mkdir -p chunk
+          cp -r story/frames chunk/frames
+          cp -r story/frames_h chunk/frames_h
+          cp story/edit.json chunk/edit.json
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stubby-frames-${{ matrix.job }}
+          path: stickman/chunk/
+          retention-days: 7
+
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg and Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg
+          python3 -m pip install --break-system-packages --quiet pillow numpy
+          ffmpeg -version | head -1
+
+      - name: Download the 14 finished chunks from run #4
+        uses: actions/download-artifact@v4
+        with:
+          pattern: stubby-frames-*
+          path: merged
+          merge-multiple: true
+          run-id: 48700485062
+          github-token: ${{ github.token }}
+
+      - name: Download re-rendered chunk 4 parts from this run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: stubby-frames-4*
+          path: merged
+          merge-multiple: true
+
+      - name: Verify all frames present (1957 frames + 208 handles, no gaps)
+        run: |
+          test $(ls merged/frames/*.jpg | wc -l) = "1957"
+          test $(ls merged/frames_h/*.jpg | wc -l) = "208"
+          python3 -c "
+          import os
+          have = {int(f[:-4]) for f in os.listdir('merged/frames') if f.endswith('.jpg')}
+          missing = [f for f in range(1, 1958) if f not in have]
+          assert not missing, f'missing frames: {missing[:20]}'
+          empty = [f for f in os.listdir('merged/frames') if os.path.getsize(os.path.join('merged/frames', f)) == 0]
+          assert not empty, f'empty frames: {empty[:20]}'
+          print('all 1957 frames present, none empty')
+          "
+          test -s merged/edit.json
+
+      - name: Assemble story for finish.py
+        run: |
+          mkdir -p stickman/story/frames stickman/story/frames_h
+          cp merged/frames/*.jpg stickman/story/frames/
+          cp merged/frames_h/*.jpg stickman/story/frames_h/
+          cp merged/edit.json stickman/story/edit.json
+          ls stickman/story/frames | wc -l
+
+      - name: Write runner env.json (ffmpeg + caption font)
+        run: |
+          cat > stickman/kit/env.json <<EOF
+          {
+           "python": "python3",
+           "blender": "blender",
+           "ffmpeg": "/usr/bin/ffmpeg",
+           "font": "$GITHUB_WORKSPACE/stickman/fonts/Nunito.ttf"
+          }
+          EOF
+          cat stickman/kit/env.json
+          test -f stickman/fonts/Nunito.ttf
+
+      - name: Finish (dissolves, grade, captions, voice) -> final.mp4
+        run: python3 stickman/kit/finish.py stickman/story
+
+      - name: Verify final.mp4
+        run: |
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=width,height,r_frame_rate,duration \
+            -of default=noprint_wrappers=1 stickman/story/final.mp4
+          ls -l stickman/story/final.mp4
+
+      - name: Check (format, loudness, cuts, black frames, captions)
+        id: check
+        continue-on-error: true
+        run: python3 stickman/kit/check.py stickman/story
+
+      - name: Upload final + check report (always, even if check fails)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stubby-final
+          path: |
+            stickman/story/final.mp4
+            stickman/story/captions.json
+            stickman/story/check/
+          retention-days: 7
+
+      - name: Publish final.mp4 to release stubby-sergeant-stubby
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l stickman/story/final.mp4
+          cat stickman/story/check/report.md
+          gh release create stubby-sergeant-stubby --title "Sergeant Stubby render" --notes "History Rush stickman #1, Sergeant Stubby. Blender EEVEE, 1957 frames, 65.2 s, 1080x1920." || true
+          gh release upload stubby-sergeant-stubby stickman/story/final.mp4 --clobber

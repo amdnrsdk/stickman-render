@@ -1,0 +1,87 @@
+{
+ "fps": 30,
+ "frames": 450,
+ "edits": [
+  {
+   "edit": 91,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 3.0
+  },
+  {
+   "edit": 181,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 6.0
+  },
+  {
+   "edit": 271,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 9.0
+  },
+  {
+   "edit": 361,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 12.0
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.0,
+   "start": 1,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "square"
+  },
+  {
+   "i": 1,
+   "t0": 3.0,
+   "t1": 6.0,
+   "start": 91,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "party"
+  },
+  {
+   "i": 2,
+   "t0": 6.0,
+   "t1": 9.0,
+   "start": 181,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "soldiers"
+  },
+  {
+   "i": 3,
+   "t0": 9.0,
+   "t1": 12.0,
+   "start": 271,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "townsfolk"
+  },
+  {
+   "i": 4,
+   "t0": 12.0,
+   "t1": 15.0,
+   "start": 361,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "kaiser_cu"
+  }
+ ]
+}

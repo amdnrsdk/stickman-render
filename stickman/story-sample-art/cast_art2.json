@@ -1,0 +1,16 @@
+{
+ "bodies": {
+  "kaiser": "body_kaiser", "captain": "body_captain", "mayor": "body_mayor", "cobbler": "body_cobbler",
+  "shopkeeper": "body_shopkeeper", "police": "body_police", "newsboy": "body_newsboy", "photographer": "body_photographer",
+  "clerk": "body_clerk", "treasurer": "body_treasurer",
+  "soldier_*": ["body_soldier_a", "body_soldier_b", "body_soldier_c", "body_soldier_d"],
+  "crowd_01*": "body_folk_01", "crowd_02*": "body_folk_03", "crowd_03*": "body_folk_05",
+  "crowd_04*": "body_folk_06", "crowd_05*": "body_folk_10", "crowd_06*": "body_folk_12"
+ },
+ "sleeve": {"body_kaiser": "#efe8d6"},
+ "cuff": {"body_soldier_a": "#b23228", "body_soldier_b": "#b23228", "body_soldier_c": "#b23228", "body_soldier_d": "#b23228",
+          "body_captain": "#b23228", "body_kaiser": "#c9a23a", "body_mayor": "#efeadf", "body_treasurer": "#efeadf",
+          "body_clerk": "#efeadf", "body_photographer": "#efeadf", "body_police": "#c8ccd4"},
+ "legs": {"soldier_*": "white_boots", "captain": "boots", "police": "boots", "kaiser": "boots"},
+ "body_h": 0.64
+}

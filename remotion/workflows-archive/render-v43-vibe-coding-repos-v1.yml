@@ -1,0 +1,116 @@
+# Render DiBalikLayarVibeCodingRepos composition (Di Balik Layar EP 10, 3 repo GitHub untuk vibe coding: bolt.diy + Cline + Dyad)
+# 1907 frames (63,57 detik) di 30 fps, 1080x1920.
+# v1: gaya kombinasi EP 07 (mockup tiap repo + typing + checklist + count-up star, pecah 2A/2B, 3A/3B, 4A/4B); tanpa pil LANGKAH/PENUTUP.
+# 17 job paralel: job 0-15 @ 112 frame (frame 0-1791), job 16 @ 115 frame (frame 1792-1906),
+# hasil berupa 17 chunk MP4 video43-v1-chunk-N yang diunggah ke release BARU video43-render-v1.
+name: Render Video43VibeCodingRepos v1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-v43-vibe-coding-repos-v1.yml"
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: 0
+            start: 0
+            end: 111
+          - job: 1
+            start: 112
+            end: 223
+          - job: 2
+            start: 224
+            end: 335
+          - job: 3
+            start: 336
+            end: 447
+          - job: 4
+            start: 448
+            end: 559
+          - job: 5
+            start: 560
+            end: 671
+          - job: 6
+            start: 672
+            end: 783
+          - job: 7
+            start: 784
+            end: 895
+          - job: 8
+            start: 896
+            end: 1007
+          - job: 9
+            start: 1008
+            end: 1119
+          - job: 10
+            start: 1120
+            end: 1231
+          - job: 11
+            start: 1232
+            end: 1343
+          - job: 12
+            start: 1344
+            end: 1455
+          - job: 13
+            start: 1456
+            end: 1567
+          - job: 14
+            start: 1568
+            end: 1679
+          - job: 15
+            start: 1680
+            end: 1791
+          - job: 16
+            start: 1792
+            end: 1906
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render chunk
+        run: npx remotion render DiBalikLayarVibeCodingRepos video43-v1-chunk-${{ matrix.job }}.mp4 --frames=${{ matrix.start }}-${{ matrix.end }}
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: video43-v1-chunk-${{ matrix.job }}
+          path: video43-v1-chunk-${{ matrix.job }}.mp4
+
+  publish:
+    name: Publish chunks to release
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video43-v1-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l chunks/
+          test $(ls chunks/video43-v1-chunk-*.mp4 | wc -l) = "17"
+          gh release create video43-render-v1 --title "video43-render-v1" || true
+          gh release upload video43-render-v1 chunks/video43-v1-chunk-*.mp4 --clobber

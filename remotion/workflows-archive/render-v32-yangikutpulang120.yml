@@ -1,0 +1,156 @@
+name: Render Video32 YangIkutPulang120
+
+# Renders all 3600 frames of the YangIkutPulang120 composition
+# (Yang Ikut Pulang, 120 detik, VO v3 ElevenLabs + sinkron v3 + mulut
+# dialog + S14 frozen) in 15 parallel jobs (240 frames each).
+# Each job uploads its 240-frame mp4 as an artifact; the publish job
+# uploads the 15 chunks to release "video32-yangikutpulang120-render"
+# so they can be fetched without the Actions UI. The chunks are
+# concatenated and muxed with audio/mix32-v3.wav LOCALLY afterwards
+# (no audio is staged to GitHub; the composition renders video only).
+#
+# Trigger manually from the Actions tab (workflow_dispatch), or
+# automatically when this workflow file is pushed (push trigger below,
+# path HARUS sama dengan nama file ini, kalau tidak GitHub tidak
+# mengenalinya sebagai workflow).
+# NOTE: gh needs GH_TOKEN passed explicitly; without it the publish
+# step fails with 'To use GitHub CLI in a script, see gh help environment'.
+# The publish job also needs permissions: contents: write AND a checkout
+# step, otherwise it fails with 403 / not a git repository.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/render-v32-yangikutpulang120.yml
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: 0
+            start: 0
+            end: 239
+          - job: 1
+            start: 240
+            end: 479
+          - job: 2
+            start: 480
+            end: 719
+          - job: 3
+            start: 720
+            end: 959
+          - job: 4
+            start: 960
+            end: 1199
+          - job: 5
+            start: 1200
+            end: 1439
+          - job: 6
+            start: 1440
+            end: 1679
+          - job: 7
+            start: 1680
+            end: 1919
+          - job: 8
+            start: 1920
+            end: 2159
+          - job: 9
+            start: 2160
+            end: 2399
+          - job: 10
+            start: 2400
+            end: 2639
+          - job: 11
+            start: 2640
+            end: 2879
+          - job: 12
+            start: 2880
+            end: 3119
+          - job: 13
+            start: 3120
+            end: 3359
+          - job: 14
+            start: 3360
+            end: 3599
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Poppins fonts (karaoke text uses Poppins ExtraBold)
+        run: |
+          mkdir -p ~/.fonts
+          cp fonts/*.ttf ~/.fonts/
+          fc-cache -f
+          fc-list | grep -i poppins
+
+      - name: Install ffmpeg (needed for the ffprobe verification step)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Ensure Chrome Headless Shell
+        run: npx remotion browser ensure
+
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+        run: >
+          npx remotion render YangIkutPulang120
+          video32-chunk-${{ matrix.job }}.mp4
+          --frames=${{ matrix.start }}-${{ matrix.end }}
+          --concurrency=1
+          --timeout=300000
+
+      - name: Verify chunk (must be exactly 240 frames, 1080x1920)
+        run: |
+          FRAMES=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames -of csv=p=0 \
+            video32-chunk-${{ matrix.job }}.mp4)
+          echo "frames=$FRAMES"
+          test "$FRAMES" = "240"
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=width,height -of csv=p=0 \
+            video32-chunk-${{ matrix.job }}.mp4
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: video32-chunk-${{ matrix.job }}
+          path: video32-chunk-${{ matrix.job }}.mp4
+          retention-days: 7
+
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all chunk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: video32-chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Publish chunks to release video32-yangikutpulang120-render
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -l chunks/
+          test $(ls chunks/video32-chunk-*.mp4 | wc -l) = "15"
+          gh release create video32-yangikutpulang120-render --title "Video32 YangIkutPulang120 render chunks" --notes "Yang Ikut Pulang 120 detik, VO v3 ElevenLabs + sinkron v3 + mulut dialog. 15 chunks of 240 frames." || true
+          gh release upload video32-yangikutpulang120-render chunks/video32-chunk-*.mp4 --clobber
