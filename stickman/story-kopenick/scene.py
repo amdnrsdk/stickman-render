@@ -1217,7 +1217,7 @@ t12w = W(12, "world"); t12k = W(12, "and")
 for i, (nm, x, y, fc) in enumerate([("crowd_01", 22.8, 2.4, 1), ("crowd_02", 24.0, 1.4, -1), ("crowd_03", 25.6, 2.7, 1),
                                      ("crowd_04", 27.45, 1.2, -1), ("crowd_05", 28.6, 2.6, 1), ("crowd_06", 30.0, 1.7, -1)]):
     nc = char(nm, BS + V(x, y, Z), face=fc, expr="neutral")
-    pp_ = give_paper(nc, "CAPTAIN!")
+    pp_ = give_paper(nc, "KAPTEN!")
     if not V3B: nc.gesture(t12b - 0.2, t12k + 0.3, "hold")
     nc.expr(W(12, "story") + 0.12 * i, ["laugh", "grin", "happy", "shocked", "laugh", "smug"][i % 6]); nc.bounce(W(12, "story") + 0.12 * i, t12k + 0.3, amp=0.03, hz=4.5)
     nc.tilt(W(12, "went") + 0.1 * i, t12k + 0.3, 10 * fc)
@@ -1227,7 +1227,7 @@ npap = attach(paper_parts("EKSTRA!"), nb_, (0.5, -0.08, 0.92))
 nb_.gesture(t12b - 0.2, t12k + 0.3, "point"); nb_.say(t12b + 0.1, t12k)
 window_vis(nb_, t12b, t12k, props=[npap])
 for k in range(6):          # v3: printed front pages (were five blank boards)   # pass 4: six, further off (the near one read as pasted on)
-    fp = group(paper_parts("CAPTAIN!"), "flying_paper")
+    fp = group(paper_parts("KAPTEN!"), "flying_paper")
     # pass 3: every page stays upright and faces down the street toward the camera (two hung upside down, one sat on the clock)
     fp.location = BS + V(29.6 + k * 1.3, (1.5, -1.3, 2.6, -2.2, 0.6, -0.6, 3.2, -2.9)[k], (2.5, 3.3, 3.9, 2.9, 4.4, 2.2, 3.1, 3.7)[k])
     fp.rotation_euler = (math.radians((-12, 14, -20, 10, -8, 18, -15, 6)[k]), math.radians((-16, 12, 22, -24, 8, -10, 18, -6)[k]), math.radians(-72 + (0, 14, -12, 20, -18, 8, -6, 16)[k]))
@@ -1307,7 +1307,7 @@ light("AREA", PL + V(0, 2.2, 5.0), energy=150, color=(1.0, 0.84, 0.66), radius=2
 light("AREA", PL + V(-3.0, 0.0, 4.5), energy=120, color=(0.72, 0.8, 1.0), radius=3.0, reach=10, name="pl_cool")
 t12l = W(12, "laughed")
 ks = char("kaiser", PL + V(0.0, 1.0, 0), face=-1, expr="smug")
-kp = attach(paper_parts("CAPTAIN!"), ks, (0.45, -0.07, 0.8), unflip=True)      # pass 3: held up by its bottom edge (was 0.63, 0.49: it leaned on the dais)
+kp = attach(paper_parts("KAPTEN!"), ks, (0.45, -0.07, 0.8), unflip=True)      # pass 3: held up by its bottom edge (was 0.63, 0.49: it leaned on the dais)
 # pass 2b position:     # pass 2b: in his hand at his side (it floated on his belly and hid the mantle)
 kp.rotation_euler = (0, math.radians(-14), 0)
 ks.gesture(t12k - 0.2, T.dur, "hold")
@@ -1480,7 +1480,7 @@ show_at(group(bunt, "th_bunting_all"), on_cut(t10) - PAD, on_cut(t12t) + PAD)
 for i, (nm, x_, y_, fc_) in enumerate([("crowd_09", 21.4, 1.0, 1), ("crowd_15", 23.4, 0.3, -1), ("crowd_10", 25.0, 3.1, 1),
                                         ("crowd_16", 29.1, -0.55, -1), ("crowd_11", 29.4, 3.0, 1), ("crowd_12", 31.3, 0.9, -1)]):
     nc_ = char(nm, BS + V(x_, y_, Z), face=fc_, expr="neutral")
-    pp2_ = give_paper(nc_, "CAPTAIN!")
+    pp2_ = give_paper(nc_, "KAPTEN!")
     nc_.gesture(t12b - 0.2, t12k + 0.3, "hold")
     nc_.expr(W(12, "story") + 0.09 * i + 0.05, ["happy", "laugh", "shocked", "grin", "laugh", "happy"][i % 6]); nc_.bounce(W(12, "story") + 0.09 * i + 0.05, t12k + 0.3, amp=0.03, hz=4.2)
     window_vis(nc_, t12b, t12k, props=[pp2_])
@@ -1732,7 +1732,7 @@ TH_TODAY = [(-6.5, -9.2, 1), (-8.2, -10.4, 1), (5.6, -9.6, -1), (7.4, -10.8, -1)
             (9.8, -6.6, -1), (-3.2, -11.6, 1), (1.6, -12.0, -1)]
 crowd_cluster(TH, TH_TODAY, t_end_1906, None, seed=5, react=[(W(15, "statue"), ("happy", "grin", "laugh"))])
 crowd_cluster(BS, [(33.2, 2.2, -1), (34.8, 1.0, -1), (19.6, 2.8, 1), (18.0, 1.0, 1), (36.4, 2.9, -1), (17.0, 3.0, 1), (37.8, 1.4, -1),
-                   (32.0, 0.4, -1)], t12b, t12k, seed=8, react=[(W(12, "story"), ("laugh", "grin", "shocked"))], papers="CAPTAIN!")
+                   (32.0, 0.4, -1)], t12b, t12k, seed=8, react=[(W(12, "story"), ("laugh", "grin", "shocked"))], papers="KAPTEN!")
 crowd_cluster(KB, [(-12.5, 3.6, 1), (-10.8, 4.2, 1), (12.6, 3.4, -1), (14.0, 4.1, -1), (-15.0, 3.9, 1), (15.6, 3.5, -1)], W(3, "outside"), None,
               seed=11, react=[(W(4, "He"), ("shocked", "worried")), (W(13, "In"), ("neutral", "smug"))])
 crowd_cluster(FR, [(-6.4, -1.8, 1), (-7.4, -2.6, 1), (5.4, -2.0, -1), (6.6, -1.2, -1), (-5.0, -3.4, 1), (4.2, -3.2, -1), (-8.6, -0.6, 1),
