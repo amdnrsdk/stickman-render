@@ -59,7 +59,7 @@ put("newspaper_stack", 6.0, -6.8, h=0.5, billboard=True)
 put("camera_tripod", 10.2, -7.6, h=1.7, billboard=True, flip=True)
 # the soldiers' corner (left): a sentry box, a drum, sandbags
 put("sentry_box", -11.5, -2.6, h=2.8)
-put("drum", -6.4, -8.6, h=0.6, billboard=True)
+put("drum", -10.6, -4.8, h=0.6, billboard=True)        # beside the sandbags, out of the soldiers shot
 put("sandbags", -12.0, -6.0, h=0.8, billboard=True)
 # the middle: the poster pillar, flower pots, a well
 put("poster_pillar", -2.6, -2.2, h=3.2, billboard=True)
@@ -85,7 +85,7 @@ clerk = char("clerk", SQ + V(-2.4, -5.0, Z), face=1, expr="neutral")
 treasurer = char("treasurer", SQ + V(2.5, -5.0, Z), face=-1, expr="shocked")
 # C2 the soldiers and the policeman (left), a row that recedes
 soldiers = [char(f"soldier_{i:02d}", SQ + V(-8.6 + i * 0.25, -7.4 + i * 1.0, Z), face=1, expr="determined") for i in range(1, 5)]
-police = char("police", SQ + V(-6.6, -7.8, Z), face=-1, expr="angry")
+police = char("police", SQ + V(-10.0, -6.6, Z), face=1, expr="angry")     # left of the row, not in front of it
 # C3 the townsfolk (right), at the market stall
 cobbler = char("cobbler", SQ + V(6.4, -5.6, Z), face=1, expr="grin")
 shopkeeper = char("shopkeeper", SQ + V(7.6, -5.0, Z), face=-1, expr="happy")
@@ -101,7 +101,7 @@ for s in soldiers:
     s.march(0.0, DUR, phase=0.0)
 police.gesture(6.2, 9.2, "point"); police.say(6.4, 8.0)
 captain.gesture(3.4, 6.2, "salute")
-kaiser.gesture(3.2, 6.0, "hips"); kaiser.expr(12.4, "laugh"); kaiser.say(12.6, 14.2); kaiser.gesture(12.4, DUR, "raise")
+kaiser.gesture(3.2, 6.0, "hips"); kaiser.expr(12.4, "laugh"); kaiser.say(12.6, 14.2); kaiser.gesture(12.4, DUR, "wave")
 mayor.gesture(3.6, 5.8, "shrug"); mayor.say(3.8, 5.0)
 treasurer.gesture(3.4, 6.0, "cover")
 cobbler.gesture(9.2, 12.0, "point"); cobbler.say(9.4, 10.8)
@@ -113,10 +113,10 @@ for k_, c_ in enumerate(crowd):
     c_.say(0.4 + k_ * 0.3, 1.6 + k_ * 0.3)
 
 # ====================================================================== the shots (one still in the middle of each)
-Cam(0.0, 3.0, SQ + V(0, -5.5, 1.4), size="set", height="high", yaw=0, dist=17, look="story_day", name="square").push(0.85)
+Cam(0.0, 3.0, SQ + V(0, -5.6, 1.1), size="wide", height="chest", yaw=0, dist=11.5, screen=(0.5, 0.55), look="story_day", name="square").push(0.9)
 Cam(3.0, 6.0, kaiser, size="full", height="chest", yaw=-8, dist=4.6, screen=(0.5, 0.5), into="cut", look="story_day", name="party").arc(10)
-Cam(6.0, 9.0, soldiers[1], size="full", height="chest", yaw=38, dist=4.8, screen=(0.42, 0.5), into="cut", look="story_day", name="soldiers").arc(-8)
+Cam(6.0, 9.0, soldiers[1], size="full", height="chest", yaw=30, dist=5.2, screen=(0.5, 0.52), into="cut", look="story_day", name="soldiers").arc(-8)
 Cam(9.0, 12.0, shopkeeper, size="full", height="chest", yaw=-24, dist=4.6, screen=(0.52, 0.5), into="cut", look="story_day", name="townsfolk").arc(8)
-Cam(12.0, DUR, kaiser, size="mcu", height="eye", yaw=6, dist=1.5, into="cut", look="story_day", name="kaiser_cu").push(0.9)
+Cam(12.0, DUR, kaiser, size="medium", height="eye", yaw=6, dist=2.4, screen=(0.5, 0.52), into="cut", look="story_day", name="kaiser_cu").push(0.92)
 
 ink_outlines()
