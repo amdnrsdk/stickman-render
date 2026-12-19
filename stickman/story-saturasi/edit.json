@@ -1,0 +1,665 @@
+{
+ "fps": 30,
+ "frames": 2232,
+ "edits": [
+  {
+   "edit": 49,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 1.6
+  },
+  {
+   "edit": 91,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 3.0
+  },
+  {
+   "edit": 146,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 4.833
+  },
+  {
+   "edit": 190,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 6.3
+  },
+  {
+   "edit": 256,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 8.5
+  },
+  {
+   "edit": 297,
+   "frm": 5,
+   "to": 6,
+   "frames": 0,
+   "kind": "cut",
+   "t": 9.867
+  },
+  {
+   "edit": 368,
+   "frm": 6,
+   "to": 7,
+   "frames": 0,
+   "kind": "cut",
+   "t": 12.233
+  },
+  {
+   "edit": 478,
+   "frm": 7,
+   "to": 8,
+   "frames": 0,
+   "kind": "cut",
+   "t": 15.9
+  },
+  {
+   "edit": 535,
+   "frm": 8,
+   "to": 9,
+   "frames": 0,
+   "kind": "cut",
+   "t": 17.8
+  },
+  {
+   "edit": 613,
+   "frm": 9,
+   "to": 10,
+   "frames": 0,
+   "kind": "cut",
+   "t": 20.4
+  },
+  {
+   "edit": 662,
+   "frm": 10,
+   "to": 11,
+   "frames": 0,
+   "kind": "cut",
+   "t": 22.033
+  },
+  {
+   "edit": 718,
+   "frm": 11,
+   "to": 12,
+   "frames": 0,
+   "kind": "cut",
+   "t": 23.9
+  },
+  {
+   "edit": 784,
+   "frm": 12,
+   "to": 13,
+   "frames": 0,
+   "kind": "cut",
+   "t": 26.1
+  },
+  {
+   "edit": 820,
+   "frm": 13,
+   "to": 14,
+   "frames": 0,
+   "kind": "cut",
+   "t": 27.3
+  },
+  {
+   "edit": 853,
+   "frm": 14,
+   "to": 15,
+   "frames": 0,
+   "kind": "cut",
+   "t": 28.4
+  },
+  {
+   "edit": 901,
+   "frm": 15,
+   "to": 16,
+   "frames": 0,
+   "kind": "cut",
+   "t": 30.0
+  },
+  {
+   "edit": 970,
+   "frm": 16,
+   "to": 17,
+   "frames": 0,
+   "kind": "cut",
+   "t": 32.3
+  },
+  {
+   "edit": 1054,
+   "frm": 17,
+   "to": 18,
+   "frames": 0,
+   "kind": "cut",
+   "t": 35.1
+  },
+  {
+   "edit": 1124,
+   "frm": 18,
+   "to": 19,
+   "frames": 0,
+   "kind": "cut",
+   "t": 37.433
+  },
+  {
+   "edit": 1153,
+   "frm": 19,
+   "to": 20,
+   "frames": 0,
+   "kind": "cut",
+   "t": 38.4
+  },
+  {
+   "edit": 1177,
+   "frm": 20,
+   "to": 21,
+   "frames": 0,
+   "kind": "cut",
+   "t": 39.2
+  },
+  {
+   "edit": 1222,
+   "frm": 21,
+   "to": 22,
+   "frames": 0,
+   "kind": "cut",
+   "t": 40.7
+  },
+  {
+   "edit": 1270,
+   "frm": 22,
+   "to": 23,
+   "frames": 0,
+   "kind": "cut",
+   "t": 42.3
+  },
+  {
+   "edit": 1297,
+   "frm": 23,
+   "to": 24,
+   "frames": 0,
+   "kind": "cut",
+   "t": 43.2
+  },
+  {
+   "edit": 1330,
+   "frm": 24,
+   "to": 25,
+   "frames": 0,
+   "kind": "cut",
+   "t": 44.3
+  },
+  {
+   "edit": 1379,
+   "frm": 25,
+   "to": 26,
+   "frames": 0,
+   "kind": "cut",
+   "t": 45.933
+  },
+  {
+   "edit": 1450,
+   "frm": 26,
+   "to": 27,
+   "frames": 0,
+   "kind": "cut",
+   "t": 48.3
+  },
+  {
+   "edit": 1485,
+   "frm": 27,
+   "to": 28,
+   "frames": 0,
+   "kind": "cut",
+   "t": 49.467
+  },
+  {
+   "edit": 1573,
+   "frm": 28,
+   "to": 29,
+   "frames": 0,
+   "kind": "cut",
+   "t": 52.4
+  },
+  {
+   "edit": 1604,
+   "frm": 29,
+   "to": 30,
+   "frames": 0,
+   "kind": "cut",
+   "t": 53.433
+  },
+  {
+   "edit": 1642,
+   "frm": 30,
+   "to": 31,
+   "frames": 0,
+   "kind": "cut",
+   "t": 54.7
+  },
+  {
+   "edit": 1683,
+   "frm": 31,
+   "to": 32,
+   "frames": 0,
+   "kind": "cut",
+   "t": 56.067
+  },
+  {
+   "edit": 1767,
+   "frm": 32,
+   "to": 33,
+   "frames": 0,
+   "kind": "cut",
+   "t": 58.867
+  },
+  {
+   "edit": 1825,
+   "frm": 33,
+   "to": 34,
+   "frames": 0,
+   "kind": "cut",
+   "t": 60.8
+  },
+  {
+   "edit": 1894,
+   "frm": 34,
+   "to": 35,
+   "frames": 0,
+   "kind": "cut",
+   "t": 63.1
+  },
+  {
+   "edit": 1981,
+   "frm": 35,
+   "to": 36,
+   "frames": 0,
+   "kind": "cut",
+   "t": 66.0
+  },
+  {
+   "edit": 2071,
+   "frm": 36,
+   "to": 37,
+   "frames": 0,
+   "kind": "cut",
+   "t": 69.0
+  },
+  {
+   "edit": 2169,
+   "frm": 37,
+   "to": 38,
+   "frames": 0,
+   "kind": "cut",
+   "t": 72.267
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 1.6,
+   "start": 1,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 1.6,
+   "t1": 3.0,
+   "start": 49,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "sehari"
+  },
+  {
+   "i": 2,
+   "t0": 3.0,
+   "t1": 4.82,
+   "start": 91,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "koin"
+  },
+  {
+   "i": 3,
+   "t0": 4.82,
+   "t1": 6.3,
+   "start": 146,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "syarat"
+  },
+  {
+   "i": 4,
+   "t0": 6.3,
+   "t1": 8.5,
+   "start": 190,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "tabung"
+  },
+  {
+   "i": 5,
+   "t0": 8.5,
+   "t1": 9.86,
+   "start": 256,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "sebulan"
+  },
+  {
+   "i": 6,
+   "t0": 9.86,
+   "t1": 12.22,
+   "start": 297,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "judul"
+  },
+  {
+   "i": 7,
+   "t0": 12.22,
+   "t1": 15.9,
+   "start": 368,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "kolom"
+  },
+  {
+   "i": 8,
+   "t0": 15.9,
+   "t1": 17.8,
+   "start": 478,
+   "look": "under",
+   "kind": "Cam",
+   "name": "pipa"
+  },
+  {
+   "i": 9,
+   "t0": 17.8,
+   "t1": 20.4,
+   "start": 535,
+   "look": "under",
+   "kind": "Cam",
+   "name": "tekanan"
+  },
+  {
+   "i": 10,
+   "t0": 20.4,
+   "t1": 22.04,
+   "start": 613,
+   "look": "under",
+   "kind": "Cam",
+   "name": "besar"
+  },
+  {
+   "i": 11,
+   "t0": 22.04,
+   "t1": 23.9,
+   "start": 662,
+   "look": "under",
+   "kind": "Cam",
+   "name": "naik"
+  },
+  {
+   "i": 12,
+   "t0": 23.9,
+   "t1": 26.1,
+   "start": 718,
+   "look": "vessel",
+   "kind": "Cam",
+   "name": "darah"
+  },
+  {
+   "i": 13,
+   "t0": 26.1,
+   "t1": 27.3,
+   "start": 784,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "lumpuh"
+  },
+  {
+   "i": 14,
+   "t0": 27.3,
+   "t1": 28.4,
+   "start": 820,
+   "look": "red",
+   "kind": "Cam",
+   "name": "mati"
+  },
+  {
+   "i": 15,
+   "t0": 28.4,
+   "t1": 30.0,
+   "start": 853,
+   "look": "under",
+   "kind": "Cam",
+   "name": "nggaknaik"
+  },
+  {
+   "i": 16,
+   "t0": 30.0,
+   "t1": 32.3,
+   "start": 901,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "kapal"
+  },
+  {
+   "i": 17,
+   "t0": 32.3,
+   "t1": 35.1,
+   "start": 970,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "gauge"
+  },
+  {
+   "i": 18,
+   "t0": 35.1,
+   "t1": 37.42,
+   "start": 1054,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "lonceng"
+  },
+  {
+   "i": 19,
+   "t0": 37.42,
+   "t1": 38.4,
+   "start": 1124,
+   "look": "under",
+   "kind": "Cam",
+   "name": "turun"
+  },
+  {
+   "i": 20,
+   "t0": 38.4,
+   "t1": 39.2,
+   "start": 1153,
+   "look": "under",
+   "kind": "Cam",
+   "name": "kerja"
+  },
+  {
+   "i": 21,
+   "t0": 39.2,
+   "t1": 40.7,
+   "start": 1177,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "balik"
+  },
+  {
+   "i": 22,
+   "t0": 40.7,
+   "t1": 42.3,
+   "start": 1222,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "pintu"
+  },
+  {
+   "i": 23,
+   "t0": 42.3,
+   "t1": 43.2,
+   "start": 1270,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "makanan"
+  },
+  {
+   "i": 24,
+   "t0": 43.2,
+   "t1": 44.3,
+   "start": 1297,
+   "look": "chamber",
+   "kind": "Cam",
+   "name": "terima"
+  },
+  {
+   "i": 25,
+   "t0": 44.3,
+   "t1": 45.95,
+   "start": 1330,
+   "look": "chamber",
+   "kind": "Cam",
+   "name": "helium"
+  },
+  {
+   "i": 26,
+   "t0": 45.95,
+   "t1": 48.3,
+   "start": 1379,
+   "look": "deck",
+   "kind": "Cam",
+   "name": "bebek"
+  },
+  {
+   "i": 27,
+   "t0": 48.3,
+   "t1": 49.48,
+   "start": 1450,
+   "look": "cold",
+   "kind": "Cam",
+   "name": "dingin"
+  },
+  {
+   "i": 28,
+   "t0": 49.48,
+   "t1": 52.4,
+   "start": 1485,
+   "look": "under",
+   "kind": "Cam",
+   "name": "panas"
+  },
+  {
+   "i": 29,
+   "t0": 52.4,
+   "t1": 53.44,
+   "start": 1573,
+   "look": "chamber",
+   "kind": "Cam",
+   "name": "kenapa"
+  },
+  {
+   "i": 30,
+   "t0": 53.44,
+   "t1": 54.7,
+   "start": 1604,
+   "look": "chamber",
+   "kind": "Cam",
+   "name": "eits"
+  },
+  {
+   "i": 31,
+   "t0": 54.7,
+   "t1": 56.06,
+   "start": 1642,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "jenuh"
+  },
+  {
+   "i": 32,
+   "t0": 56.06,
+   "t1": 58.85,
+   "start": 1683,
+   "look": "chamber",
+   "kind": "Cam",
+   "name": "sama"
+  },
+  {
+   "i": 33,
+   "t0": 58.85,
+   "t1": 60.8,
+   "start": 1767,
+   "look": "chamber",
+   "kind": "Cam",
+   "name": "pulangsama"
+  },
+  {
+   "i": 34,
+   "t0": 60.8,
+   "t1": 63.1,
+   "start": 1825,
+   "look": "chamber",
+   "kind": "Cam",
+   "name": "kalender"
+  },
+  {
+   "i": 35,
+   "t0": 63.1,
+   "t1": 66.0,
+   "start": 1894,
+   "look": "under",
+   "kind": "Cam",
+   "name": "menit"
+  },
+  {
+   "i": 36,
+   "t0": 66.0,
+   "t1": 69.0,
+   "start": 1981,
+   "look": "chamber",
+   "kind": "Cam",
+   "name": "delapan"
+  },
+  {
+   "i": 37,
+   "t0": 69.0,
+   "t1": 72.25,
+   "start": 2071,
+   "look": "dusk",
+   "kind": "Cam",
+   "name": "tunggu"
+  },
+  {
+   "i": 38,
+   "t0": 72.25,
+   "t1": 74.4,
+   "start": 2169,
+   "look": "dusk",
+   "kind": "Cam",
+   "name": "pulang"
+  }
+ ]
+}
