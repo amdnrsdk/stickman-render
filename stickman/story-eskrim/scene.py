@@ -283,7 +283,7 @@ tng.rotation_euler = (math.radians(34), 0, 0)
 for b_ in band:
     pop_in(b_, 45.32, dur=0.25); show_at(b_, 45.32, 46.2)
 cyl(0.56, 0.8, top, M("#dff2ff", "glass", rough=0.04, alpha=0.25), seg=48, name="glass_case")
-ball(0.56, top + V(0, 0, 0.8), M("#dff2ff", "glass", rough=0.04, alpha=0.25), squash=(1, 1, 0.5), seg=48, name="glass_case_top")
+cyl(0.58, 0.04, top + V(0, 0, 0.8), M("#c9a23a", "metal"), seg=48, name="glass_case_lid")
 for sx in (-1, 1):
     cyl(0.03, 0.9, TG + V(sx * 0.95, -0.55, 0), M("#c9a23a", "metal"), name="rope_post")
     ball(0.05, TG + V(sx * 0.95, -0.55, 0.92), M("#c9a23a", "metal"), name="rope_knob")
@@ -306,7 +306,7 @@ redl = light("POINT", TG + V(-0.5, -1.0, 1.9), energy=0, color=(1.0, 0.2, 0.2), 
 for t_, e in ((45.3, 0), (45.36, 260), (45.6, 90), (45.8, 220), (46.16, 160), (46.2, 0)):
     redl.data.energy = e; redl.data.keyframe_insert("energy", frame=fr(t_))
 # not a singer (x = 4)
-red_x(GX + V(4.0, 2.25, 0.95), 4.28, 4.9, size=0.75)
+red_x(GX + V(4.0, 2.25, 0.62), 4.28, 4.9, size=0.55)
 plate_text("PENYANYI?", GX + V(4.0, 2.4, 2.3), 0.13, "#ffffff", 4.0, 4.9, pop=4.0, back="#5a6070")
 light("SPOT", GX + V(4.0, 1.0, 3.6), energy=420, color=(1.0, 0.85, 0.95), radius=0.3, reach=9, rot=(-25, 0, 0))
 # the three spoons (x = 7.6 / 8.3 / 9.0)
@@ -429,7 +429,7 @@ for c in CAST.values():
 # ================================================================= shots (seconds). yaw 0 = camera south of the aim looking north
 Fp = lambda x, y, z: (2000 + x, y, z)
 Gp = lambda x, y, z: (-4000 + x, y, z)
-Cam(0.0, 1.62, Gp(-0.25, 2.75, 1.25), yaw=8, dist=3.1, pitch=3, lens=16, look="stage", into="cut", creep=None, name="hook").push(0.25, dur=1.62)
+Cam(0.0, 1.62, Gp(0.0, 2.75, 1.25), yaw=8, dist=3.6, pitch=3, lens=16, look="stage", into="cut", creep=None, name="hook").push(0.1, dur=1.62)
 Cam(1.62, 3.8, Gp(0.05, 2.6, 1.4), yaw=-10, dist=3.9, pitch=4, lens=16, look="stage", into="cut", creep=None, name="miliar").arc(12, dur=2.18)
 Cam(3.8, 4.9, Gp(4.0, 2.6, 1.35), yaw=6, dist=2.5, pitch=2, lens=17, look="stage", into="cut", creep=None, name="penyanyi").push(0.2, dur=1.1)
 Cam(4.9, 7.06, (1.1, 3.0, 1.3), yaw=-10, dist=4.3, pitch=5, lens=15, look="lab", into="cut", creep=None, name="pencicip").arc(12, dur=2.16)
