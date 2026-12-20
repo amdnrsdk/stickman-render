@@ -1,0 +1,580 @@
+{
+ "fps": 30,
+ "frames": 1770,
+ "edits": [
+  {
+   "edit": 50,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 1.633
+  },
+  {
+   "edit": 115,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 3.8
+  },
+  {
+   "edit": 148,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 4.9
+  },
+  {
+   "edit": 213,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 7.067
+  },
+  {
+   "edit": 268,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 8.9
+  },
+  {
+   "edit": 321,
+   "frm": 5,
+   "to": 6,
+   "frames": 0,
+   "kind": "cut",
+   "t": 10.667
+  },
+  {
+   "edit": 362,
+   "frm": 6,
+   "to": 7,
+   "frames": 0,
+   "kind": "cut",
+   "t": 12.033
+  },
+  {
+   "edit": 406,
+   "frm": 7,
+   "to": 8,
+   "frames": 0,
+   "kind": "cut",
+   "t": 13.5
+  },
+  {
+   "edit": 477,
+   "frm": 8,
+   "to": 9,
+   "frames": 0,
+   "kind": "cut",
+   "t": 15.867
+  },
+  {
+   "edit": 526,
+   "frm": 9,
+   "to": 10,
+   "frames": 0,
+   "kind": "cut",
+   "t": 17.5
+  },
+  {
+   "edit": 567,
+   "frm": 10,
+   "to": 11,
+   "frames": 0,
+   "kind": "cut",
+   "t": 18.867
+  },
+  {
+   "edit": 597,
+   "frm": 11,
+   "to": 12,
+   "frames": 0,
+   "kind": "cut",
+   "t": 19.867
+  },
+  {
+   "edit": 645,
+   "frm": 12,
+   "to": 13,
+   "frames": 0,
+   "kind": "cut",
+   "t": 21.467
+  },
+  {
+   "edit": 684,
+   "frm": 13,
+   "to": 14,
+   "frames": 0,
+   "kind": "cut",
+   "t": 22.767
+  },
+  {
+   "edit": 761,
+   "frm": 14,
+   "to": 15,
+   "frames": 0,
+   "kind": "cut",
+   "t": 25.333
+  },
+  {
+   "edit": 828,
+   "frm": 15,
+   "to": 16,
+   "frames": 0,
+   "kind": "cut",
+   "t": 27.567
+  },
+  {
+   "edit": 882,
+   "frm": 16,
+   "to": 17,
+   "frames": 0,
+   "kind": "cut",
+   "t": 29.367
+  },
+  {
+   "edit": 962,
+   "frm": 17,
+   "to": 18,
+   "frames": 0,
+   "kind": "cut",
+   "t": 32.033
+  },
+  {
+   "edit": 999,
+   "frm": 18,
+   "to": 19,
+   "frames": 0,
+   "kind": "cut",
+   "t": 33.267
+  },
+  {
+   "edit": 1043,
+   "frm": 19,
+   "to": 20,
+   "frames": 0,
+   "kind": "cut",
+   "t": 34.733
+  },
+  {
+   "edit": 1118,
+   "frm": 20,
+   "to": 21,
+   "frames": 0,
+   "kind": "cut",
+   "t": 37.233
+  },
+  {
+   "edit": 1163,
+   "frm": 21,
+   "to": 22,
+   "frames": 0,
+   "kind": "cut",
+   "t": 38.733
+  },
+  {
+   "edit": 1194,
+   "frm": 22,
+   "to": 23,
+   "frames": 0,
+   "kind": "cut",
+   "t": 39.767
+  },
+  {
+   "edit": 1225,
+   "frm": 23,
+   "to": 24,
+   "frames": 0,
+   "kind": "cut",
+   "t": 40.8
+  },
+  {
+   "edit": 1273,
+   "frm": 24,
+   "to": 25,
+   "frames": 0,
+   "kind": "cut",
+   "t": 42.4
+  },
+  {
+   "edit": 1331,
+   "frm": 25,
+   "to": 26,
+   "frames": 0,
+   "kind": "cut",
+   "t": 44.333
+  },
+  {
+   "edit": 1386,
+   "frm": 26,
+   "to": 27,
+   "frames": 0,
+   "kind": "cut",
+   "t": 46.167
+  },
+  {
+   "edit": 1458,
+   "frm": 27,
+   "to": 28,
+   "frames": 0,
+   "kind": "cut",
+   "t": 48.567
+  },
+  {
+   "edit": 1518,
+   "frm": 28,
+   "to": 29,
+   "frames": 0,
+   "kind": "cut",
+   "t": 50.567
+  },
+  {
+   "edit": 1568,
+   "frm": 29,
+   "to": 30,
+   "frames": 0,
+   "kind": "cut",
+   "t": 52.233
+  },
+  {
+   "edit": 1602,
+   "frm": 30,
+   "to": 31,
+   "frames": 0,
+   "kind": "cut",
+   "t": 53.367
+  },
+  {
+   "edit": 1658,
+   "frm": 31,
+   "to": 32,
+   "frames": 0,
+   "kind": "cut",
+   "t": 55.233
+  },
+  {
+   "edit": 1697,
+   "frm": 32,
+   "to": 33,
+   "frames": 0,
+   "kind": "cut",
+   "t": 56.533
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 1.62,
+   "start": 1,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 1.62,
+   "t1": 3.8,
+   "start": 50,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "miliar"
+  },
+  {
+   "i": 2,
+   "t0": 3.8,
+   "t1": 4.9,
+   "start": 115,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "penyanyi"
+  },
+  {
+   "i": 3,
+   "t0": 4.9,
+   "t1": 7.06,
+   "start": 148,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "pencicip"
+  },
+  {
+   "i": 4,
+   "t0": 7.06,
+   "t1": 8.9,
+   "start": 213,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "jalan"
+  },
+  {
+   "i": 5,
+   "t0": 8.9,
+   "t1": 10.68,
+   "start": 268,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "enampuluh"
+  },
+  {
+   "i": 6,
+   "t0": 10.68,
+   "t1": 12.04,
+   "start": 321,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "emas"
+  },
+  {
+   "i": 7,
+   "t0": 12.04,
+   "t1": 13.5,
+   "start": 362,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "sendok"
+  },
+  {
+   "i": 8,
+   "t0": 13.5,
+   "t1": 15.86,
+   "start": 406,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "emas2"
+  },
+  {
+   "i": 9,
+   "t0": 15.86,
+   "t1": 17.5,
+   "start": 477,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "langkah"
+  },
+  {
+   "i": 10,
+   "t0": 17.5,
+   "t1": 18.86,
+   "start": 526,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "aduk"
+  },
+  {
+   "i": 11,
+   "t0": 18.86,
+   "t1": 19.86,
+   "start": 567,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "kecap"
+  },
+  {
+   "i": 12,
+   "t0": 19.86,
+   "t1": 21.46,
+   "start": 597,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "buang"
+  },
+  {
+   "i": 13,
+   "t0": 21.46,
+   "t1": 22.78,
+   "start": 645,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "yadibuang"
+  },
+  {
+   "i": 14,
+   "t0": 22.78,
+   "t1": 25.34,
+   "start": 684,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "lidah"
+  },
+  {
+   "i": 15,
+   "t0": 25.34,
+   "t1": 27.56,
+   "start": 761,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "melenceng"
+  },
+  {
+   "i": 16,
+   "t0": 27.56,
+   "t1": 29.36,
+   "start": 828,
+   "look": "fact",
+   "kind": "Cam",
+   "name": "ditolak"
+  },
+  {
+   "i": 17,
+   "t0": 29.36,
+   "t1": 32.02,
+   "start": 882,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "mahal"
+  },
+  {
+   "i": 18,
+   "t0": 32.02,
+   "t1": 33.26,
+   "start": 962,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "rokok"
+  },
+  {
+   "i": 19,
+   "t0": 33.26,
+   "t1": 34.72,
+   "start": 999,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "alkohol"
+  },
+  {
+   "i": 20,
+   "t0": 34.72,
+   "t1": 37.24,
+   "start": 1043,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "bawang"
+  },
+  {
+   "i": 21,
+   "t0": 37.24,
+   "t1": 38.72,
+   "start": 1118,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "merica"
+  },
+  {
+   "i": 22,
+   "t0": 38.72,
+   "t1": 39.78,
+   "start": 1163,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "bayangin"
+  },
+  {
+   "i": 23,
+   "t0": 39.78,
+   "t1": 40.8,
+   "start": 1194,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "sambal"
+  },
+  {
+   "i": 24,
+   "t0": 40.8,
+   "t1": 42.4,
+   "start": 1225,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "demi"
+  },
+  {
+   "i": 25,
+   "t0": 42.4,
+   "t1": 44.32,
+   "start": 1273,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "kenapa"
+  },
+  {
+   "i": 26,
+   "t0": 44.32,
+   "t1": 46.16,
+   "start": 1331,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "rusak"
+  },
+  {
+   "i": 27,
+   "t0": 46.16,
+   "t1": 48.58,
+   "start": 1386,
+   "look": "alarm",
+   "kind": "Cam",
+   "name": "kehilangan"
+  },
+  {
+   "i": 28,
+   "t0": 48.58,
+   "t1": 50.58,
+   "start": 1458,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "kerjanya"
+  },
+  {
+   "i": 29,
+   "t0": 50.58,
+   "t1": 52.22,
+   "start": 1518,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "seharian"
+  },
+  {
+   "i": 30,
+   "t0": 52.22,
+   "t1": 53.38,
+   "start": 1568,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "digaji"
+  },
+  {
+   "i": 31,
+   "t0": 53.38,
+   "t1": 55.22,
+   "start": 1602,
+   "look": "stage",
+   "kind": "Cam",
+   "name": "miliaran"
+  },
+  {
+   "i": 32,
+   "t0": 55.22,
+   "t1": 56.54,
+   "start": 1658,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "tapi"
+  },
+  {
+   "i": 33,
+   "t0": 56.54,
+   "t1": 59.0,
+   "start": 1697,
+   "look": "lab",
+   "kind": "Cam",
+   "name": "telan"
+  }
+ ]
+}
