@@ -183,8 +183,8 @@ cups = MeshBuilder("cups")
 for r, y in enumerate((2.38, 2.6, 2.82)):
     for k in range(20):
         x = -2.3 + k * 0.242
-        cups.cyl((x, y, 0.8), 0.055, 0.07, "#fbfbfd")
-        cups.ball((x, y, 0.885), 0.05, FLAV[(k + 3 * r) % len(FLAV)], sub=1)
+        cups.cyl((x, y, 0.8), 0.058, 0.075, "#ffd9e4" if k % 2 else "#d9ecff")
+        cups.ball((x, y, 0.885), 0.052, FLAV[(k + 3 * r) % len(FLAV)], sub=3)
 cups.done(_attr_mat(rough=0.45, bump=0.0, noise=0.02), at=(0, 0, 0))
 # the spit bowl on the table, the splat, the growing pile
 BW = V(0.8, 2.75, 0.8)
@@ -208,9 +208,9 @@ for (t_, seed) in ((20.06, 3), (57.1, 4)):
         show_at(d, t_ + 0.32, t_ + 0.65)
 # plates
 plate_text("PENCICIP ES KRIM", V(0.9, 2.9, 2.3), 0.13, "#ffd24a", 5.46, 7.06, pop=5.46)
-plate_text("60 SENDOK", V(0.4, 2.7, 1.75), 0.2, "#ffffff", 8.9, 10.68, pop=8.9, back="#d23b3b")
-plate_text("SEHARI", V(0.4, 2.7, 1.42), 0.11, "#ffd24a", 9.54, 10.68, pop=9.54)
-plate_text("SENDOK EMAS", V(-0.05, 3.0, 2.35), 0.12, "#ffd24a", 11.18, 12.04, pop=11.18)
+plate_text("60 SENDOK", V(0.4, 2.7, 2.45), 0.2, "#ffffff", 8.9, 10.68, pop=8.9, back="#d23b3b")
+plate_text("SEHARI", V(0.4, 2.7, 2.15), 0.11, "#ffd24a", 9.54, 10.68, pop=9.54)
+plate_text("SENDOK EMAS", V(0.15, 3.0, 2.38), 0.11, "#ffd24a", 11.18, 12.04, pop=11.18)
 sparkle(V(0.3, 3.25, 2.0), 11.18, n=9, col="#fff2b0", seed=8, r=0.2)
 plate_text("3 LANGKAH", V(0.0, 2.9, 2.3), 0.15, "#ffffff", 16.3, 17.5, pop=16.3, back="#2f6fd0")
 plate_text("1. ADUK", V(0.05, 3.0, 2.2), 0.12, "#ffffff", 17.5, 18.86, pop=17.5, back="#2f6fd0")
@@ -270,8 +270,8 @@ plane((60, 10), GX + V(9, 4.6, 4.0), M("#22305a", "glow", emit=0.7), rot=(90, 0,
 # the insured tongue in a glass case (x = 0)
 TG = GX + V(0, 3.0, 0)
 top = pedestal(TG, h=0.85, r=0.5, name="tongue_pedestal")
-box((0.9, 0.9, 0.16), top, M("#b8222f", "paint"), bevel=0.06, name="cushion")
-tparts = [ball(0.38, top + V(0, 0, 0.2), M("#ef7d8f", "paint"), squash=(0.85, 1.25, 0.32), seg=40, name="tongue"),
+box((0.9, 0.9, 0.16), top, M("#2a3a9a", "paint"), bevel=0.06, name="cushion")
+tparts = [ball(0.38, top + V(0, 0, 0.2), M("#ff8fa6", "paint"), squash=(0.85, 1.25, 0.32), seg=40, name="tongue"),
           box((0.02, 0.62, 0.02), top + V(0, -0.02, 0.32), M("#c85466", "paint"), bevel=0.01, name="tongue_groove")]
 for k in range(16):
     rr_ = rnd(60 + k)
@@ -279,7 +279,7 @@ for k in range(16):
 band = [box((0.5, 0.12, 0.025), top + V(0, 0, 0.33), M("#e8c9a0", "paint"), bevel=0.01, origin="center", rot=(0, 0, 40), name="bandage_a"),
         box((0.5, 0.12, 0.025), top + V(0, 0, 0.34), M("#e8c9a0", "paint"), bevel=0.01, origin="center", rot=(0, 0, -40), name="bandage_b")]
 tng = group(tparts + band, "tongue_grp", at=top + V(0, 0, 0.2))
-tng.rotation_euler = (math.radians(-38), 0, 0)
+tng.rotation_euler = (math.radians(34), 0, 0)
 for b_ in band:
     pop_in(b_, 45.32, dur=0.25); show_at(b_, 45.32, 46.2)
 cyl(0.56, 0.8, top, M("#dff2ff", "glass", rough=0.04, alpha=0.25), seg=48, name="glass_case")
@@ -300,36 +300,38 @@ plate_text("KENAPA?", GX + V(0, 2.5, 2.35), 0.18, "#ffffff", 42.4, 44.32, pop=42
 plate_text("RUSAK!", GX + V(0, 2.5, 2.3), 0.17, "#ffffff", 45.32, 46.16, pop=45.32, back="#5a6070")
 plate_text("Rp 16 MILIAR", GX + V(0, 2.5, 2.4), 0.2, "#ffd24a", 53.78, 55.22, pop=53.78)
 sparkle(top + V(0, -0.2, 0.4), 53.8, n=9, col="#fff2b0", seed=22, r=0.5)
-light("SPOT", TG + V(0, -1.2, 3.6), energy=500, color=(1.0, 0.95, 0.85), radius=0.3, reach=9, rot=(-18, 0, 0))
+light("POINT", TG + V(0, -0.9, 1.6), energy=90, color=(1.0, 0.92, 0.95), radius=0.3, reach=3, name="tongue_fill")
+light("SPOT", TG + V(0, -1.2, 3.6), energy=900, color=(1.0, 0.95, 0.85), radius=0.3, reach=9, rot=(-18, 0, 0))
 redl = light("POINT", TG + V(-0.5, -1.0, 1.9), energy=0, color=(1.0, 0.2, 0.2), radius=0.5, reach=6, name="red_flash")
 for t_, e in ((45.3, 0), (45.36, 260), (45.6, 90), (45.8, 220), (46.16, 160), (46.2, 0)):
     redl.data.energy = e; redl.data.keyframe_insert("energy", frame=fr(t_))
 # not a singer (x = 4)
-red_x(GX + V(4.0, 2.25, 1.35), 4.28, 4.9, size=1.0)
+red_x(GX + V(4.0, 2.25, 0.95), 4.28, 4.9, size=0.75)
 plate_text("PENYANYI?", GX + V(4.0, 2.4, 2.3), 0.13, "#ffffff", 4.0, 4.9, pop=4.0, back="#5a6070")
 light("SPOT", GX + V(4.0, 1.0, 3.6), energy=420, color=(1.0, 0.85, 0.95), radius=0.3, reach=9, rot=(-25, 0, 0))
 # the three spoons (x = 7.6 / 8.3 / 9.0)
 for (x, nm, mat) in ((7.6, "PLASTIK", M("#f4f6fa", "paint")), (8.3, "KAYU", M("#b07a45", "wood")), (9.0, "EMAS", M("#e8b923", "metal"))):
     tp_ = pedestal(GX + V(x, 3.0, 0), h=0.8, r=0.24, name="spoon_pedestal")
-    spoon3d(tp_, mat, s=1.0, name="spoon_" + nm.lower())
+    spoon3d(tp_, mat, s=1.5, name="spoon_" + nm.lower())
     wall_text(nm, GX + V(x, 2.74, 0.55), 0.075, "#ffffff", emit=1.2)
 red_x(GX + V(7.6, 2.6, 1.15), 12.98, 15.86, size=0.42)
 red_x(GX + V(8.3, 2.6, 1.15), 13.5, 15.86, size=0.42)
 puffs(GX + V(7.6, 2.95, 1.3), 13.92, 15.0, n=5, r=0.12, col="#a8e07a", seed=31, rise=0.4, size=0.05, alpha=0.6)
 puffs(GX + V(8.3, 2.95, 1.3), 13.92, 15.0, n=5, r=0.12, col="#a8e07a", seed=32, rise=0.4, size=0.05, alpha=0.6)
-check(GX + V(9.0, 2.6, 1.6), 14.6, 15.86, size=0.45)
+check(GX + V(9.0, 2.6, 1.95), 14.6, 15.86, size=0.45)
 sparkle(GX + V(9.0, 2.9, 1.3), 14.6, n=8, col="#fff2b0", seed=33, r=0.25)
 light("SPOT", GX + V(8.3, 1.0, 3.6), energy=520, color=(1.0, 0.96, 0.9), radius=0.3, reach=9, rot=(-25, 0, 0))
 # the forbidden row (x = 13 .. 19.4)
 ROW = {}
 for x in (13.0, 14.6, 16.2, 17.8, 19.4):
     ROW[x] = pedestal(GX + V(x, 3.0, 0), h=0.85, r=0.3, name="row_pedestal")
-    light("SPOT", GX + V(x, 1.6, 3.4), energy=300, color=(1.0, 0.95, 0.9), radius=0.3, reach=8, rot=(-30, 0, 0))
+    light("SPOT", GX + V(x, 1.6, 3.4), energy=850, color=(1.0, 0.95, 0.9), radius=0.3, reach=8, rot=(-30, 0, 0))
+_before = set(bpy.data.objects.keys())
 c0 = ROW[13.0]                                   # cigarette
 cyl(0.025, 0.36, c0 + V(-0.18, 0, 0.03), M("#f4f6fa", "paint"), axis="X", name="cig")
 cyl(0.026, 0.1, c0 + V(-0.18, 0, 0.03), M("#e0a050", "paint"), axis="X", name="cig_filter")
 cyl(0.027, 0.03, c0 + V(0.17, 0, 0.03), M("#ff6a2a", "glow", emit=2.0), axis="X", name="cig_tip")
-puffs(c0 + V(0.2, 0, 0.12), 32.0, 33.3, n=5, r=0.05, col="#d8dce4", seed=41, rise=0.5, size=0.04, alpha=0.5)
+puffs(c0 + V(0.38, -0.05, 0.12), 32.0, 33.3, n=5, r=0.05, col="#d8dce4", seed=41, rise=0.5, size=0.04, alpha=0.5)
 c1 = ROW[14.6]                                   # bottle
 cyl(0.1, 0.32, c1, M("#2f7a3a", "glass", rough=0.08, alpha=0.8), seg=32, name="glass_bottle")
 cyl(0.035, 0.16, c1 + V(0, 0, 0.32), M("#2f7a3a", "glass", rough=0.08, alpha=0.8), seg=24, name="glass_bottle_neck")
@@ -350,6 +352,11 @@ ball(0.18, c4 + V(0, 0, 0.08), M("#d42a1a", "paint"), squash=(1, 1, 0.3), name="
 for k, (dx, dy) in enumerate(((-0.1, -0.05), (0.04, 0.06), (0.12, -0.08))):
     cyl(0.02, 0.16, c4 + V(dx, dy, 0.13), M("#e0201a", "paint"), r2=0.005, axis="X", rot=(0, 0, 30 * k), name="chili")
 cyl(0.035, 0.22, c4 + V(0.18, 0.05, 0.1), M("#6a6a6e", "rock"), axis="X", rot=(0, -30, 20), name="ulekan")
+ITEMS = [o for o in bpy.data.objects if o.name not in _before and o.type == "MESH" and not o.name.startswith(("smoke_puff",))]
+for x in (13.0, 14.6, 16.2, 17.8, 19.4):
+    mine = [o for o in ITEMS if abs(o.location.x - (GX.x + x)) < 0.5 and o.parent is None]
+    if mine:
+        g_ = group(mine, "item_grp", at=ROW[x]); g_.scale = (2.0, 2.0, 2.0)
 for (x, t_on, t_off) in ((13.0, 32.38, 33.26), (14.6, 33.58, 34.72), (16.2, 36.34, 37.24), (17.8, 37.62, 38.72), (19.4, 40.36, 40.8)):
     red_x(GX + V(x, 2.55, 1.2), t_on, t_off, size=0.55)
 plate_text("HARI KERJA", GX + V(16.0, 2.4, 2.25), 0.12, "#ffffff", 34.9, 37.24, pop=34.9, back="#2f6fd0")
@@ -422,7 +429,7 @@ for c in CAST.values():
 # ================================================================= shots (seconds). yaw 0 = camera south of the aim looking north
 Fp = lambda x, y, z: (2000 + x, y, z)
 Gp = lambda x, y, z: (-4000 + x, y, z)
-Cam(0.0, 1.62, Gp(0.05, 2.7, 1.3), yaw=8, dist=4.3, pitch=3, lens=16, look="stage", into="cut", creep=None, name="hook").push(0.25, dur=1.62)
+Cam(0.0, 1.62, Gp(-0.25, 2.75, 1.25), yaw=8, dist=3.1, pitch=3, lens=16, look="stage", into="cut", creep=None, name="hook").push(0.25, dur=1.62)
 Cam(1.62, 3.8, Gp(0.05, 2.6, 1.4), yaw=-10, dist=3.9, pitch=4, lens=16, look="stage", into="cut", creep=None, name="miliar").arc(12, dur=2.18)
 Cam(3.8, 4.9, Gp(4.0, 2.6, 1.35), yaw=6, dist=2.5, pitch=2, lens=17, look="stage", into="cut", creep=None, name="penyanyi").push(0.2, dur=1.1)
 Cam(4.9, 7.06, (1.1, 3.0, 1.3), yaw=-10, dist=4.3, pitch=5, lens=15, look="lab", into="cut", creep=None, name="pencicip").arc(12, dur=2.16)
