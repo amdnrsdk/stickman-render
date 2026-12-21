@@ -127,7 +127,8 @@ for y in range(0, 27, 3):
 for y in (4.0, 12.0, 20.0):
     lantern(P(SW, 1.72, y, 1.6))
 for y in (2.0, 6.0, 10.0, 14.0, 18.0):
-    light("POINT", P(SW, 0.9, y, 1.7), energy=110, color=(1.0, 0.74, 0.45), radius=0.3, reach=8, name="sewer_lamp")
+    sl_ = light("POINT", P(SW, 0.9, y, 1.7), energy=110, color=(1.0, 0.74, 0.45), radius=0.3, reach=8, name="sewer_lamp")
+    _try(sl_.data, "specular_factor", 0.0)
 light("AREA", P(SW, 0, 8, 2.4), energy=160, color=(0.6, 0.85, 0.6), radius=2.5, reach=14, rot=(0, 0, 0), name="sewer_fill")
 for k in range(14):
     rr = rnd(100 + k)

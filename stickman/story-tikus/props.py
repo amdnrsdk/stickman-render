@@ -20,7 +20,7 @@ def rat3d(at, s=0.28, ang=0.0, tail=True, name="rat3d", seed=1):
     for k in range(4):
         d_ = (-0.25, -0.2, 0.25, 0.3)[k]; sd = (-1, 1)[k % 2]
         p.append(ball(0.07 * s, f(d_, 0.06) + V(-fy * sd * 0.2 * s, fx * sd * 0.2 * s, 0), M(PINK, "paint"), squash=(1.4, 1, 0.5), name=name + "_foot"))
-    return group(p, name)
+    return group(p, name, at=V(at))
 
 
 def scurry(ob, t0, t1, a, b, hops=6):
@@ -53,11 +53,11 @@ def E(k, d=None):
 
 
 # ---------------------------------------------------------------- ALLEY: the bounty notice on the wall
-NB = P(AL, -1.99, 4.0, 2.0)
-box((0.05, 1.0, 1.3), NB, M("#efe2bf", "paint"), bevel=0.01, name="notice")
-text3d("HADIAH", NB + V(0.04, 0, 0.36), size=0.17, mat=M("#8a1f1f", "paint"), depth=0.01, rot=(90, 0, 90))
-text3d("1 SEN", NB + V(0.04, 0, 0.06), size=0.22, mat=M(INK, "paint"), depth=0.01, rot=(90, 0, 90))
-text3d("PER TIKUS", NB + V(0.04, 0, -0.22), size=0.11, mat=M(INK, "paint"), depth=0.01, rot=(90, 0, 90))
+NB = P(AL, -1.99, 7.6, 0.95)
+box((0.05, 1.0, 1.2), NB, M("#efe2bf", "paint"), bevel=0.01, name="notice")
+text3d("HADIAH", NB + V(0.04, 0, 0.92), size=0.17, mat=M("#8a1f1f", "paint"), depth=0.01, rot=(90, 0, 90))
+text3d("1 SEN", NB + V(0.04, 0, 0.58), size=0.24, mat=M(INK, "paint"), depth=0.01, rot=(90, 0, 90))
+text3d("PER TIKUS", NB + V(0.04, 0, 0.28), size=0.12, mat=M(INK, "paint"), depth=0.01, rot=(90, 0, 90))
 
 # ---------------------------------------------------------------- BATHROOM: rats come up out of the toilet
 HOLE = TOI + V(0, 0, 0.36)
@@ -140,7 +140,7 @@ if t_ is not None:
         g = group([box((1.1, 0.8, 0.06), c, M("#a8864f", "wood"), bevel=0.01, name="cage_floor"),
                    box((1.1, 0.8, 0.05), c + V(0, 0, 0.66), M("#a8864f", "wood"), bevel=0.01, name="cage_roof"),
                    box((1.1, 0.04, 0.66), c + V(0, 0.38, 0), M("#8a6a3a", "wood"), bevel=0.0, name="cage_back"),
-                   rat3d(c + V(0, 0, 0.06), s=0.24, ang=-90, name="farm_rat")], "cage_more")
+                   rat3d(c + V(0, 0, 0.06), s=0.24, ang=-90, name="farm_rat")], "cage_more", at=c)
         pop_in(g, t_ + 0.12 * k, dur=0.3); show_at(g, t_ + 0.12 * k, None)
 
 # ---------------------------------------------------------------- VOID: fleas, breeding, coins, cobra, subscribe button
@@ -183,7 +183,7 @@ if t_ is not None:
     hood = ball(0.3, CB + V(0, -0.12, 1.55), M("#4f8a3a", "paint"), squash=(1.0, 0.25, 1.1), name="cobra_hood")
     head_ = ball(0.15, CB + V(0, -0.22, 1.62), M("#5f9e48", "paint"), squash=(1.0, 1.2, 0.8), name="cobra_head")
     eyes_ = [ball(0.03, CB + V(sd * 0.07, -0.34, 1.68), M("#f2d23a", "glow", emit=1.5), name="cobra_eye") for sd in (-1, 1)]
-    g = group([body_, hood, head_] + eyes_, "cobra")
+    g = group([body_, hood, head_] + eyes_, "cobra", at=CB)
     pop_in(g, t_, dur=0.4); show_at(g, t_, E("cobra_off"))
 # subscribe: a big red button that gets pressed
 t_ = E("sub")
@@ -191,7 +191,7 @@ if t_ is not None:
     SB = P(VD, 0, 3.0, 0.0)
     base_ = box((2.6, 0.5, 0.75), SB + V(0, 0, 0.6), M("#d8262a", "paint"), bevel=0.18, name="sub_button")
     txt_ = text3d("SUBSCRIBE", SB + V(0, -0.27, 0.86), size=0.32, mat=M("#ffffff", "paint"), depth=0.03)
-    g = group([base_, txt_], "sub_grp")
+    g = group([base_, txt_], "sub_grp", at=SB)
     pop_in(g, t_, dur=0.35); show_at(g, t_, E("sub_off"))
     tp_ = E("sub_press")
     if tp_ is not None:
@@ -257,7 +257,7 @@ for key, xs in (("sacks1", (-3.6, -3.1)), ("sacks2", (-4.1, -2.6, -3.35, -2.2)))
         y = 4.6 + 0.5 * (k % 2)
         sk = ball(0.32, P(OF, x, y, 0.3), M("#b89a6a", "fabric"), squash=(1.0, 0.9, 1.15), name="sack")
         tie = cyl(0.07, 0.12, P(OF, x, y, 0.62), M("#7a5a34", "fabric"), seg=10, name="sack_tie")
-        g = group([sk, tie], "sack_grp"); pop_in(g, t_ + 0.12 * k, dur=0.25); show_at(g, t_ + 0.12 * k, E("sacks_off", 373.0))
+        g = group([sk, tie], "sack_grp", at=P(OF, x, y, 0)); pop_in(g, t_ + 0.12 * k, dur=0.25); show_at(g, t_ + 0.12 * k, E("sacks_off", 373.0))
 # sparkles on the toilet, the idea, the savings
 for key, at_, col in (("sparkle_toilet", TOI + V(0, -0.3, 0.9), "#fff2b0"), ("idea_spark", P(OF, -0.1, 4.1, 2.05), "#fff2b0"),
                       ("savings_coins", P(AL, 0.0, 4.8, 0.45), "#ffd24a")):
@@ -273,7 +273,7 @@ bd = box((1.5, 0.06, 0.95), SGN + V(0, 0, 0.95), M("#efe2bf", "paint"), bevel=0.
 t1_ = text3d("HADIAH", SGN + V(0, -0.05, 1.62), size=0.2, mat=M("#8a1f1f", "paint"), depth=0.01)
 t2_ = text3d("1 SEN", SGN + V(0, -0.05, 1.3), size=0.24, mat=M(INK, "paint"), depth=0.01)
 t3_ = text3d("PER TIKUS", SGN + V(0, -0.05, 1.05), size=0.13, mat=M(INK, "paint"), depth=0.01)
-gs = group([bd, t1_, t2_, t3_], "sign_grp")
+gs = group([bd, t1_, t2_, t3_], "sign_grp", at=SGN)
 t_ = E("sign_up")
 if t_ is not None: pop_in(gs, t_, dur=0.35); show_at(gs, t_, None)
 # "no need to bring the rat": a red X on a rat on the desk

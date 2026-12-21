@@ -2,7 +2,7 @@
 # No voice and no script here: sound and captions are added on the laptop. Sets are in sets.py, the cast timeline in plan.json
 # (made on the laptop by work/gen_plan.py), shots at the bottom.
 from studio import *
-from studio import _attr_mat, _cutout, _blob, _constant, _link
+from studio import _attr_mat, _cutout, _blob, _constant, _link, _try
 import json
 
 PLAN = json.load(open(os.path.join(STORY, "plan.json"), encoding="utf-8"))
