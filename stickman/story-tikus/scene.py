@@ -219,6 +219,11 @@ for pl in PLAN.get("plates", []):
     g = plate_text(pl["txt"], V((0, 0, 0)), 1.0, pl.get("col", "#ffffff"), pl["t0"], pl.get("t1"), back=pl.get("back", "#0c0e14"))
     g.parent = bpy.context.scene.camera; g.matrix_parent_inverse = Matrix()
     g.location = (fx_ * w_, fy_ * h_, -PLATE_D); g.rotation_euler = (-math.pi / 2, 0, 0)
+    for ax_, base_, prop_ in ((0, fx_ * w_, "shift_x"), (1, fy_ * h_, "shift_y")):   # the camera tilts by lens shift: follow it
+        dr_ = g.driver_add("location", ax_).driver; dr_.type = "SCRIPTED"
+        v_ = dr_.variables.new(); v_.name = "s"; v_.type = "SINGLE_PROP"
+        v_.targets[0].id_type = "CAMERA"; v_.targets[0].id = bpy.context.scene.camera.data; v_.targets[0].data_path = prop_
+        dr_.expression = f"{base_:.5f} + s * {h_:.5f}"
     sz_ = k_ * 1.333 * h_; g.scale = (sz_, sz_, sz_); pop_in(g, pl["t0"], dur=0.3)
 for rg in PLAN.get("rings", []):
     c0 = V(rg["at"]); pts = [c0 + V(rg["r"] * math.cos(k / 24 * 6.2832), -0.03, rg["r"] * math.sin(k / 24 * 6.2832)) for k in range(25)]
