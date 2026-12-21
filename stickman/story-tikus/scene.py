@@ -2,6 +2,7 @@
 # No voice and no script here: sound and captions are added on the laptop. Sets are in sets.py, the cast timeline in plan.json
 # (made on the laptop by work/gen_plan.py), shots at the bottom.
 from studio import *
+from mathutils import Matrix
 from studio import _attr_mat, _cutout, _blob, _constant, _link, _try
 import json
 
@@ -210,8 +211,15 @@ for c in CAST.values():
     c.bake()
 # ================================================================= shots, plates and timed props (all numbers from plan.json)
 EV = PLAN.get("ev", {})
+PLATE_D = 0.3     # plates ride on the camera, this far in front of it: fixed place and size on screen, never hidden by the set
 for pl in PLAN.get("plates", []):
-    plate_text(pl["txt"], V(pl["at"]), pl["size"], pl.get("col", "#ffffff"), pl["t0"], pl.get("t1"), pop=pl["t0"], back=pl.get("back", "#0c0e14"))
+    if "scr" not in pl:
+        plate_text(pl["txt"], V(pl["at"]), pl["size"], pl.get("col", "#ffffff"), pl["t0"], pl.get("t1"), pop=pl["t0"], back=pl.get("back", "#0c0e14")); continue
+    fx_, fy_, k_ = pl["scr"]; h_ = SENSOR_MM / pl.get("lens", 32) * PLATE_D; w_ = h_ * 16 / 9
+    g = plate_text(pl["txt"], V((0, 0, 0)), 1.0, pl.get("col", "#ffffff"), pl["t0"], pl.get("t1"), back=pl.get("back", "#0c0e14"))
+    g.parent = bpy.context.scene.camera; g.matrix_parent_inverse = Matrix()
+    g.location = (fx_ * w_, fy_ * h_, -PLATE_D); g.rotation_euler = (-math.pi / 2, 0, 0)
+    sz_ = k_ * 1.333 * h_; g.scale = (sz_, sz_, sz_); pop_in(g, pl["t0"], dur=0.3)
 for rg in PLAN.get("rings", []):
     c0 = V(rg["at"]); pts = [c0 + V(rg["r"] * math.cos(k / 24 * 6.2832), -0.03, rg["r"] * math.sin(k / 24 * 6.2832)) for k in range(25)]
     ob = tube(pts, rg["r"] * 0.09, "#e0322f", name="ring")
