@@ -86,13 +86,27 @@ for k in range(6):          # the ones in the water: little heads swimming
 
 # ---------------------------------------------------------------- OFFICE: the tail pile, the chart, the price board, coins
 PILE = DK + V(0.55, -0.05, 0.82)
-pile = MeshBuilder("tail_pile")
-rr = rnd(77)
-for k in range(70):
-    a0 = rr.uniform(0, 6.28); r0 = rr.uniform(0, 0.32); z0 = rr.uniform(0, 0.12) * (1 - r0 / 0.4)
-    pile.box((math.cos(a0) * r0, math.sin(a0) * r0, z0 + 0.01), (0.34, 0.025, 0.025), PINK if k % 3 else "#d48492")
-tp = pile.done(_attr_mat(rough=0.6, bump=0.0, noise=0.03), at=PILE)
-for o in (tp if isinstance(tp, (list, tuple)) else [tp]):
+def tail_pile(at):
+    """a heap of thin, curly, tapered rat tails (three curve objects, one per pink) over a dark core that fills the gaps"""
+    import bpy
+    rr = rnd(77); obs = []
+    core = ball(0.27, at + V(0, 0, 0.0), M("#a85a68", "paint"), squash=(1.0, 0.8, 0.42), name="tail_core"); obs.append(core)
+    for ci, col in enumerate(("#f2a9b4", "#e08c9a", "#f7c3c4")):
+        cu = bpy.data.curves.new(f"tails{ci}", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.0078; cu.bevel_resolution = 2; cu.use_fill_caps = True
+        for k in range(90):
+            r0 = 0.33 * math.sqrt(rr.random()); a0 = rr.uniform(0, 6.283); cx, cy = r0 * math.cos(a0), 0.82 * r0 * math.sin(a0)
+            d = rr.uniform(0, 6.283); bend = rr.choice((-1, 1)) * rr.uniform(3.0, 9.0); L = rr.uniform(0.26, 0.4); lift = rr.uniform(0.004, 0.022)
+            n = 14; x, y = cx - 0.5 * L * math.cos(d), cy - 0.5 * L * math.sin(d); h = d - 0.5 * bend * L * 0.6
+            sp = cu.splines.new("POLY"); sp.points.add(n - 1)
+            for j, q in enumerate(sp.points):
+                e_ = min(1.0, (x / 0.29) ** 2 + (y / 0.235) ** 2)
+                q.co = (x, y, 0.118 * math.sqrt(1 - e_) + lift, 1); q.radius = 1.0 - 0.85 * j / (n - 1)
+                x += L / n * math.cos(h); y += L / n * math.sin(h); h += bend * L / n * (1.0 + j / n)
+        ob = bpy.data.objects.new(f"tails{ci}", cu); bpy.context.scene.collection.objects.link(ob); ob.location = at
+        cu.materials.append(M(col, "paint")); obs.append(ob)
+    return obs
+pl = light("POINT", PILE + V(-0.15, -0.75, 0.75), energy=9, color=(1.0, 0.86, 0.78), radius=0.25, reach=1.5, name="pile_light")      # the pile must read as pink tails
+for o in tail_pile(PILE):
     o.rotation_euler.z = 0.3
     o.scale = (0.05, 0.05, 0.05); o.keyframe_insert("scale", frame=1)
     for (key, sc) in (("pile0", 0.05), ("pile1", 0.55), ("pile2", 1.0), ("pile3", 1.7)):
@@ -213,14 +227,23 @@ if t_ is not None:
         pop_in(sm_, t_ + 0.06 * k, dur=0.2); show_at(sm_, t_ + 0.06 * k, None)
 t_ = E("bengkel")
 if t_ is not None:
-    car = MeshBuilder("old_car")
-    car.box((0, 0, 0.45), (2.2, 1.0, 0.5), "#3f7fc0"); car.box((0, 0, 0.85), (1.3, 0.9, 0.42), "#3f7fc0")
-    for (x, y) in ((-0.7, -0.5), (0.7, -0.5), (-0.7, 0.5), (0.7, 0.5)): car.cyl((x, y, 0.0), 0.24, 0.3, "#222222")
-    cg = car.done(_attr_mat(rough=0.5, bump=0.0, noise=0.03), at=P(VD, 6.0, 3.4))
-    for o in (cg if isinstance(cg, (list, tuple)) else [cg]): show_at(o, t_ - 2.6, E("bengkel_off"))      # not in the earlier dark-stage shots
-    for k in range(9):
-        rr = rnd(700 + k)
-        red_x(P(VD, 6.0 + rr.uniform(-1.0, 1.0), 2.8, rr.uniform(0.35, 1.3)), t_ + 0.12 * k, E("bengkel_off"), size=0.22)
+    CR = P(VD, 6.0, 3.4); blue = M("#4a90d9", "paint"); dark = M("#23252b", "paint"); glass_ = M("#cfeaf5", "glow", emit=0.45)
+    parts = [box((2.2, 0.95, 0.42), CR + V(0, 0, 0.3), blue, bevel=0.12, name="car_body"), box((1.2, 0.85, 0.44), CR + V(-0.1, 0, 0.7), blue, bevel=0.14, name="car_cabin"),
+             box((0.46, 0.04, 0.24), CR + V(-0.38, -0.43, 0.8), glass_, bevel=0.015, name="car_win1"), box((0.46, 0.04, 0.24), CR + V(0.16, -0.43, 0.8), glass_, bevel=0.015, name="car_win2"),
+             box((0.02, 0.03, 0.36), CR + V(-0.11, -0.485, 0.33), dark, bevel=0, name="car_door"), box((0.12, 0.04, 0.03), CR + V(-0.3, -0.49, 0.6), dark, bevel=0.01, name="car_handle"),
+             ball(0.075, CR + V(1.08, -0.3, 0.56), M("#fff0b8", "glow", emit=1.6), name="car_lamp"), box((0.05, 0.12, 0.09), CR + V(-1.09, -0.36, 0.5), M("#e0393a", "glow", emit=0.8), bevel=0.01, name="car_tail_lamp"),
+             box((2.3, 0.98, 0.07), CR + V(0, 0, 0.27), dark, bevel=0.03, name="car_bumper")]
+    for x in (-0.68, 0.68):
+        for y in (-0.52, 0.34):
+            parts += [cyl(0.25, 0.18, CR + V(x, y, 0.25), M("#3a3d45", "paint"), axis="Y", bevel=0.03, name="car_wheel")]
+        parts += [cyl(0.12, 0.03, CR + V(x, -0.545, 0.25), M("#d8dce2", "paint"), axis="Y", name="car_hub")]
+    cg = group(parts, "old_car", at=CR); show_at(cg, t_ - 2.6, E("bengkel_off"))      # not in the earlier dark-stage shots
+    cl = light("POINT", P(VD, 6.4, 0.9, 2.6), energy=0, color=(1.0, 0.95, 0.88), radius=0.6, reach=9, name="car_light")
+    cl.data.keyframe_insert("energy", frame=1)
+    for f_, en in ((fr(t_ - 2.6) - 1, 0), (fr(t_ - 2.6), 260), (fr(E("bengkel_off")) - 1, 260), (fr(E("bengkel_off")), 0)):
+        cl.data.energy = en; cl.data.keyframe_insert("energy", frame=f_)
+    for k, (x, z) in enumerate(((0.45, 0.55), (-0.75, 0.6), (0.16, 0.95), (0.9, 0.42), (-0.4, 0.45), (-0.45, 0.98), (0.68, 0.24), (-0.95, 0.42), (-0.1, 1.15))):      # "new faults", all on the car
+        red_x(CR + V(x, -0.6, z), t_ + 0.12 * k, E("bengkel_off"), size=0.22)
 
 
 # ---------------------------------------------------------------- red light on the dark stage (plague) and in the bathroom (death)
