@@ -191,7 +191,7 @@ t_ = E("sub")
 if t_ is not None:
     SB = P(VD, 0, 3.0, 0.0)
     base_ = box((2.6, 0.5, 0.75), SB + V(0, 0, 0.6), M("#e01b20", "glow", emit=0.75), bevel=0.18, name="sub_button")
-    txt_ = text3d("SUBSCRIBE", SB + V(0, -0.27, 0.86), size=0.32, mat=M("#ffffff", "glow", emit=2.0), depth=0.03)
+    txt_ = text3d("SUBSCRIBE", SB + V(0, -0.27, 1.0), size=0.32, mat=M("#ffffff", "glow", emit=2.0), depth=0.03)
     txt_.visible_shadow = False
     g = group([base_, txt_], "sub_grp", at=SB)
     pop_in(g, t_, dur=0.35); show_at(g, t_, E("sub_off"))
