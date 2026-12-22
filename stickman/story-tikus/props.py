@@ -190,8 +190,9 @@ if t_ is not None:
 t_ = E("sub")
 if t_ is not None:
     SB = P(VD, 0, 3.0, 0.0)
-    base_ = box((2.6, 0.5, 0.75), SB + V(0, 0, 0.6), M("#d8262a", "paint"), bevel=0.18, name="sub_button")
-    txt_ = text3d("SUBSCRIBE", SB + V(0, -0.27, 0.86), size=0.32, mat=M("#ffffff", "paint"), depth=0.03)
+    base_ = box((2.6, 0.5, 0.75), SB + V(0, 0, 0.6), M("#e01b20", "glow", emit=0.75), bevel=0.18, name="sub_button")
+    txt_ = text3d("SUBSCRIBE", SB + V(0, -0.27, 0.86), size=0.32, mat=M("#ffffff", "glow", emit=2.0), depth=0.03)
+    txt_.visible_shadow = False
     g = group([base_, txt_], "sub_grp", at=SB)
     pop_in(g, t_, dur=0.35); show_at(g, t_, E("sub_off"))
     tp_ = E("sub_press")
@@ -199,7 +200,6 @@ if t_ is not None:
         g.keyframe_insert("scale", frame=fr(tp_))
         g.scale = (1.0, 1.0, 0.82); g.keyframe_insert("scale", frame=fr(tp_ + 0.1))
         g.scale = (1.0, 1.0, 1.0); g.keyframe_insert("scale", frame=fr(tp_ + 0.3))
-        base_.data.materials.clear(); base_.data.materials.append(M("#d8262a", "paint"))
         sparkle(SB + V(0, -0.3, 1.4), tp_, n=10, col="#ffffff", seed=4, r=0.4)
 
 # ---------------------------------------------------------------- MODERN OFFICE: one big report becomes ten small ones; a crowd of X marks
