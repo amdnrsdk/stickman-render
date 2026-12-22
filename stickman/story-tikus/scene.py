@@ -36,6 +36,7 @@ def plate_text(txt, at, size, col, t_on, t_off, pop=None, back="#0c0e14"):
     t = text3d(txt, at, size=size, mat=M(col, "glow", emit=2.6), depth=size * 0.08)
     w = size * 0.72 * len(txt) + size * 0.8
     b = box((w, 0.05, size * 1.5), at + V(0, 0.06, -size * 0.75), M(back, "paint"), bevel=min(0.06, size * 0.2), name="plate")
+    t.visible_shadow = False       # no second, shifted copy of the words on the plate
     g = group([t, b], "plate_grp", at=at)
     if pop is not None: pop_in(g, pop, dur=0.3)
     show_at(g, t_on, t_off)

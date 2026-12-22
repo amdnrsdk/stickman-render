@@ -60,15 +60,16 @@ text3d("1 SEN", NB + V(0.04, 0, 0.58), size=0.24, mat=M(INK, "paint"), depth=0.0
 text3d("PER TIKUS", NB + V(0.04, 0, 0.28), size=0.12, mat=M(INK, "paint"), depth=0.01, rot=(90, 0, 90))
 
 # ---------------------------------------------------------------- BATHROOM: rats come up out of the toilet
-HOLE = TOI + V(0, 0, 0.36)
-for k, (dx, dy, key) in enumerate(((0.0, 0.0, "toilet1"), (-0.1, 0.06, "toilet2"), (0.1, 0.05, "toilet5"), (-0.12, -0.08, "toilet5"), (0.12, -0.07, "toilet5"))):
-    t_ = E(key)
-    if t_ is None: continue
-    r = rat3d(HOLE + V(dx, dy, -0.2), s=0.26, ang=-90 + dx * 200, name=f"toilet_rat{k}")
-    r.rotation_euler.y = math.radians(-55)
-    r.keyframe_insert("location", frame=1); r.keyframe_insert("location", frame=fr(t_ + 0.04 * k))
-    key_move(r, t_ + 0.04 * k, t_ + 0.04 * k + 0.35, to=HOLE + V(dx, dy, 0.06), kind="back")
-    show_at(r, t_ + 0.04 * k, None)
+HOLE = TOI + V(0, 0, 0.36)      # the rats themselves are rat cards, placed by the plan
+
+# ---------------------------------------------------------------- KAMPUNG: the children's two empty bowls, only in their two shots
+BW = P(KP, 2.2, 5.2)
+bw = [box((0.8, 0.45, 0.05), BW + V(0, 0, 0.36), M("#7a5232", "wood"), bevel=0.01, name="bowl_table")]
+bw += [box((0.05, 0.4, 0.36), BW + V(sx * 0.34, 0, 0), M("#6a4428", "wood"), bevel=0, name="bowl_table_leg") for sx in (-1, 1)]
+for sx in (-1, 1):
+    bw += [cyl(0.075, 0.1, BW + V(sx * 0.18, 0, 0.41), M("#f2ede0", "paint"), r2=0.13, seg=32, name="kid_bowl"),
+           cyl(0.115, 0.004, BW + V(sx * 0.18, 0, 0.508), M("#4a3a30", "paint"), seg=32, name="kid_bowl_in")]
+for o in bw: vis(o, E("bowls", []))
 
 # ---------------------------------------------------------------- SEWER: rats on the walkways, more come
 for k in range(9):
@@ -216,6 +217,7 @@ if t_ is not None:
     car.box((0, 0, 0.45), (2.2, 1.0, 0.5), "#3f7fc0"); car.box((0, 0, 0.85), (1.3, 0.9, 0.42), "#3f7fc0")
     for (x, y) in ((-0.7, -0.5), (0.7, -0.5), (-0.7, 0.5), (0.7, 0.5)): car.cyl((x, y, 0.0), 0.24, 0.3, "#222222")
     cg = car.done(_attr_mat(rough=0.5, bump=0.0, noise=0.03), at=P(VD, 6.0, 3.4))
+    for o in (cg if isinstance(cg, (list, tuple)) else [cg]): show_at(o, t_ - 2.6, E("bengkel_off"))      # not in the earlier dark-stage shots
     for k in range(9):
         rr = rnd(700 + k)
         red_x(P(VD, 6.0 + rr.uniform(-1.0, 1.0), 2.8, rr.uniform(0.35, 1.3)), t_ + 0.12 * k, E("bengkel_off"), size=0.22)
@@ -230,11 +232,9 @@ for (a_, b_) in E("red_void", []):
 t_ = E("red_bath")
 if t_ is not None:
     rb = light("POINT", TOI + V(0, -0.6, 1.4), energy=0, color=(1.0, 0.12, 0.1), radius=0.4, reach=6, name="red_bath")
-    for tt, en in ((t_ - 0.01, 0), (t_, 260), (t_ + 2.0, 260), (t_ + 2.3, 0)):
-        rb.data.energy = en; rb.data.keyframe_insert("energy", frame=fr(tt))
-    for k, (dx, dy) in enumerate(((0.3, -0.1), (-0.3, 0.05))):          # two rats sit on the rim
-        r = rat3d(HOLE + V(dx, dy, 0.07), s=0.26, ang=-90 + dx * 120, tail=True, name="rim_rat")
-        show_at(r, E("toilet5", 0) + 1.0, None)
+    rb.data.keyframe_insert("energy", frame=1)
+    for f_, en in ((fr(t_) - 1, 0), (fr(t_), 110), (fr(t_ + 4.0), 110), (fr(t_ + 4.3), 0)):
+        rb.data.energy = en; rb.data.keyframe_insert("energy", frame=f_)
 # stink puffs (green) by the sewer catcher and the officer
 for key, at_ in (("stink", P(SW, 0.25, 8.3, 1.2)), ("stink2", P(OF, 1.6, 2.8, 1.0))):
     w_ = E(key)

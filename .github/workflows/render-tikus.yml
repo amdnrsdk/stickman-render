@@ -27,6 +27,10 @@ on:
         description: 'frames per job'
         type: string
         default: '45'
+      ranges:
+        description: 'frames: only these ranges, e.g. 10-40,90-120 (instead of first..last)'
+        type: string
+        default: ''
 
 jobs:
   plan:
@@ -43,7 +47,8 @@ jobs:
               jobs = [t.strip() for t in "${{ inputs.times }}".split(",") if t.strip()]
           else:
               a, b, n = int("${{ inputs.first }}"), int("${{ inputs.last }}"), int("${{ inputs.per }}")
-              jobs = [f"{s}-{min(b, s + n - 1)}" for s in range(a, b + 1, n)]
+              rs = [tuple(map(int, r.split("-"))) for r in "${{ inputs.ranges }}".replace(" ", "").split(",") if r] or [(a, b)]
+              jobs = [f"{s}-{min(y, s + n - 1)}" for x, y in rs for s in range(x, y + 1, n)]
           assert len(jobs) <= 256, len(jobs)
           print("matrix=" + json.dumps(jobs))
           PY
