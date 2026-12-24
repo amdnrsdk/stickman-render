@@ -8,7 +8,7 @@
    "to": 1,
    "frames": 0,
    "kind": "cut",
-   "t": 3.12
+   "t": 3.133
   },
   {
    "edit": 152,
@@ -16,7 +16,7 @@
    "to": 2,
    "frames": 0,
    "kind": "cut",
-   "t": 5.04
+   "t": 5.033
   },
   {
    "edit": 193,
@@ -32,7 +32,7 @@
    "to": 4,
    "frames": 0,
    "kind": "cut",
-   "t": 7.94
+   "t": 7.933
   },
   {
    "edit": 296,
@@ -40,7 +40,7 @@
    "to": 5,
    "frames": 0,
    "kind": "cut",
-   "t": 9.82
+   "t": 9.833
   },
   {
    "edit": 342,
@@ -48,7 +48,7 @@
    "to": 6,
    "frames": 0,
    "kind": "cut",
-   "t": 11.38
+   "t": 11.367
   },
   {
    "edit": 432,
@@ -56,7 +56,7 @@
    "to": 7,
    "frames": 0,
    "kind": "cut",
-   "t": 14.36
+   "t": 14.367
   },
   {
    "edit": 526,
@@ -72,7 +72,7 @@
    "to": 9,
    "frames": 0,
    "kind": "cut",
-   "t": 20.96
+   "t": 20.967
   },
   {
    "edit": 689,
@@ -80,7 +80,7 @@
    "to": 10,
    "frames": 0,
    "kind": "cut",
-   "t": 22.92
+   "t": 22.933
   },
   {
    "edit": 768,
@@ -88,7 +88,7 @@
    "to": 11,
    "frames": 0,
    "kind": "cut",
-   "t": 25.58
+   "t": 25.567
   },
   {
    "edit": 832,
@@ -104,7 +104,7 @@
    "to": 13,
    "frames": 0,
    "kind": "cut",
-   "t": 30.52
+   "t": 30.533
   },
   {
    "edit": 979,
@@ -120,7 +120,7 @@
    "to": 15,
    "frames": 0,
    "kind": "cut",
-   "t": 36.06
+   "t": 36.067
   },
   {
    "edit": 1133,
@@ -128,7 +128,7 @@
    "to": 16,
    "frames": 0,
    "kind": "cut",
-   "t": 37.74
+   "t": 37.733
   },
   {
    "edit": 1228,
@@ -144,7 +144,7 @@
    "to": 18,
    "frames": 0,
    "kind": "cut",
-   "t": 42.46
+   "t": 42.467
   },
   {
    "edit": 1359,
@@ -152,7 +152,7 @@
    "to": 19,
    "frames": 0,
    "kind": "cut",
-   "t": 45.26
+   "t": 45.267
   },
   {
    "edit": 1425,
@@ -160,7 +160,7 @@
    "to": 20,
    "frames": 0,
    "kind": "cut",
-   "t": 47.46
+   "t": 47.467
   },
   {
    "edit": 1545,
@@ -168,7 +168,7 @@
    "to": 21,
    "frames": 0,
    "kind": "cut",
-   "t": 51.48
+   "t": 51.467
   },
   {
    "edit": 1652,
@@ -176,7 +176,7 @@
    "to": 22,
    "frames": 0,
    "kind": "cut",
-   "t": 55.02
+   "t": 55.033
   },
   {
    "edit": 1738,
@@ -200,7 +200,7 @@
    "to": 25,
    "frames": 0,
    "kind": "cut",
-   "t": 60.64
+   "t": 60.633
   },
   {
    "edit": 1871,
@@ -208,7 +208,7 @@
    "to": 26,
    "frames": 0,
    "kind": "cut",
-   "t": 62.34
+   "t": 62.333
   },
   {
    "edit": 1925,
@@ -216,7 +216,7 @@
    "to": 27,
    "frames": 0,
    "kind": "cut",
-   "t": 64.14
+   "t": 64.133
   },
   {
    "edit": 1959,
@@ -224,7 +224,272 @@
    "to": 28,
    "frames": 0,
    "kind": "cut",
-   "t": 65.28
+   "t": 65.267
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.12,
+   "start": 1,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 3.12,
+   "t1": 5.04,
+   "start": 95,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "nemenin"
+  },
+  {
+   "i": 2,
+   "t0": 5.04,
+   "t1": 6.4,
+   "start": 152,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "makan"
+  },
+  {
+   "i": 3,
+   "t0": 6.4,
+   "t1": 7.94,
+   "start": 193,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "rumah"
+  },
+  {
+   "i": 4,
+   "t0": 7.94,
+   "t1": 9.82,
+   "start": 239,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "mobil"
+  },
+  {
+   "i": 5,
+   "t0": 9.82,
+   "t1": 11.38,
+   "start": 296,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "sungguhan"
+  },
+  {
+   "i": 6,
+   "t0": 11.38,
+   "t1": 14.36,
+   "start": 342,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "tahun"
+  },
+  {
+   "i": 7,
+   "t0": 14.36,
+   "t1": 17.5,
+   "start": 432,
+   "look": "office",
+   "kind": "Cam",
+   "name": "bayu"
+  },
+  {
+   "i": 8,
+   "t0": 17.5,
+   "t1": 20.96,
+   "start": 526,
+   "look": "gold",
+   "kind": "Cam",
+   "name": "tugas"
+  },
+  {
+   "i": 9,
+   "t0": 20.96,
+   "t1": 22.92,
+   "start": 630,
+   "look": "gold",
+   "kind": "Cam",
+   "name": "hari365"
+  },
+  {
+   "i": 10,
+   "t0": 22.92,
+   "t1": 25.58,
+   "start": 689,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "suka"
+  },
+  {
+   "i": 11,
+   "t0": 25.58,
+   "t1": 27.7,
+   "start": 768,
+   "look": "pen",
+   "kind": "Cam",
+   "name": "duka"
+  },
+  {
+   "i": 12,
+   "t0": 27.7,
+   "t1": 30.52,
+   "start": 832,
+   "look": "pen",
+   "kind": "Cam",
+   "name": "cerita"
+  },
+  {
+   "i": 13,
+   "t0": 30.52,
+   "t1": 32.6,
+   "start": 917,
+   "look": "pen",
+   "kind": "Cam",
+   "name": "limapuluh"
+  },
+  {
+   "i": 14,
+   "t0": 32.6,
+   "t1": 36.06,
+   "start": 979,
+   "look": "pen",
+   "kind": "Cam",
+   "name": "bambu"
+  },
+  {
+   "i": 15,
+   "t0": 36.06,
+   "t1": 37.74,
+   "start": 1083,
+   "look": "pen",
+   "kind": "Cam",
+   "name": "belah"
+  },
+  {
+   "i": 16,
+   "t0": 37.74,
+   "t1": 40.9,
+   "start": 1133,
+   "look": "pen",
+   "kind": "Cam",
+   "name": "sehat"
+  },
+  {
+   "i": 17,
+   "t0": 40.9,
+   "t1": 42.46,
+   "start": 1228,
+   "look": "pen",
+   "kind": "Cam",
+   "name": "main"
+  },
+  {
+   "i": 18,
+   "t0": 42.46,
+   "t1": 45.26,
+   "start": 1275,
+   "look": "pen",
+   "kind": "Cam",
+   "name": "gigit"
+  },
+  {
+   "i": 19,
+   "t0": 45.26,
+   "t1": 47.46,
+   "start": 1359,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "gaji"
+  },
+  {
+   "i": 20,
+   "t0": 47.46,
+   "t1": 51.48,
+   "start": 1425,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "kampanye"
+  },
+  {
+   "i": 21,
+   "t0": 51.48,
+   "t1": 55.02,
+   "start": 1545,
+   "look": "gold",
+   "kind": "Cam",
+   "name": "empat"
+  },
+  {
+   "i": 22,
+   "t0": 55.02,
+   "t1": 57.9,
+   "start": 1652,
+   "look": "office",
+   "kind": "Cam",
+   "name": "marah"
+  },
+  {
+   "i": 23,
+   "t0": 57.9,
+   "t1": 59.4,
+   "start": 1738,
+   "look": "office",
+   "kind": "Cam",
+   "name": "siapa"
+  },
+  {
+   "i": 24,
+   "t0": 59.4,
+   "t1": 60.64,
+   "start": 1783,
+   "look": "office",
+   "kind": "Cam",
+   "name": "banyak"
+  },
+  {
+   "i": 25,
+   "t0": 60.64,
+   "t1": 62.34,
+   "start": 1820,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "antre"
+  },
+  {
+   "i": 26,
+   "t0": 62.34,
+   "t1": 64.14,
+   "start": 1871,
+   "look": "forest",
+   "kind": "Cam",
+   "name": "pelamar"
+  },
+  {
+   "i": 27,
+   "t0": 64.14,
+   "t1": 65.28,
+   "start": 1925,
+   "look": "office",
+   "kind": "Cam",
+   "name": "lolos"
+  },
+  {
+   "i": 28,
+   "t0": 65.28,
+   "t1": 67.02,
+   "start": 1959,
+   "look": "office",
+   "kind": "Cam",
+   "name": "nol"
   }
  ]
 }

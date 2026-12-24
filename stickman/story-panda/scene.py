@@ -122,7 +122,7 @@ rf = cone(2.9, 1.5, HT + V(0, 0, 2.25), M("#c65b3c", "paint", var=0.2), seg=4, n
 box((0.85, 0.06, 1.75), HT + V(0, -1.22, 0), M("#7a5233", "wood"), bevel=0.01, name="hut_door"); ball(0.05, HT + V(0.28, -1.28, 0.85), M("#d9b44a", "metal"), name="hut_knob")
 for sx in (-1.12, 1.12):
     box((0.8, 0.05, 0.8), HT + V(sx, -1.21, 0.95), M("#ffffff", "paint"), bevel=0.01, name="hut_frame"); plane((0.66, 0.66), HT + V(sx, -1.25, 1.35), M("#ffe9a8", "glow", emit=0.7), rot=(90, 0, 0), name="hut_window")
-plate_text("GRATIS", V(-13.0, 3.2, 2.45), 0.3, "#ffd24a", *SH["rumah"], pop=SH["rumah"][0] + 0.25)
+plate_text("GRATIS", V(-13.0, 2.0, 2.4), 0.3, "#ffd24a", *SH["rumah"], pop=SH["rumah"][0] + 0.25)
 # the loan car (no brand): boxy, red, seen from the side
 CR = V(8.0, 2.75, 0); RED = M("#d8433a", "paint")
 car = [box((3.5, 1.5, 0.62), CR + V(0, 0, 0.42), RED, bevel=0.14, name="car_body"), box((1.75, 1.3, 0.66), CR + V(-0.55, 0, 1.0), RED, bevel=0.14, name="car_cabin"),
@@ -160,7 +160,7 @@ box((1.15, 0.8, 0.14), SC, M("#6f7888", "metal"), bevel=0.03, name="scale_base")
 cyl(0.36, 0.1, SC + V(0, 0.3, 1.62), M("#ffffff", "paint"), axis="Y", name="scale_dial", origin="center"); lumps("dung_scale", SC + V(0, -0.05, 0.14), 46, 0.42, 0.5, seed=3)
 nd = box((0.035, 0.02, 0.28), SC + V(0, 0.23, 1.62), M("#e0393a", "paint"), bevel=0, name="needle"); nd.rotation_euler = (0, math.radians(-110), 0)
 key_move(nd, SH["limapuluh"][0], SH["limapuluh"][0] + 0.7, rot=(0, 110, 0), kind="out")
-plate_text("50 KG", V(2005.35, 2.1, 0.55), 0.24, "#ffd24a", *SH["limapuluh"], pop=SH["limapuluh"][0] + 0.2)
+plate_text("50 KG", V(2005.35, 2.1, 0.33), 0.2, "#ffd24a", *SH["limapuluh"], pop=SH["limapuluh"][0] + 0.2)
 plate_text("+ 50 KG", V(1995.6, 1.9, 2.3), 0.32, "#b6f07a", *SH["bambu"], pop=CUE["bambu2"])
 # split dung on a bench
 BN = PN + V(8.3, 2.6, 0)
@@ -182,7 +182,7 @@ box((6.6, 0.5, 0.75), GT + V(0, 5.0, 3.3), M("#c65b3c", "paint"), bevel=0.05, na
 text3d("TAMAN PANDA", GT + V(0, 4.72, 3.68), size=0.5, mat=M("#fff0b8", "glow", emit=0.5), depth=0.02)
 plate_text("KAMPANYE", V(-2000, 1.3, 2.35), 0.32, "#ffd24a", *SH["kampanye"], pop=SH["kampanye"][0] + 0.5)
 plate_text("280 PELAMAR", V(-2000, 1.4, 2.5), 0.27, "#ffffff", *SH["pelamar"], pop=CUE["angka280"] + 0.15)
-plate_text("Rp 400 JUTA?", V(-2000, 1.4, 2.4), 0.26, "#ffd24a", *SH["gaji"])
+plate_text("Rp 400 JUTA?", V(-2000, 1.4, 2.1), 0.22, "#ffd24a", *SH["gaji"])
 scatter(GT + V(-5.6, 3, 0), size=(4, 8), n=90, seed=25); scatter(GT + V(5.6, 3, 0), size=(4, 8), n=90, seed=27)
 
 # ================================================================= OFFICE (x = 4000)
@@ -233,6 +233,9 @@ text3d("SEMANGAT!", OF + V(-3.96, 2.2, 1.6), size=0.1, mat=M("#ffffff", "paint")
 light("AREA", OF + V(-1.2, 1.0, 2.85), energy=170, color=(1.0, 0.97, 0.92), radius=2.4, reach=10)
 light("AREA", OF + V(1.8, 1.4, 2.85), energy=150, color=(1.0, 0.97, 0.92), radius=2.4, reach=10)
 light("AREA", OF + V(-1.6, 3.6, 1.8), energy=40, color=(0.85, 0.93, 1.0), radius=1.6, reach=6, rot=(-90, 0, 0))
+img_plane(os.path.join(STORY, "screens", "ad.jpg"), 1.7, 1.0625, OF + V(2.3, 3.82, 1.62), "ad_board", strength=0.9)
+for w_, l_, a_ in ((0.025, 0.14, 60), (0.018, 0.19, -30)):          # clock hands
+    hd = box((w_, 0.01, l_), OF + V(0, 3.81, 2.3), M(INK, "paint"), bevel=0, name="clock_hand"); hd.rotation_euler = (0, math.radians(a_), 0)
 plate_text("0", OF + V(0.1, 1.2, 2.35), 0.55, "#ff6a5a", *SH["nol"], pop=CUE["nol"] + 0.05)
 
 # ================================================================= the cast: drawn cards from plan.json
@@ -257,6 +260,7 @@ class Card:
         if cid not in self.planes:
             ob = _cutout(os.path.join(STORY, "cards", cid + ".png"), (CWm, CHm), (CWm / 2, CHm * 0.975), f"{self.name}_{cid}")
             ob.parent = self.root; ob.location = (0, 0, 0)
+            ob.rotation_euler.y += math.radians(PLAN.get("roll", {}).get(cid, 0))          # a card that leans (the bite)
             self.planes[cid] = ob
         return self.planes[cid]
 
@@ -320,9 +324,9 @@ go("hook", "forest", (0.0, 2.3, 1.35), 4, 4.3, push=0.2)
 go("nemenin", "forest", (0.05, 2.3, 1.35), -8, 3.7, arc=12)
 go("makan", "forest", (-6.9, 3.0, 1.2), 8, 3.9, 6, push=0.15)
 go("rumah", "forest", (-13.0, 3.2, 1.45), -6, 5.0, 4, push=0.15)
-go("mobil", "forest", (7.55, 2.4, 1.4), 6, 5.6, 4, arc=-10)
+go("mobil", "forest", (7.8, 2.4, 1.4), 4, 6.1, 4, arc=-10)
 go("sungguhan", "forest", (-0.6, 2.4, 1.3), -6, 5.3, 5, push=0.1)
-go("tahun", "forest", (-0.25, 2.4, 1.2), 6, 4.0, 3, push=0.12)
+go("tahun", "forest", (-0.02, 2.4, 1.25), 4, 4.5, 3, push=0.1)
 go("bayu", "office", (0.3, 1.8, 1.35), -6, 3.1, 2, push=0.2)
 go("tugas", "gold", (0.0, 2.3, 1.2), -10, 4.0, look="gold", arc=14)
 go("hari365", "gold", (0.0, 2.3, 1.4), 8, 4.4, look="gold", pull=0.15)
@@ -334,7 +338,7 @@ go("bambu", "pen", (-4.3, 2.4, 1.3), -4, 4.4, 3, track=0.4)
 go("belah", "pen", (7.95, 2.7, 1.15), -6, 3.3, 8, push=0.15)
 go("sehat", "pen", (0.0, 2.3, 1.2), 10, 3.9, 3, arc=-12)
 go("main", "pen", (0.0, 2.3, 1.2), -8, 3.9, 3, push=0.15)
-go("gigit", "pen", (-0.05, 2.2, 0.95), 4, 3.7, 2, push=0.25)
+go("gigit", "pen", (0.0, 2.2, 1.0), 4, 3.9, 2, push=0.15)
 go("gaji", "gate", (0.0, 1.9, 1.4), -8, 3.9, 2, push=0.15)
 go("kampanye", "gate", (0.0, 2.6, 1.7), 4, 5.4, 3, pull=0.15)
 go("empat", "pen", (0.0, 2.3, 1.35), 8, 4.2, 3, look="gold", push=0.15)
