@@ -4,7 +4,7 @@
 #       PEN at x = 2000 (panda yard: dung pile x 0, bamboo stack x -3.2, scale x 5.3, split dung on a bench x 8.3)
 #       GATE at x = -2000 (park gate, campaign banner, queue of applicants)      OFFICE at x = 4000
 from studio import *
-from studio import _attr_mat, _cutout, _blob, _constant, _link
+from studio import _attr_mat, _cutout, _blob, _constant, _link, _rgb
 import json
 
 PLAN = json.load(open(os.path.join(STORY, "plan.json"), encoding="utf-8"))
@@ -27,6 +27,28 @@ INK = "#1b1f2a"
 T = lambda f: (f - 1) / FPS
 
 
+def img_plane(path, w, h, at, name, strength=1.0, rot=(90, 0, 0)):
+    """an upright picture that glows by itself (screens, walls of videos); faces -Y"""
+    ob = plane((w, h), at, M("#ffffff", "paint"), rot=rot, name=name)
+    me = ob.data
+    if not me.uv_layers:
+        uv = me.uv_layers.new(name="UVMap")
+    uv = me.uv_layers.active
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            co = me.vertices[me.loops[li].vertex_index].co
+            uv.data[li].uv = (co.x / w + 0.5, co.y / h + 0.5)
+    mat = bpy.data.materials.new(name); mat.use_nodes = True
+    N, L = mat.node_tree.nodes, mat.node_tree.links
+    for n in list(N): N.remove(n)
+    tx = N.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(path, check_existing=True)
+    em = N.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = strength
+    out = N.new("ShaderNodeOutputMaterial")
+    L.new(tx.outputs["Color"], em.inputs["Color"]); L.new(em.outputs["Emission"], out.inputs["Surface"])
+    me.materials.clear(); me.materials.append(mat)
+    return ob
+
+
 def plate_text(txt, at, size, col, t_on, t_off, pop=None, back="#0c0e14"):
     t = text3d(txt, at, size=size, mat=M(col, "glow", emit=2.4), depth=size * 0.06)
     bpy.context.view_layer.update(); w = t.dimensions.x + size * 0.7
@@ -37,23 +59,31 @@ def plate_text(txt, at, size, col, t_on, t_off, pop=None, back="#0c0e14"):
     return g
 
 
-def bamboo(name, spots, at, seed=1, h=(5.5, 8.5), light_=1.0):
-    """a merged grove: jointed stalks with sprays of pointed leaves"""
-    mb = MeshBuilder(name); r = rnd(seed)
+def bamboo(name, spots, at, seed=1, h=(5.5, 8.5)):
+    """a merged grove: jointed stalks with sprays of pointed leaves (plain vertex lists: one mesh build, so it stays fast)"""
+    r = rnd(seed); VS, FS, CS_ = [], [], []
+    ring = [(math.cos(k * math.pi / 3), math.sin(k * math.pi / 3)) for k in range(6)]
+
+    def seg(x, y, z0, z1, r0, col):
+        b = len(VS); VS.extend((x + c * r0, y + s_ * r0, z0) for c, s_ in ring); VS.extend((x + c * r0, y + s_ * r0, z1) for c, s_ in ring)
+        for k in range(6): FS.append((b + k, b + (k + 1) % 6, b + 6 + (k + 1) % 6, b + 6 + k)); CS_.append(col)
+
     for (x, y) in spots:
-        H = r.uniform(*h); rad_ = r.uniform(0.05, 0.085); col = r.choice(["#7fbf4a", "#6fae42", "#93cc58", "#5f9c3c"]); lx, ly = r.uniform(-0.5, 0.5), r.uniform(-0.3, 0.3)
+        H = r.uniform(*h); rd = r.uniform(0.05, 0.085); col = r.choice(["#7fbf4a", "#6fae42", "#93cc58", "#5f9c3c"]); lx, ly = r.uniform(-0.5, 0.5), r.uniform(-0.3, 0.3)
         n = int(H / 0.62)
         for k in range(n):
-            u = (k + 0.5) / n; cx_, cy_ = x + lx * u * u, y + ly * u * u
-            mb.cyl((cx_, cy_, (k + 0.5) * H / n), rad_ * (1 - 0.35 * u), H / n * 0.97, col, seg=8)
-            mb.cyl((cx_, cy_, k * H / n), rad_ * (1.22 - 0.35 * u), 0.05, "#4c8432", seg=8)
+            u = (k + 0.5) / n; cx_, cy_ = x + lx * u * u, y + ly * u * u; z = k * H / n
+            seg(cx_, cy_, z, z + H / n, rd * (1 - 0.35 * u), col); seg(cx_, cy_, z - 0.025, z + 0.025, rd * (1.25 - 0.35 * u), "#4c8432")
         for k in range(16):
-            u = r.uniform(0.38, 1.0); cx_, cy_ = x + lx * u * u, y + ly * u * u; a = r.uniform(0, 6.28); L_ = r.uniform(0.35, 0.65); dr = r.uniform(-0.6, 0.15)
+            u = r.uniform(0.38, 1.0); o = V(x + lx * u * u, y + ly * u * u, u * H); a = r.uniform(0, 6.28); L_ = r.uniform(0.35, 0.65); dr = r.uniform(-0.6, 0.15); tw = r.uniform(-0.9, 0.9)
             lc = r.choice(["#4f9a38", "#62b044", "#3f8432", "#7cc255"])
-            for j in (-0.5, 0.0, 0.5):
-                q = Matrix.Rotation(a + j, 3, "Z") @ Matrix.Rotation(-dr, 3, "Y")
-                mb.prism([(0.05, 0), (L_ * 0.4, 0.075), (L_, 0), (L_ * 0.4, -0.075)], -0.006, 0.006, lc, Rm=q @ Matrix.Rotation(r.uniform(-0.9, 0.9), 3, "X"), off=(cx_, cy_, u * H))
-    return mb.done(_attr_mat(rough=0.6, bump=0.0, noise=0.08), at=at)
+            for jj in (-0.5, 0.0, 0.5):
+                q = Matrix.Rotation(a + jj, 3, "Z") @ Matrix.Rotation(-dr, 3, "Y") @ Matrix.Rotation(tw, 3, "X"); b = len(VS)
+                VS.extend(tuple(q @ V(px, 0, pz) + o) for px, pz in ((0.05, 0), (L_ * 0.4, 0.075), (L_, 0), (L_ * 0.4, -0.075))); FS.append((b, b + 1, b + 2, b + 3)); CS_.append(lc)
+    me = bpy.data.meshes.new(name); me.from_pydata(VS, [], FS); ca = me.color_attributes.new("col", "FLOAT_COLOR", "CORNER"); pal = {c: (*_rgb(c), 1.0) for c in set(CS_)}
+    ca.data.foreach_set("color", [v for c in CS_ for v in pal[c] * 4]); me.update()
+    ob = _link(bpy.data.objects.new(name, me)); ob.data.materials.append(_attr_mat(rough=0.6, bump=0.0, noise=0.08)); ob.location = at
+    return ob
 
 
 def grove(name, x0, x1, y0, y1, n, at, seed, h=(5.5, 8.5)):
@@ -290,18 +320,18 @@ go("hook", "forest", (0.0, 2.3, 1.35), 4, 4.3, push=0.2)
 go("nemenin", "forest", (0.05, 2.3, 1.35), -8, 3.7, arc=12)
 go("makan", "forest", (-6.9, 3.0, 1.2), 8, 3.9, 6, push=0.15)
 go("rumah", "forest", (-13.0, 3.2, 1.45), -6, 5.0, 4, push=0.15)
-go("mobil", "forest", (7.6, 2.4, 1.4), 6, 5.2, 4, arc=-10)
-go("sungguhan", "forest", (-0.35, 2.4, 1.3), -8, 4.8, 5, push=0.15)
-go("tahun", "forest", (0.0, 2.4, 1.2), 8, 3.4, 3, push=0.2)
+go("mobil", "forest", (7.55, 2.4, 1.4), 6, 5.6, 4, arc=-10)
+go("sungguhan", "forest", (-0.6, 2.4, 1.3), -6, 5.3, 5, push=0.1)
+go("tahun", "forest", (-0.25, 2.4, 1.2), 6, 4.0, 3, push=0.12)
 go("bayu", "office", (0.3, 1.8, 1.35), -6, 3.1, 2, push=0.2)
 go("tugas", "gold", (0.0, 2.3, 1.2), -10, 4.0, look="gold", arc=14)
 go("hari365", "gold", (0.0, 2.3, 1.4), 8, 4.4, look="gold", pull=0.15)
 go("suka", "forest", (0.6, 2.3, 0.95), 0, 2.6, 2, push=0.3)
-go("duka", "pen", (-0.1, 2.7, 1.05), 0, 3.6, 5, push=0.3)
-go("cerita", "pen", (0.05, 2.8, 1.15), -10, 4.5, 6, arc=16)
+go("duka", "pen", (0.12, 2.7, 1.05), 0, 4.5, 6, push=0.2)
+go("cerita", "pen", (0.1, 2.8, 1.15), -8, 4.7, 6, arc=16)
 go("limapuluh", "pen", (4.85, 2.6, 1.15), 8, 3.7, 4, push=0.2)
 go("bambu", "pen", (-4.3, 2.4, 1.3), -4, 4.4, 3, track=0.4)
-go("belah", "pen", (8.0, 2.7, 1.15), -8, 2.9, 8, push=0.2)
+go("belah", "pen", (7.95, 2.7, 1.15), -6, 3.3, 8, push=0.15)
 go("sehat", "pen", (0.0, 2.3, 1.2), 10, 3.9, 3, arc=-12)
 go("main", "pen", (0.0, 2.3, 1.2), -8, 3.9, 3, push=0.15)
 go("gigit", "pen", (-0.05, 2.2, 0.95), 4, 3.7, 2, push=0.25)
@@ -313,5 +343,5 @@ go("siapa", "office", (-0.3, 1.7, 1.4), -8, 2.0, 0, 17, push=0.2)
 go("banyak", "office", (0.15, 1.8, 1.35), -6, 3.1, 2, push=0.1)
 go("antre", "gate", (0.0, 2.4, 1.3), -14, 4.2, 3, arc=10)
 go("pelamar", "gate", (0.0, 2.8, 1.7), 8, 5.6, 6, pull=0.25)
-go("lolos", "office", (0.4, 1.8, 1.35), 6, 2.9, 1, push=0.2)
+go("lolos", "office", (0.12, 1.8, 1.35), 6, 3.2, 1, push=0.15)
 go("nol", "office", (0.05, 1.8, 1.4), 0, 3.5, 2, push=0.25)

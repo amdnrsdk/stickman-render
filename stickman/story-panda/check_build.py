@@ -1,6 +1,7 @@
 # local check (Blender 5.3 here can build but not render): build the scene like render.py, then for each shot report
 # where each visible card's feet and head land in frame (x from left, y from top; inside = 0..1) at 3 moments.
-import bpy, sys, os, time, traceback
+import bpy, sys, os, time, traceback, faulthandler
+faulthandler.dump_traceback_later(100, repeat=True)  # shows where a slow build is
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 argv = sys.argv[sys.argv.index("--") + 1:]
